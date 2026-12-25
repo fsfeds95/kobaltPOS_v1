@@ -1,0 +1,474 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Google user profile and active store selection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "activeStoreId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "StoreCode": {
+      "title": "StoreCode",
+      "description": "Shareable invite code lookup mapping a store joinCode to its storeId.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "joinCode": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeId", "storeName", "joinCode", "ownerUid", "active", "createdAt", "updatedAt"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "POS store configuration, currency/tax settings, and authorized member list.",
+      "type": "object",
+      "properties": {
+        "joinCode": { "type": "string" },
+        "name": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "primaryCurrency": { "type": "string", "enum": ["USD", "BS"] },
+        "exchangeRateBsPerUsd": { "type": "number" },
+        "taxRatePercent": { "type": "number" },
+        "lowStockDefaultThreshold": { "type": "integer" },
+        "autoBackupEnabled": { "type": "boolean" },
+        "encryptedBackupDigest": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "joinCode",
+        "name",
+        "ownerUid",
+        "memberUids",
+        "primaryCurrency",
+        "exchangeRateBsPerUsd",
+        "taxRatePercent",
+        "lowStockDefaultThreshold",
+        "autoBackupEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreMember": {
+      "title": "StoreMember",
+      "description": "Team member assigned to a store with role and granular 7-flag permissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "storeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN", "CASHIER"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "INVITED", "DISABLED"] },
+        "permissions": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "storeId",
+        "memberUids",
+        "displayName",
+        "role",
+        "status",
+        "permissions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Retail apparel or headwear product with barcode, base price excluding tax, and variants.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "barcode": { "type": "string" },
+        "barcodeFormat": { "type": "string", "enum": ["BARCODE", "QR"] },
+        "sku": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "photoUris": { "type": "array" },
+        "videos": { "type": "array" },
+        "basePriceExclTax": { "type": "number" },
+        "unitCostUsd": { "type": "number" },
+        "discountEnabled": { "type": "boolean" },
+        "discountType": { "type": "string", "enum": ["FIXED", "PERCENT"] },
+        "discountValue": { "type": "number" },
+        "taxExempt": { "type": "boolean" },
+        "lowStockThreshold": { "type": "integer" },
+        "hasVariants": { "type": "boolean" },
+        "variants": { "type": "array" },
+        "totalStock": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeId",
+        "memberUids",
+        "barcode",
+        "barcodeFormat",
+        "sku",
+        "name",
+        "category",
+        "basePriceExclTax",
+        "taxExempt",
+        "lowStockThreshold",
+        "hasVariants",
+        "variants",
+        "totalStock",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Registered buyer profile for attributing POS sales.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "taxId": { "type": "string" },
+        "address": { "type": "string" },
+        "notes": { "type": "string" },
+        "vip": { "type": "boolean" },
+        "totalSpent": { "type": "number" },
+        "purchasesCount": { "type": "integer" },
+        "lastPurchaseAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeId",
+        "memberUids",
+        "name",
+        "vip",
+        "totalSpent",
+        "purchasesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Completed or voided POS transaction with line items, customer, and tax breakdown.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "folioNumber": { "type": "string" },
+        "cashierUid": { "type": "string" },
+        "cashierName": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "currency": { "type": "string", "enum": ["USD", "BS"] },
+        "exchangeRateUsed": { "type": "number" },
+        "subtotalExclTax": { "type": "number" },
+        "taxRatePercent": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "discountType": { "type": "string", "enum": ["FIXED", "PERCENT"] },
+        "discountPercent": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponId": { "type": "string" },
+        "couponCode": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "totalCostUsd": { "type": "number" },
+        "grossProfitUsd": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CARD", "MOBILE_PAY", "MIXED"] },
+        "amountTendered": { "type": "number" },
+        "changeAmount": { "type": "number" },
+        "paymentReference": { "type": "string" },
+        "paymentSplits": { "type": "array" },
+        "status": { "type": "string", "enum": ["COMPLETED", "VOIDED"] },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeId",
+        "memberUids",
+        "folioNumber",
+        "cashierUid",
+        "cashierName",
+        "customerId",
+        "customerName",
+        "currency",
+        "exchangeRateUsed",
+        "subtotalExclTax",
+        "taxRatePercent",
+        "taxAmount",
+        "discountAmount",
+        "totalAmount",
+        "paymentMethod",
+        "amountTendered",
+        "changeAmount",
+        "status",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Store alert for low stock, completed sales, or system sync events.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "type": { "type": "string", "enum": ["LOW_STOCK", "SALE", "SYSTEM"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "productId": { "type": "string" },
+        "variantId": { "type": "string" },
+        "sku": { "type": "string" },
+        "currentStock": { "type": "integer" },
+        "minThreshold": { "type": "integer" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeId",
+        "memberUids",
+        "type",
+        "title",
+        "message",
+        "read",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Layaway": {
+      "title": "Layaway",
+      "description": "Customer layaway (apartado) with stock reservation, partial USD/Bs payments, and completion conversion.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "folioNumber": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "currency": { "type": "string", "enum": ["USD", "BS"] },
+        "exchangeRateUsed": { "type": "number" },
+        "subtotalExclTax": { "type": "number" },
+        "taxRatePercent": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "discountType": { "type": "string", "enum": ["FIXED", "PERCENT"] },
+        "discountPercent": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponId": { "type": "string" },
+        "couponCode": { "type": "string" },
+        "totalAmountUsd": { "type": "number" },
+        "paidAmountUsd": { "type": "number" },
+        "remainingBalanceUsd": { "type": "number" },
+        "totalCostUsd": { "type": "number" },
+        "dueDateMillis": { "type": "integer" },
+        "status": { "type": "string", "enum": ["OPEN", "COMPLETED", "CANCELLED"] },
+        "linkedSaleId": { "type": "string" },
+        "items": { "type": "array" },
+        "payments": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeId",
+        "memberUids",
+        "folioNumber",
+        "createdByUid",
+        "createdByName",
+        "customerId",
+        "customerName",
+        "currency",
+        "exchangeRateUsed",
+        "subtotalExclTax",
+        "taxRatePercent",
+        "taxAmount",
+        "discountAmount",
+        "totalAmountUsd",
+        "paidAmountUsd",
+        "remainingBalanceUsd",
+        "status",
+        "items",
+        "payments",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Owner-created discount coupon with custom or generated code, percentage, expiry, total limit, and per-user usage limit.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "code": { "type": "string" },
+        "discountPercent": { "type": "number" },
+        "active": { "type": "boolean" },
+        "maxUses": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "maxUsesPerUser": { "type": "integer" },
+        "userUsageCounts": { "type": "object" },
+        "lastUsageKey": { "type": "string" },
+        "expiresAtMillis": { "type": "integer" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeId",
+        "memberUids",
+        "code",
+        "discountPercent",
+        "active",
+        "usedCount",
+        "userUsageCounts",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TelegramConfig": {
+      "title": "TelegramConfig",
+      "description": "Per-store Telegram Bot payment details, minimum layaway deposit %, and authorized admin chat IDs.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "enabled": { "type": "boolean" },
+        "minLayawayDepositPercent": { "type": "number" },
+        "pagoMovilBank": { "type": "string" },
+        "pagoMovilPhone": { "type": "string" },
+        "pagoMovilTaxId": { "type": "string" },
+        "pagoMovilHolder": { "type": "string" },
+        "transferBank": { "type": "string" },
+        "transferAccountNumber": { "type": "string" },
+        "transferAccountType": { "type": "string" },
+        "transferTaxId": { "type": "string" },
+        "transferHolder": { "type": "string" },
+        "adminChatIds": { "type": "array", "items": { "type": "string" } },
+        "botUsername": { "type": "string" },
+        "hasBotToken": { "type": "boolean" },
+        "assistantEnabled": { "type": "boolean" },
+        "businessSector": { "type": "string" },
+        "businessHours": { "type": "string" },
+        "returnPolicy": { "type": "string" },
+        "advisorContact": { "type": "string" },
+        "pickupInfo": { "type": "string" }
+      },
+      "required": ["storeId", "memberUids", "enabled", "minLayawayDepositPercent", "adminChatIds"]
+    },
+    "TelegramBotSecret": {
+      "title": "TelegramBotSecret",
+      "description": "Strictly Owner-only per-store Telegram Bot token read by the multi-store Node.js bot server via Admin SDK.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "botToken": { "type": "string" },
+        "botUsername": { "type": "string" }
+      },
+      "required": ["storeId", "memberUids", "botToken"]
+    },
+    "TelegramOrder": {
+      "title": "TelegramOrder",
+      "description": "Incoming Telegram purchase or layaway order with reserved stock and payment proof pending review.",
+      "type": "object",
+      "properties": {
+        "storeId": { "type": "string" },
+        "folioNumber": { "type": "string" },
+        "orderType": { "type": "string" },
+        "status": { "type": "string" },
+        "telegramChatId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "totalAmountUsd": { "type": "number" },
+        "depositAmountUsd": { "type": "number" },
+        "remainingBalanceUsd": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "paymentReference": { "type": "string" },
+        "payerPhone": { "type": "string" },
+        "proofImageUrl": { "type": "string" },
+        "proofTelegramFileId": { "type": "string" },
+        "stockReserved": { "type": "boolean" },
+        "buyerNotified": { "type": "boolean" }
+      },
+      "required": ["storeId", "folioNumber", "orderType", "status", "telegramChatId", "customerName", "totalAmountUsd", "depositAmountUsd", "remainingBalanceUsd", "paymentMethod", "paymentReference", "payerPhone", "stockReserved", "buyerNotified"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and active store preference."
+    },
+    "/store_codes/{joinCode}": {
+      "schema": { "$ref": "#/entities/StoreCode" },
+      "description": "Exact-key join code index for linking new devices and accounts to a store."
+    },
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Store root configuration and authorized member UIDs."
+    },
+    "/stores/{storeId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/StoreMember" },
+      "description": "Store members, roles, and granular permission flags."
+    },
+    "/stores/{storeId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Store product catalog with barcode, pricing, unit cost, and apparel/cap variants."
+    },
+    "/stores/{storeId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Store customer directory and purchase totals."
+    },
+    "/stores/{storeId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Store sales history, profitability snapshot, mixed payment splits, and line items."
+    },
+    "/stores/{storeId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Store low-stock, sales, and system notifications."
+    },
+    "/stores/{storeId}/layaways/{layawayId}": {
+      "schema": { "$ref": "#/entities/Layaway" },
+      "description": "Owner/Admin-managed customer layaways with partial payment tracking."
+    },
+    "/stores/{storeId}/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Owner-managed discount coupons redeemable by cashiers at checkout."
+    },
+    "/stores/{storeId}/telegram_config/{docId}": {
+      "schema": { "$ref": "#/entities/TelegramConfig" },
+      "description": "Per-store Telegram Bot payment details, minimum layaway deposit %, and authorized admin chat IDs."
+    },
+    "/stores/{storeId}/telegram_secrets/{docId}": {
+      "schema": { "$ref": "#/entities/TelegramBotSecret" },
+      "description": "Strictly Owner-only per-store Telegram Bot API token."
+    },
+    "/stores/{storeId}/telegram_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/TelegramOrder" },
+      "description": "Incoming Telegram purchase and layaway orders awaiting payment verification."
+    }
+  }
+}

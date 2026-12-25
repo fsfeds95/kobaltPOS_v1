@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobaltPOS - Iniciar sesión</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-on-surface text-inverse-on-surface min-h-screen flex flex-col justify-between antialiased selection:bg-primary-container selection:text-primary-fixed">
+<main class="flex-1 flex items-center justify-center px-margin py-space-xl">
+<div class="w-full max-w-md flex flex-col">
+<!-- Brand Header -->
+<div class="flex flex-col items-center text-center mb-space-xl">
+<div class="w-16 h-16 rounded-xl bg-primary-fixed flex items-center justify-center mb-space-md shadow-sm">
+<span class="material-symbols-outlined text-primary-container text-3xl" data-icon="storefront" data-weight="fill" style="font-variation-settings: 'FILL' 1;">storefront</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary-container font-bold tracking-tight">CobaltPOS</h1>
+<p class="font-body-md text-body-md text-inverse-on-surface/75 mt-space-xs">Inicia sesión en tu punto de venta</p>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col gap-space-md" id="loginForm" novalidate="">
+<!-- Email Field -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-primary-fixed" for="email">Email</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-xl pointer-events-none" data-icon="mail">mail</span>
+<input autocomplete="email" class="w-full h-12 pl-11 pr-4 rounded-xl bg-primary-fixed/30 border border-outline/40 text-on-primary-fixed placeholder:text-outline font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all duration-200" id="email" name="email" placeholder="nombre@tienda.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-primary-fixed" for="password">Contraseña</label>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-outline text-xl pointer-events-none" data-icon="lock">lock</span>
+<input autocomplete="current-password" class="w-full h-12 pl-11 pr-12 rounded-xl bg-primary-fixed/30 border border-outline/40 text-on-primary-fixed placeholder:text-outline font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all duration-200" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button aria-label="Mostrar contraseña" class="absolute right-2 w-9 h-9 rounded-lg flex items-center justify-center text-outline hover:text-primary-container hover:bg-primary-fixed/50 transition-colors" id="togglePassword" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="visibility" id="toggleIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full h-12 mt-space-sm rounded-xl bg-primary-container text-primary-fixed font-label-lg text-label-lg font-semibold shadow-sm hover:bg-on-primary-fixed-variant active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2" type="submit">
+<span>Iniciar sesión</span>
+</button>
+<!-- Divider -->
+<div class="flex items-center gap-space-md my-space-xs">
+<div class="flex-1 h-px bg-outline/30"></div>
+<span class="font-label-sm text-label-sm text-outline">o</span>
+<div class="flex-1 h-px bg-outline/30"></div>
+</div>
+<!-- Secondary Outlined Button -->
+<button class="w-full h-12 rounded-xl bg-transparent border border-outline/50 text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary-fixed/40 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2.5" id="googleBtn" type="button">
+<span class="material-symbols-outlined text-xl text-primary-container" data-icon="account_circle">account_circle</span>
+<span>Continuar con Google</span>
+</button>
+</form>
+<!-- Bottom Link -->
+<div class="mt-space-lg text-center">
+<a class="inline-flex items-center justify-center min-h-[48px] px-4 font-label-lg text-label-lg text-primary-container hover:text-on-primary-fixed-variant underline-offset-4 hover:underline transition-colors" href="#crear-cuenta">
+          Crear cuenta
+        </a>
+</div>
+</div>
+</main>
+<!-- Discrete Footer -->
+<footer class="py-space-md px-margin flex items-center justify-center gap-2">
+<span aria-hidden="true" class="w-2 h-2 rounded-full bg-on-secondary-container"></span>
+<span class="font-label-sm text-label-sm text-outline">V 0.0.1</span>
+</footer>
+<script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = document.getElementById('toggleIcon');
+
+    togglePassword.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+    });
+  </script>
+</body></html>

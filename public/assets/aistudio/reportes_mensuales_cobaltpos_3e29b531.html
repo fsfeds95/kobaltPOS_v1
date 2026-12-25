@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobaltPOS - Reportes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen pb-40 md:pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 docked full-width bg-surface dark:bg-surface">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-5xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary dark:text-primary">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+</div>
+<span class="text-title-lg font-title-lg text-on-surface dark:text-on-surface font-extrabold tracking-tight">CobaltPOS</span>
+</div>
+<!-- Desktop Navigation Cluster -->
+<nav class="hidden md:flex items-center gap-2">
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">Inicio</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-primary dark:text-primary font-semibold bg-primary-container/30 transition-all duration-200" href="#">Ventas</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">Escanear</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">Inventario</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">Ajustes</a>
+</nav>
+<button aria-label="Notificaciones" class="w-12 h-12 rounded-xl flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 relative" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-3 right-3 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-5xl mx-auto px-4 pt-2 space-y-4">
+<!-- Page Title & Month Selector -->
+<section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Resumen ejecutivo</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Reportes</h1>
+</div>
+<!-- Month Selector: Noviembre 2026 -->
+<div class="flex items-center justify-between sm:justify-end gap-2 bg-surface-container rounded-xl p-1.5 border border-outline-variant/30">
+<button aria-label="Mes anterior" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-base" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-lg text-label-lg text-on-surface">Noviembre 2026</span>
+<span class="material-symbols-outlined text-on-surface-variant text-base" data-icon="expand_more">expand_more</span>
+</button>
+<button aria-label="Mes siguiente" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-base" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- 2x2 KPI Cards Grid -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<!-- KPI 1: Ventas -->
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/20 flex flex-col justify-between gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Ventas</span>
+<span class="w-8 h-8 rounded-lg bg-primary-container/40 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="payments">payments</span>
+</span>
+</div>
+<div>
+<p class="font-display-lg-mobile text-display-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">$4,820</p>
+<p class="font-label-sm text-label-sm text-secondary-container mt-0.5">+12.4% vs oct</p>
+</div>
+</div>
+<!-- KPI 2: Tickets -->
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/20 flex flex-col justify-between gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Tickets</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="receipt_long">receipt_long</span>
+</span>
+</div>
+<div>
+<p class="font-display-lg-mobile text-display-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">132</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">4.4 diarios</p>
+</div>
+</div>
+<!-- KPI 3: Promedio -->
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/20 flex flex-col justify-between gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Promedio</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="analytics">analytics</span>
+</span>
+</div>
+<div>
+<p class="font-display-lg-mobile text-display-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">$36.50</p>
+<p class="font-label-sm text-label-sm text-secondary-container mt-0.5">+3.1% ticket</p>
+</div>
+</div>
+<!-- KPI 4: IVA -->
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/20 flex flex-col justify-between gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">IVA</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" data-icon="account_balance">account_balance</span>
+</span>
+</div>
+<div>
+<p class="font-display-lg-mobile text-display-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">$771</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">16% incluido</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Bar Chart + Top 5 Products -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Daily Sales Bar Chart (Cobalt Blue) -->
+<div class="lg:col-span-7 bg-surface-container rounded-xl p-4 border border-outline-variant/20 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Ventas por día</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Noviembre 2026 (USD)</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-container/50 text-primary font-label-sm text-label-sm">Máx: $340</span>
+</div>
+<!-- Bar Chart Container -->
+<div class="relative pt-4 pb-2">
+<!-- Subtle horizontal grid lines -->
+<div class="absolute inset-x-0 top-4 bottom-8 flex flex-col justify-between pointer-events-none">
+<div class="border-b border-outline-variant/20 w-full"></div>
+<div class="border-b border-outline-variant/20 w-full"></div>
+<div class="border-b border-outline-variant/20 w-full"></div>
+</div>
+<!-- Bars -->
+<div class="relative z-10 flex items-end justify-between gap-1.5 h-44 pt-2">
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary" style="height: 45%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">01</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary" style="height: 62%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">03</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary" style="height: 38%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">05</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary" style="height: 78%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">07</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary" style="height: 54%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary" style="height: 92%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">12</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary" style="height: 68%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">15</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary" style="height: 85%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">18</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary" style="height: 49%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">21</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary ring-1 ring-secondary-container/60" style="height: 100%;"></div>
+<span class="font-label-sm text-label-sm text-secondary-container font-semibold">24</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary" style="height: 72%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">27</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-200 group-hover:bg-primary" style="height: 60%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Top 5 Products List -->
+<div class="lg:col-span-5 bg-surface-container rounded-xl p-4 border border-outline-variant/20">
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Top 5 productos</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Unidades</span>
+</div>
+<div class="divide-y divide-outline-variant/20">
+<!-- Product 1 -->
+<div class="flex items-center justify-between py-2.5 gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-container-high flex-shrink-0" data-alt="A sleek matte black structured snapback cap with subtle cobalt blue embroidered logo on the front, photographed on a dark slate studio pedestal under crisp boutique retail lighting, dark-mode minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXTZ2XQ42k1kGvr2lqXrbhuJHhYO-BCHQ0FcfW4J8CALnPt1IanEIv_dYqQhdZPWCASqESof_1dj6ZiEtspgNDzYeOQ-uQ3calMPyzTIg3lb_UTaaQkO_lDtekS8pzPPbu6Al5NMtRrXZ-AK7bsnvpBgpv4POSjw5nT39CCaiv0X3HexUSXBneALhK1_A4uuOulg_Ss31Rc6kz8AoqaUO3SSYJMpRMOcfIbP9PeDg"/>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate font-medium">Gorra Snapback Cobalt</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: CAP-014</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-semibold flex-shrink-0">38 uds</span>
+</div>
+<!-- Product 2 -->
+<div class="flex items-center justify-between py-2.5 gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-container-high flex-shrink-0" data-alt="A premium heavyweight charcoal gray cotton hoodie folded neatly on a dark obsidian counter, soft directional studio lighting highlighting fabric texture, modern boutique apparel retail aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyaQeJhpi14QhF1qEx1ymBdzytfaUsszXC2SPxoeiBZOSfZwHHCFyad0Cz50CIbuzHrYMtwCdj4_p4xACqLYMPVb7mFujuTzluGHdoSGF9S_sjwVQgbTaC8SUm-pk7_vWxxlJ6JyWzQloOnxwmfrN6wbafSWe6Ck60BwCJgSVgy-I4dulEM76F-kHVcbHy4BUJ4k-fBHRdLXRDmSY67yiah8VrwIMXuhsqCBr61Lg"/>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate font-medium">Hoodie Heavyweight Gris</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: HDY-209</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-semibold flex-shrink-0">29 uds</span>
+</div>
+<!-- Product 3 -->
+<div class="flex items-center justify-between py-2.5 gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-container-high flex-shrink-0" data-alt="A minimalist navy bluedad hat made of brushed cotton twill with a curved brim, isolated against a deep midnight blue background with clean studio rim lighting, premium retail product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo-Rtv3jwON2BLLI80xaNEOxe45DfX5wkyg5ViyAcDTOrpFmN5Q4CXKZ_3nEgXT4zA85QLWscRC-HIC2yM8Qyo8CQoe35oEUK-avPouQxAmnanwMN9rNSvGuJxR-l6MPbQUblqwcK7dCbU2auw4eWm0txLWuwLD44REWvqO-FFLhp3rdUfhM-EDS53Thm0NWDFtWUsbHH-G2xaataXe6-T5vyvC8cIjgKodSfqUUs"/>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate font-medium">Gorra Dad Hat Navy</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: CAP-088</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-semibold flex-shrink-0">24 uds</span>
+</div>
+<!-- Product 4 -->
+<div class="flex items-center justify-between py-2.5 gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-container-high flex-shrink-0" data-alt="A crisp white oversized streetwear t-shirt displayed on a dark matte hanger against a charcoal concrete wall, dramatic boutique lighting, modern dark-mode apparel store aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqJGX1N3hreQNPotQfU3KhWre3a93oEjE7pMTA8brrQWEZ4sdffm7y14JD35v8wNXcotT3afp0tnYvgui0Yre8rAr_CfJuvQzpqZ810cqPecF04xYxMDMH0XNCZMQi87QvQiQmIwvIjncKrWZYHujqhXGfs6_IRZhCCEG_6Lg6Qb_-PHKVBmXjLCXwYLBc9VI7Lu3WxSccPOz2n1mDBZwGPsS0akhd8iAP__HEXA0"/>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate font-medium">Playera Oversize Blanca</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: TEE-102</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-semibold flex-shrink-0">19 uds</span>
+</div>
+<!-- Product 5 -->
+<div class="flex items-center justify-between py-2.5 gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-container-high flex-shrink-0" data-alt="A ribbed knit black beanie with a minimalist woven label on the cuff, resting on a dark slate surface with subtle cyan and cobalt ambient reflections, modern boutique headwear photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlCVrAhRnbbmfXCaMCkavhsCmRk7bm-d8JsmLSAvVxyU-e8hY_fCIKKOZ5BHOM4NR51sLreaL1l30AUVOYaQPRcOVGF_u2zcyzJv7ARnGBHo7m-t-YCt5fuYL6fwz-Dgx49B92E9g5lbBmPEg6AluQlVg5BZVoAPElIzFmYfiByIzd041bAbYC6TtSf5NhvyTREs7IVJPdKA0cZpPxtII8FB2UaGrMXqNW4Yhk4bQ"/>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface truncate font-medium">Beanie Knit Negro</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: BNE-005</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-semibold flex-shrink-0">14 uds</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Cobalt Blue Action Button -->
+<div class="fixed bottom-20 md:bottom-6 left-0 right-0 z-40 px-4 pointer-events-none">
+<div class="max-w-5xl mx-auto flex justify-end">
+<button class="pointer-events-auto w-full md:w-auto md:px-6 h-12 rounded-xl bg-primary-container text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-lg hover:bg-inverse-primary active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-xl text-secondary-container" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span>Exportar PDF mensual</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container shadow-lg dark:shadow-lg docked full-width bottom-0">
+<!-- Inicio -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Inicio</span>
+</a>
+<!-- Ventas (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale" data-weight="fill" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
+<span class="font-label-sm text-label-sm mt-0.5">Ventas</span>
+</a>
+<!-- Escanear -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm mt-0.5">Escanear</span>
+</a>
+<!-- Inventario -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-0.5">Inventario</span>
+</a>
+<!-- Ajustes -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm mt-0.5">Ajustes</span>
+</a>
+</nav>
+</body></html>

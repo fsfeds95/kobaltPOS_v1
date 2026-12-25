@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">kobaltPOS</string>
+    <string name="widget_name">kobaltPOS Acceso Rápido</string>
+    <string name="widget_description">Resumen de ventas del día, alertas de stock bajo y accesos directos a escáner y venta rápida.</string>
+    <string name="widget_default_store">Mi Tienda kobaltPOS</string>
+    <string name="widget_sales_today_label">Ventas hoy</string>
+    <string name="widget_alerts_label">Stock bajo</string>
+    <string name="widget_action_scan">Escanear</string>
+    <string name="widget_action_sale">Venta rápida</string>
+
+    <string name="nav_home">Inicio</string>
+    <string name="nav_sales">Ventas</string>
+    <string name="nav_scan">Escanear</string>
+    <string name="nav_inventory">Inventario</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <string name="auth_subtitle">Punto de venta, inventario textil y sincronización multidispositivo en tiempo real</string>
+    <string name="auth_google_cta">Continuar con Google</string>
+    <string name="auth_loading">Iniciando sesión…</string>
+    <string name="version_label">Versión %1$s</string>
+    <string name="footer_brand_version">kobaltPOS • %1$s</string>
+</resources>

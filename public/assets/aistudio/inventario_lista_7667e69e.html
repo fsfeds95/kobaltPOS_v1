@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobaltPOS - Inventario</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .card-product {
+      border-radius: 20px;
+    }
+    .stock-badge-green {
+      background-color: rgba(22, 163, 74, 0.16);
+      color: #16A34A;
+      border: 1px solid rgba(22, 163, 74, 0.35);
+    }
+    .stock-badge-amber {
+      background-color: rgba(245, 158, 11, 0.16);
+      color: #F59E0B;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .stock-badge-red {
+      background-color: rgba(239, 68, 68, 0.16);
+      color: #EF4444;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .swatch-bicolor-black-red {
+      background: linear-gradient(135deg, #111318 50%, #EF4444 50%);
+    }
+    .swatch-navy {
+      background-color: #1E3A8A;
+    }
+    .swatch-sand {
+      background-color: #D6C7B2;
+    }
+    .swatch-charcoal {
+      background-color: #2B2D35;
+    }
+    .fab-glow {
+      box-shadow: 0 8px 24px rgba(0, 59, 149, 0.45);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen pb-28">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface">
+<div class="flex justify-between items-center w-full px-4 h-16">
+<div class="flex items-center gap-3">
+<button aria-label="Tienda" class="w-10 h-10 rounded-xl flex items-center justify-center text-primary dark:text-primary hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">storefront</span>
+</button>
+<span class="text-title-lg font-title-lg text-on-surface dark:text-on-surface font-extrabold tracking-tight">CobaltPOS</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notificaciones" class="relative w-10 h-10 rounded-xl flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+</div>
+</div>
+</header>
+<main class="px-margin space-y-space-md max-w-2xl mx-auto">
+<!-- Buscador superior con botón de escanear -->
+<section class="pt-1">
+<div class="flex items-center gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container text-on-surface placeholder-on-surface-variant text-body-md font-body-md border border-outline-variant focus:border-secondary-container focus:ring-1 focus:ring-secondary-container focus:outline-none transition-colors" id="searchInput" placeholder="Buscar por nombre, SKU o talla..." type="text"/>
+</div>
+<button aria-label="Escanear código" class="h-12 w-12 shrink-0 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-secondary-container">qr_code_scanner</span>
+</button>
+</div>
+</section>
+<!-- Chips píldora de categoría -->
+<section class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+<button class="category-chip shrink-0 h-9 px-4 rounded-full bg-primary-container text-on-primary-container border border-secondary-container text-label-lg font-label-lg transition-all duration-200 active:scale-95" data-category="Todo" type="button">
+        Todo
+      </button>
+<button class="category-chip shrink-0 h-9 px-4 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant text-label-lg font-label-lg hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" data-category="Franelas" type="button">
+        Franelas
+      </button>
+<button class="category-chip shrink-0 h-9 px-4 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant text-label-lg font-label-lg hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" data-category="Camisas" type="button">
+        Camisas
+      </button>
+<button class="category-chip shrink-0 h-9 px-4 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant text-label-lg font-label-lg hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" data-category="Gorras" type="button">
+        Gorras
+      </button>
+</section>
+<!-- Lista de tarjetas de productos -->
+<section class="space-y-space-md" id="productList">
+<!-- Producto 1: Stock 8 en verde (#16A34A) -->
+<article class="product-card card-product bg-surface-container p-4 flex gap-4 items-center transition-all duration-200 hover:bg-surface-container-high" data-category="Franelas">
+<img class="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container-low" data-alt="A sleek, modern studio product photograph of a heavyweight cotton streetwear t-shirt in a bold diagonal split black and crimson red colorway, neatly folded on a dark slate counter. Dramatic moody boutique lighting highlights the crisp fabric texture against a deep charcoal background, matching a high-contrast dark-mode retail aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7AvzJ_8aAl-JG3OYAaZAE4KbCvTsc84tMUS6_bydHscWnWjly8sh3XJdo8R-upW2satMN-SZBLsjcdNHlFjJLvHRtBhU6XHkI41UEKxOA51IohHOXHxNTUoMTn64b9qXTQef-6OfJ9i7PhOo8Q8x7qFsR2KwmZyA6zwjGDNKkHzTqSA_7AmTurq_QVjFjsBS85rskYqhXs0LSKXBziUPIocNBZYGUdt0IixHRDGw"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h2 class="text-title-lg font-title-lg text-on-surface truncate">Franela Oversize Split</h2>
+<span class="stock-badge-green shrink-0 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm font-semibold">8</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">SKU: FRN-042</p>
+<div class="flex items-center justify-between gap-2 mt-3">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm">Talla L</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm">
+<span class="w-3 h-3 rounded-full swatch-bicolor-black-red border border-outline-variant"></span>
+                Negro / Rojo
+              </span>
+</div>
+<span class="text-headline-md font-headline-md text-on-surface shrink-0">$28.00</span>
+</div>
+</div>
+</article>
+<!-- Producto 2: Stock 3 en ámbar (#F59E0B) -->
+<article class="product-card card-product bg-surface-container p-4 flex gap-4 items-center transition-all duration-200 hover:bg-surface-container-high" data-category="Camisas">
+<img class="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container-low" data-alt="A minimalist boutique product photograph of a tailored navy blue Oxford button-down shirt displayed on a matte dark charcoal surface. Soft directional studio lighting accentuates the fine woven cotton texture and crisp collar, evoking a refined modern menswear aesthetic in a dark-mode retail palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkNQQuKPmDPvecgT_UZjQRoa0WNbbvZOIc0yG-PiODYiJW6CWMrv8RhsEVXSrdsKqfOWMdlQcxGxx2ifcARoMc0riUNZgt_l7lwNM_qeZeAi62F-p6MOP1yg0A8a8CAvp-bbhpMSFqj1HPvcFVm2xVmqcAgsQUAe_665o0uP8mzSuABM2hYCaqkJgYFo__LNw_aASNKxfCxLMxHisLIJFTGZksFTe60pCtLUMUAq4"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h2 class="text-title-lg font-title-lg text-on-surface truncate">Camisa Oxford Slim</h2>
+<span class="stock-badge-amber shrink-0 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm font-semibold">3</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">SKU: CAM-118</p>
+<div class="flex items-center justify-between gap-2 mt-3">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm">Talla M</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm">
+<span class="w-3 h-3 rounded-full swatch-navy border border-outline-variant"></span>
+                Azul Marino
+              </span>
+</div>
+<span class="text-headline-md font-headline-md text-on-surface shrink-0">$45.00</span>
+</div>
+</div>
+</article>
+<!-- Producto 3: Stock 0 Agotado en rojo (#EF4444) -->
+<article class="product-card card-product bg-surface-container p-4 flex gap-4 items-center transition-all duration-200 hover:bg-surface-container-high" data-category="Gorras">
+<img class="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container-low" data-alt="A sharp commercial studio photograph of a structured sand-beige snapback cap resting on a dark obsidian pedestal. Subtle rim lighting defines the curved brim and embroidered front panel against a deep slate background, delivering a clean, high-contrast boutique headwear presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMRwL2qNrWz24uY631I3PcN10rmF1Vh_pPoWa1LfDVrOZADhnxwGxZBC1mk5LgtYcnSF1y8P5BBxevAQ1ghLt3c2DRNI6SIqMo6PBz0LH4hvPyDd_Z7tdyPOHyZ_mWppgB3FfidUd_qO4l_dUH029NTerbjVw3v2ErKc_xyLaR5KeCNczWZX-2X06Rw2zSdXY8zV-0JXWWqz1N86lTxxKKn1-S_fmXmSBK4XNYhDs"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h2 class="text-title-lg font-title-lg text-on-surface truncate">Gorra Snapback Classic</h2>
+<span class="stock-badge-red shrink-0 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm font-semibold">0 Agotado</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">SKU: GOR-009</p>
+<div class="flex items-center justify-between gap-2 mt-3">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm">Única</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm">
+<span class="w-3 h-3 rounded-full swatch-sand border border-outline-variant"></span>
+                Arena
+              </span>
+</div>
+<span class="text-headline-md font-headline-md text-on-surface shrink-0">$22.50</span>
+</div>
+</div>
+</article>
+<!-- Producto 4: Stock adicional -->
+<article class="product-card card-product bg-surface-container p-4 flex gap-4 items-center transition-all duration-200 hover:bg-surface-container-high" data-category="Franelas">
+<img class="w-20 h-20 rounded-xl object-cover shrink-0 bg-surface-container-low" data-alt="A high-end editorial product shot of a charcoal grey crewneck t-shirt with minimalist tonal stitching, laid flat on a dark matte counter. Soft overhead lighting emphasizes the premium combed cotton weave in a sleek dark-mode retail environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV7Kq11WtOcbNaIPVWAqpIiH0iv6JCT_ge2PYYNHhIzDUzPQ2eTW8iA5s6YefDOIJYCkhwV4XmFcewtMjJbU3fhH6j7JTpDco4W5YGzrNG7FyIwBXt_XU4TmHDSTcDF7aHfzWCyWE3NYTULXZ6JsdtxVH8o0crGrfT-rjXwDU4PGYE3RQbaoPysa1QNHA9vxTJI-MS6UjHxXROxzKpYifkJ4VGwbedPt4Za3QxzeM"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h2 class="text-title-lg font-title-lg text-on-surface truncate">Franela Essential Heavy</h2>
+<span class="stock-badge-green shrink-0 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm font-semibold">14</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">SKU: FRN-019</p>
+<div class="flex items-center justify-between gap-2 mt-3">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm">Talla M</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm">
+<span class="w-3 h-3 rounded-full swatch-charcoal border border-outline-variant"></span>
+                Carbón
+              </span>
+</div>
+<span class="text-headline-md font-headline-md text-on-surface shrink-0">$24.00</span>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- Botón flotante "+" -->
+<button aria-label="Agregar producto" class="fixed bottom-24 right-4 z-40 w-14 h-14 rounded-2xl bg-primary-container text-on-primary-container fab-glow flex items-center justify-center hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-secondary-container">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container shadow-lg dark:shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Inicio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="text-label-sm font-label-sm mt-0.5">Ventas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="text-label-sm font-label-sm mt-0.5">Escanear</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-label-sm font-label-sm mt-0.5">Inventario</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-sm font-label-sm mt-0.5">Ajustes</span>
+</a>
+</nav>
+<script>
+    const chips = document.querySelectorAll('.category-chip');
+    const cards = document.querySelectorAll('.product-card');
+    const searchInput = document.getElementById('searchInput');
+    let activeCategory = 'Todo';
+
+    function filterProducts() {
+      const query = searchInput.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        const text = card.innerText.toLowerCase();
+        const matchesCategory = activeCategory === 'Todo' || category === activeCategory;
+        const matchesSearch = text.includes(query);
+        card.style.display = matchesCategory && matchesSearch ? 'flex' : 'none';
+      });
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        activeCategory = chip.getAttribute('data-category');
+        chips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-secondary-container');
+          c.classList.add('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+        });
+        chip.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+        chip.classList.add('bg-primary-container', 'text-on-primary-container', 'border-secondary-container');
+        filterProducts();
+      });
+    });
+
+    searchInput.addEventListener('input', filterProducts);
+  </script>
+</body></html>

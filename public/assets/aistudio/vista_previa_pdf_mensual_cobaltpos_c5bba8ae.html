@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobaltPOS - Vista previa del PDF mensual</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-primary-fixed">
+<!-- TopAppBar (Task-Focused: Back action + Document Title) -->
+<header class="sticky top-0 z-40 bg-surface-container w-full h-16 px-4 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<button aria-label="Volver" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-variant active:scale-95 transition-all duration-200" onclick="history.back()" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<h1 class="font-title-lg text-title-lg text-on-surface tracking-tight">Vista previa PDF</h1>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Reporte_Mensual_Oct_2023.pdf</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">1 / 1</span>
+<button aria-label="Imprimir" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface active:scale-95 transition-all duration-200" onclick="showToast('Preparando impresión...')" type="button">
+<span class="material-symbols-outlined">print</span>
+</button>
+</div>
+</header>
+<!-- Main PDF Preview Canvas -->
+<main class="flex-1 w-full bg-surface-container-lowest px-4 py-6 pb-28 overflow-y-auto flex justify-center items-start">
+<!-- White Paper Document Sheet -->
+<article class="w-full max-w-2xl bg-inverse-surface text-inverse-on-surface rounded-xl shadow-2xl p-6 sm:p-8 flex flex-col gap-6">
+<!-- Membrete de la tienda (Store Letterhead) -->
+<div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 pb-5 border-b border-outline-variant/25">
+<div class="flex items-start gap-3">
+<div class="w-11 h-11 rounded-lg bg-primary-container text-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-primary-fixed font-bold tracking-tight">CobaltPOS</span>
+<span class="font-body-sm text-body-sm text-inverse-on-surface/80">Boutique Apparel &amp; Headwear</span>
+<span class="font-label-sm text-label-sm text-inverse-on-surface/65 mt-0.5">Av. Reforma 240, Col. Juárez • RFC: COB2108149A2</span>
+</div>
+</div>
+<div class="flex flex-col sm:items-end">
+<span class="font-label-md text-label-md text-primary-container font-semibold">REPORTE MENSUAL</span>
+<span class="font-body-sm text-body-sm text-inverse-on-surface/80 mt-0.5">01 Oct – 31 Oct 2023</span>
+<span class="font-label-sm text-label-sm text-inverse-on-surface/60">Folio: #REP-2023-10</span>
+</div>
+</div>
+<!-- Resumen de KPIs Mensuales -->
+<section aria-label="Resumen de KPIs mensuales" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="rounded-lg bg-primary-fixed/40 p-3.5 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-inverse-on-surface/70">Ventas Totales</span>
+<span class="font-headline-md text-headline-md text-on-primary-fixed mt-1">$48,920.00</span>
+<span class="font-label-sm text-label-sm text-primary-container mt-1">+14.2% vs mes ant.</span>
+</div>
+<div class="rounded-lg bg-outline/10 p-3.5 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-inverse-on-surface/70">Transacciones</span>
+<span class="font-headline-md text-headline-md text-on-primary-fixed mt-1">342</span>
+<span class="font-label-sm text-label-sm text-inverse-on-surface/65 mt-1">Ticket prom: $143.04</span>
+</div>
+<div class="rounded-lg bg-outline/10 p-3.5 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-inverse-on-surface/70">Unidades Vendidas</span>
+<span class="font-headline-md text-headline-md text-on-primary-fixed mt-1">518</span>
+<span class="font-label-sm text-label-sm text-inverse-on-surface/65 mt-1">Top: Gorras &amp; Hoodies</span>
+</div>
+</section>
+<!-- Tabla Limpia de Ventas -->
+<section aria-label="Detalle de ventas" class="flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<h2 class="font-title-lg text-title-lg text-on-primary-fixed">Resumen de Operaciones</h2>
+<span class="font-label-sm text-label-sm text-inverse-on-surface/60">MXN • IVA Incluido</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30 text-inverse-on-surface/65">
+<th class="py-2.5 pr-3 font-label-md text-label-md">Fecha / Folio</th>
+<th class="py-2.5 px-3 font-label-md text-label-md">Artículo</th>
+<th class="py-2.5 px-3 font-label-md text-label-md">Pago</th>
+<th class="py-2.5 pl-3 text-right font-label-md text-label-md">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/15 font-body-sm text-body-sm">
+<tr>
+<td class="py-3 pr-3">
+<div class="font-medium text-on-primary-fixed">31 Oct</div>
+<div class="font-label-sm text-label-sm text-inverse-on-surface/60">#V-1042</div>
+</td>
+<td class="py-3 px-3">
+<div class="text-on-primary-fixed">Gorra Snapback Cobalt</div>
+<div class="font-label-sm text-label-sm text-inverse-on-surface/60">SKU: CAP-014 • 2 uds</div>
+</td>
+<td class="py-3 px-3 text-inverse-on-surface/80">Tarjeta</td>
+<td class="py-3 pl-3 text-right font-semibold text-on-primary-fixed">$1,180.00</td>
+</tr>
+<tr>
+<td class="py-3 pr-3">
+<div class="font-medium text-on-primary-fixed">30 Oct</div>
+<div class="font-label-sm text-label-sm text-inverse-on-surface/60">#V-1041</div>
+</td>
+<td class="py-3 px-3">
+<div class="text-on-primary-fixed">Hoodie Oversize Negro</div>
+<div class="font-label-sm text-label-sm text-inverse-on-surface/60">SKU: HD-208 • Talla L</div>
+</td>
+<td class="py-3 px-3 text-inverse-on-surface/80">Efectivo</td>
+<td class="py-3 pl-3 text-right font-semibold text-on-primary-fixed">$1,450.00</td>
+</tr>
+<tr>
+<td class="py-3 pr-3">
+<div class="font-medium text-on-primary-fixed">29 Oct</div>
+<div class="font-label-sm text-label-sm text-inverse-on-surface/60">#V-1040</div>
+</td>
+<td class="py-3 px-3">
+<div class="text-on-primary-fixed">Playera Heavyweight</div>
+<div class="font-label-sm text-label-sm text-inverse-on-surface/60">SKU: TS-092 • 3 uds</div>
+</td>
+<td class="py-3 px-3 text-inverse-on-surface/80">Tarjeta</td>
+<td class="py-3 pl-3 text-right font-semibold text-on-primary-fixed">$1,770.00</td>
+</tr>
+<tr>
+<td class="py-3 pr-3">
+<div class="font-medium text-on-primary-fixed">28 Oct</div>
+<div class="font-label-sm text-label-sm text-inverse-on-surface/60">#V-1039</div>
+</td>
+<td class="py-3 px-3">
+<div class="text-on-primary-fixed">Beanie Tejido Merino</div>
+<div class="font-label-sm text-label-sm text-inverse-on-surface/60">SKU: BN-011 • Azul</div>
+</td>
+<td class="py-3 px-3 text-inverse-on-surface/80">Transfer.</td>
+<td class="py-3 pl-3 text-right font-semibold text-on-primary-fixed">$490.00</td>
+</tr>
+<tr>
+<td class="py-3 pr-3">
+<div class="font-medium text-on-primary-fixed">27 Oct</div>
+<div class="font-label-sm text-label-sm text-inverse-on-surface/60">#V-1038</div>
+</td>
+<td class="py-3 px-3">
+<div class="text-on-primary-fixed">Chaqueta Cortavientos</div>
+<div class="font-label-sm text-label-sm text-inverse-on-surface/60">SKU: JK-405 • Talla M</div>
+</td>
+<td class="py-3 px-3 text-inverse-on-surface/80">Tarjeta</td>
+<td class="py-3 pl-3 text-right font-semibold text-on-primary-fixed">$2,190.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Totals Summary -->
+<div class="mt-2 pt-3 border-t border-outline-variant/30 flex flex-col gap-1.5 items-end">
+<div class="flex justify-between w-full sm:w-64 font-body-sm text-body-sm text-inverse-on-surface/75">
+<span>Subtotal</span>
+<span>$42,172.41</span>
+</div>
+<div class="flex justify-between w-full sm:w-64 font-body-sm text-body-sm text-inverse-on-surface/75">
+<span>IVA (16%)</span>
+<span>$6,747.59</span>
+</div>
+<div class="flex justify-between w-full sm:w-64 font-headline-sm text-headline-sm text-on-primary-fixed pt-1.5 border-t border-outline-variant/20">
+<span>Total Neto</span>
+<span>$48,920.00</span>
+</div>
+</div>
+</section>
+<!-- Document Footer -->
+<footer class="pt-4 border-t border-outline-variant/20 flex flex-col sm:flex-row justify-between items-center gap-2 text-inverse-on-surface/60">
+<span class="font-label-sm text-label-sm">Generado automáticamente por CobaltPOS</span>
+<span class="font-label-sm text-label-sm">V 0.0.1 • Documento válido para control interno</span>
+</footer>
+</article>
+</main>
+<!-- Barra inferior con botones "Compartir" y "Descargar" -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-surface-container shadow-lg px-4 py-3 flex justify-center">
+<div class="w-full max-w-2xl flex items-center gap-3">
+<button class="flex-1 h-12 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-variant active:scale-98 transition-all duration-200 flex items-center justify-center gap-2 font-label-lg text-label-lg" onclick="showToast('Abriendo opciones para compartir...')" type="button">
+<span class="material-symbols-outlined">share</span>
+<span>Compartir</span>
+</button>
+<button class="flex-1 h-12 rounded-xl bg-primary-container text-primary-fixed hover:bg-inverse-primary active:scale-98 transition-all duration-200 flex items-center justify-center gap-2 font-label-lg text-label-lg shadow-md" onclick="showToast('Descargando Reporte_Mensual_Oct_2023.pdf...')" type="button">
+<span class="material-symbols-outlined">download</span>
+<span>Descargar</span>
+</button>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-surface-container-highest text-on-surface shadow-xl font-label-md text-label-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2" id="toast">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span id="toast-message">Acción completada</span>
+</div>
+<script>
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2500);
+    }
+  </script>
+</body></html>

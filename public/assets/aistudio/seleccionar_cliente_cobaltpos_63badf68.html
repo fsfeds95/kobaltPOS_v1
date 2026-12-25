@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobaltPOS - Seleccionar Cliente</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar (Shared Component) -->
+<header class="bg-surface dark:bg-surface docked full-width top-0 z-30">
+<div class="flex justify-between items-center w-full px-4 h-16">
+<div class="flex items-center gap-3">
+<button aria-label="Tienda" class="p-2 rounded-xl text-primary dark:text-primary hover:bg-surface-variant dark:hover:bg-surface-variant active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">storefront</span>
+</button>
+<span class="text-title-lg font-title-lg text-on-surface dark:text-on-surface font-extrabold tracking-tight">CobaltPOS</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notificaciones" class="relative p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Underlying Venta Screen (Dimmed Background Context) -->
+<main class="flex-1 px-margin pt-space-sm pb-24 opacity-40 pointer-events-none select-none overflow-hidden">
+<div class="max-w-3xl mx-auto space-y-space-md">
+<!-- Total Banner -->
+<div class="bg-surface-container rounded-xl p-space-md flex items-center justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Total a cobrar</p>
+<p class="font-display-lg-mobile text-display-lg-mobile text-on-surface">$148.50</p>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high font-label-md text-label-md text-secondary">
+<span class="material-symbols-outlined text-[16px]">person</span>
+            Sin cliente
+          </span>
+</div>
+</div>
+<!-- Cart Items Preview -->
+<div class="space-y-space-sm">
+<div class="bg-surface-container rounded-xl p-space-md flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">checkroom</span>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Gorra Snapback Cobalt</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: CAP-092 · Talla Única</p>
+</div>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">$45.00</p>
+</div>
+<div class="bg-surface-container rounded-xl p-space-md flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">apparel</span>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Sudadera Heavyweight</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SKU: HD-410 · Talla L</p>
+</div>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">$103.50</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Backdrop Overlay -->
+<div class="fixed inset-0 bg-surface-container-lowest/75 backdrop-blur-sm z-40"></div>
+<!-- Bottom Sheet: Cliente -->
+<section class="fixed inset-x-0 bottom-0 z-50 flex justify-center" id="cliente-sheet">
+<div class="w-full max-w-xl bg-surface-container rounded-t-[24px] shadow-2xl border-t border-outline-variant/20 flex flex-col max-h-[777px]">
+<!-- Drag Handle -->
+<div class="flex justify-center pt-3 pb-1">
+<div class="w-10 h-1 rounded-full bg-outline-variant"></div>
+</div>
+<!-- Sheet Header -->
+<div class="px-space-md pt-space-xs pb-space-sm flex items-center justify-between">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Cliente</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Asigna un cliente a esta venta</p>
+</div>
+<button aria-label="Cerrar" class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant active:scale-95 transition-all" onclick="toggleNuevoClienteForm(false)" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Search Input -->
+<div class="px-space-md pb-space-md">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-low border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-secondary-container focus:ring-1 focus:ring-secondary-container transition-colors" id="search-cliente" placeholder="Buscar por nombre o teléfono..." type="text"/>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto no-scrollbar px-space-md pb-space-lg space-y-space-md">
+<!-- Highlighted Option: Consumidor final -->
+<button class="w-full flex items-center justify-between p-space-md rounded-xl bg-primary-container/30 border border-primary/30 hover:bg-primary-container/50 active:scale-[0.99] transition-all text-left group" onclick="selectCustomer('Consumidor final', 'Venta rápida sin registro')" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-primary-container text-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">person_off</span>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Consumidor final</p>
+<p class="font-body-sm text-body-sm text-on-primary-container">Comprobante estándar sin datos fiscales</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary-container group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<!-- Recent Customers List -->
+<div class="space-y-space-sm" id="recent-customers-section">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-label-md text-label-md text-on-surface-variant">Clientes recientes</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="customer-count">4 encontrados</span>
+</div>
+<div class="space-y-space-sm" id="customers-list">
+<!-- Customer 1 -->
+<button class="customer-item w-full flex items-center justify-between p-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high active:scale-[0.99] transition-all text-left" data-name="Mateo Rodríguez" data-phone="+52 55 4120 8891" onclick="selectCustomer('Mateo Rodríguez', '+52 55 4120 8891')" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                  MR
+                </div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Mateo Rodríguez</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">+52 55 4120 8891</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+<!-- Customer 2 -->
+<button class="customer-item w-full flex items-center justify-between p-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high active:scale-[0.99] transition-all text-left" data-name="Valentina Gómez" data-phone="+52 55 8834 1029" onclick="selectCustomer('Valentina Gómez', '+52 55 8834 1029')" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-surface-container-highest text-secondary font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                  VG
+                </div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Valentina Gómez</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">+52 55 8834 1029</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+<!-- Customer 3 -->
+<button class="customer-item w-full flex items-center justify-between p-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high active:scale-[0.99] transition-all text-left" data-name="Carlos Mendoza" data-phone="+52 33 2910 4450" onclick="selectCustomer('Carlos Mendoza', '+52 33 2910 4450')" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                  CM
+                </div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Carlos Mendoza</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">+52 33 2910 4450</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+<!-- Customer 4 -->
+<button class="customer-item w-full flex items-center justify-between p-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high active:scale-[0.99] transition-all text-left" data-name="Sofía Herrera" data-phone="+52 81 1920 7732" onclick="selectCustomer('Sofía Herrera', '+52 81 1920 7732')" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-full bg-surface-container-highest text-tertiary font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                  SH
+                </div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">Sofía Herrera</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">+52 81 1920 7732</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Quick Form: Nuevo cliente (Hidden by default, toggled by button) -->
+<form class="hidden bg-surface-container-low rounded-xl p-space-md border border-outline-variant/40 space-y-space-sm" id="nuevo-cliente-form" onsubmit="handleCreateCustomer(event)">
+<div class="flex items-center justify-between pb-1">
+<h3 class="font-title-lg text-title-lg text-on-surface">Nuevo cliente</h3>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface" onclick="toggleNuevoClienteForm(false)" type="button">Cancelar</button>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="new-name">Nombre completo *</label>
+<input class="w-full h-12 px-3.5 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-secondary-container focus:ring-1 focus:ring-secondary-container" id="new-name" placeholder="Ej. Lucía Fernández" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="new-phone">Teléfono *</label>
+<input class="w-full h-12 px-3.5 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-secondary-container focus:ring-1 focus:ring-secondary-container" id="new-phone" placeholder="Ej. +52 55 1234 5678" required="" type="tel"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="new-doc">Documento / RFC (opcional)</label>
+<input class="w-full h-12 px-3.5 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md focus:outline-none focus:border-secondary-container focus:ring-1 focus:ring-secondary-container" id="new-doc" placeholder="Ej. FERL900101ABC" type="text"/>
+</div>
+<button class="w-full h-12 mt-2 rounded-xl bg-primary-container text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-inverse-primary active:scale-[0.98] transition-all" type="submit">
+<span class="material-symbols-outlined text-[20px]">check</span>
+            Guardar y asignar
+          </button>
+</form>
+</div>
+<!-- Sticky Footer Action: Nuevo cliente -->
+<div class="p-space-md bg-surface-container border-t border-outline-variant/20" id="sheet-footer">
+<button class="w-full h-12 rounded-xl bg-primary-container text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-inverse-primary active:scale-[0.98] transition-all" id="btn-nuevo-cliente" onclick="toggleNuevoClienteForm(true)" type="button">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+          Nuevo cliente
+        </button>
+</div>
+</div>
+</section>
+<!-- Toast Feedback -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-highest text-on-surface shadow-lg border border-secondary-container/40" id="toast">
+<span class="material-symbols-outlined text-secondary-container text-[18px]">check_circle</span>
+<span class="font-label-lg text-label-lg" id="toast-msg">Cliente asignado</span>
+</div>
+<!-- BottomNavBar (Shared Component - Mobile) -->
+<nav class="md:hidden bg-surface-container dark:bg-surface-container fixed bottom-0 left-0 w-full z-30 flex justify-around items-center px-2 py-2 shadow-lg dark:shadow-lg opacity-40 pointer-events-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Inicio</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="font-label-sm text-label-sm mt-0.5">Ventas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5" href="#">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm mt-0.5">Escanear</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-0.5">Inventario</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm mt-0.5">Ajustes</span>
+</a>
+</nav>
+<script>
+    const searchInput = document.getElementById('search-cliente');
+    const customerItems = document.querySelectorAll('.customer-item');
+    const customerCount = document.getElementById('customer-count');
+    const nuevoForm = document.getElementById('nuevo-cliente-form');
+    const sheetFooter = document.getElementById('sheet-footer');
+    const recentSection = document.getElementById('recent-customers-section');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      let visible = 0;
+      customerItems.forEach(item => {
+        const name = item.dataset.name.toLowerCase();
+        const phone = item.dataset.phone.toLowerCase();
+        if (name.includes(query) || phone.includes(query)) {
+          item.classList.remove('hidden');
+          visible++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+      customerCount.textContent = `${visible} encontrado${visible === 1 ? '' : 's'}`;
+    });
+
+    function toggleNuevoClienteForm(show) {
+      if (show) {
+        nuevoForm.classList.remove('hidden');
+        sheetFooter.classList.add('hidden');
+        recentSection.classList.add('hidden');
+        document.getElementById('new-name').focus();
+      } else {
+        nuevoForm.classList.add('hidden');
+        sheetFooter.classList.remove('hidden');
+        recentSection.classList.remove('hidden');
+      }
+    }
+
+    function selectCustomer(name, detail) {
+      showToast(`Cliente: ${name}`);
+    }
+
+    function handleCreateCustomer(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-name').value.trim();
+      if (!name) return;
+      toggleNuevoClienteForm(false);
+      e.target.reset();
+      showToast(`Nuevo cliente asignado: ${name}`);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+  </script>
+</body></html>

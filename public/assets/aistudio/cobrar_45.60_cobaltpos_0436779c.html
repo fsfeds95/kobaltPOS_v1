@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>CobaltPOS - Cobrar $45.60</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-surface">
+<header class="sticky top-0 z-40 bg-surface-container h-16 px-4 flex items-center justify-between">
+<button aria-label="Volver" class="w-12 h-12 -ml-2 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight">Cobrar</span>
+</div>
+<button aria-label="Ver detalle" class="w-12 h-12 -mr-2 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined">receipt_long</span>
+</button>
+</header>
+<main class="flex-1 px-4 pt-4 pb-28 max-w-lg w-full mx-auto flex flex-col gap-space-md">
+<section class="bg-surface-container rounded-xl p-5 flex flex-col items-center text-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Total a cobrar</span>
+<div class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-tight">$45.60</div>
+<div class="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">shopping_bag</span>
+<span>3 artículos · IVA incl.</span>
+</div>
+</section>
+<section class="flex flex-col gap-space-sm">
+<h2 class="font-label-lg text-label-lg text-on-surface-variant px-1">Método de pago</h2>
+<div class="grid grid-cols-2 gap-3" id="payment-grid">
+<button class="payment-tile active min-h-[76px] p-3.5 rounded-xl bg-primary-container text-on-surface ring-2 ring-secondary-container flex flex-col items-start justify-between gap-2 transition-all active:scale-[0.98]" data-method="Efectivo" type="button">
+<div class="w-full flex items-center justify-between">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="check-indicator w-2 h-2 rounded-full bg-secondary-container"></span>
+</div>
+<span class="font-label-lg text-label-lg font-semibold">Efectivo</span>
+</button>
+<button class="payment-tile min-h-[76px] p-3.5 rounded-xl bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex flex-col items-start justify-between gap-2 transition-all active:scale-[0.98]" data-method="Tarjeta" type="button">
+<div class="w-full flex items-center justify-between">
+<span class="material-symbols-outlined">credit_card</span>
+<span class="check-indicator w-2 h-2 rounded-full bg-transparent"></span>
+</div>
+<span class="font-label-lg text-label-lg">Tarjeta</span>
+</button>
+<button class="payment-tile min-h-[76px] p-3.5 rounded-xl bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex flex-col items-start justify-between gap-2 transition-all active:scale-[0.98]" data-method="Pago móvil" type="button">
+<div class="w-full flex items-center justify-between">
+<span class="material-symbols-outlined">smartphone</span>
+<span class="check-indicator w-2 h-2 rounded-full bg-transparent"></span>
+</div>
+<span class="font-label-lg text-label-lg">Pago móvil</span>
+</button>
+<button class="payment-tile min-h-[76px] p-3.5 rounded-xl bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface flex flex-col items-start justify-between gap-2 transition-all active:scale-[0.98]" data-method="Mixto" type="button">
+<div class="w-full flex items-center justify-between">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="check-indicator w-2 h-2 rounded-full bg-transparent"></span>
+</div>
+<span class="font-label-lg text-label-lg">Mixto</span>
+</button>
+</div>
+</section>
+<section class="bg-surface-container rounded-xl p-4 flex flex-col gap-space-md" id="cash-section">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface-variant" for="amount-received">Monto recibido</label>
+<span class="font-label-sm text-label-sm text-primary">Efectivo</span>
+</div>
+<div class="flex items-center h-14 px-4 rounded-xl bg-surface-container-low border border-outline-variant focus-within:border-secondary-container transition-colors">
+<span class="font-headline-md text-headline-md text-on-surface-variant mr-2">$</span>
+<input class="w-full bg-transparent border-none p-0 font-headline-md text-headline-md text-on-surface focus:ring-0 placeholder:text-outline" id="amount-received" min="0" placeholder="0.00" step="0.01" type="number" value="50.00"/>
+<button aria-label="Limpiar monto" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="clear-amount" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pb-1">
+<button class="quick-chip px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" data-quick="45.60" type="button">Exacto ($45.60)</button>
+<button class="quick-chip px-3 py-1.5 rounded-full bg-primary-container text-on-surface border border-secondary-container font-label-md text-label-md whitespace-nowrap transition-colors" data-quick="50.00" type="button">$50.00</button>
+<button class="quick-chip px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" data-quick="60.00" type="button">$60.00</button>
+<button class="quick-chip px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-primary-container hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" data-quick="100.00" type="button">$100.00</button>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Cambio</span>
+<span class="font-body-sm text-body-sm text-secondary" id="change-status">Listo para entregar</span>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-secondary" id="change-display">$4.40</div>
+</div>
+</section>
+<section class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="reference-input">Referencia (opcional)</label>
+<div class="flex items-center h-12 px-4 rounded-xl bg-surface-container border border-outline-variant focus-within:border-secondary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 text-[20px]">tag</span>
+<input class="w-full bg-transparent border-none p-0 font-body-md text-body-md text-on-surface focus:ring-0 placeholder:text-outline" id="reference-input" placeholder="Nro. de aprobación, últimos 4 dígitos o nota" type="text"/>
+</div>
+</section>
+</main>
+<footer class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container/95 backdrop-blur-md px-4 py-3">
+<div class="max-w-lg mx-auto">
+<button class="w-full h-14 rounded-xl bg-primary-container text-on-surface font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all" id="confirm-btn" type="button">
+<span class="material-symbols-outlined text-secondary-container">check_circle</span>
+<span>Confirmar venta</span>
+</button>
+</div>
+</footer>
+<script>
+    const TOTAL = 45.60;
+    const amountInput = document.getElementById('amount-received');
+    const changeDisplay = document.getElementById('change-display');
+    const changeStatus = document.getElementById('change-status');
+    const clearBtn = document.getElementById('clear-amount');
+    const quickChips = document.querySelectorAll('.quick-chip');
+    const paymentTiles = document.querySelectorAll('.payment-tile');
+    const confirmBtn = document.getElementById('confirm-btn');
+
+    function updateChange() {
+      const received = parseFloat(amountInput.value) || 0;
+      const diff = received - TOTAL;
+      if (diff >= 0) {
+        changeDisplay.textContent = `$${diff.toFixed(2)}`;
+        changeDisplay.classList.remove('text-error');
+        changeDisplay.classList.add('text-secondary');
+        changeStatus.textContent = diff === 0 ? 'Monto exacto' : 'Listo para entregar';
+        changeStatus.classList.remove('text-error');
+        changeStatus.classList.add('text-secondary');
+      } else {
+        changeDisplay.textContent = `-$${Math.abs(diff).toFixed(2)}`;
+        changeDisplay.classList.remove('text-secondary');
+        changeDisplay.classList.add('text-error');
+        changeStatus.textContent = 'Monto insuficiente';
+        changeStatus.classList.remove('text-secondary');
+        changeStatus.classList.add('text-error');
+      }
+    }
+
+    amountInput.addEventListener('input', () => {
+      quickChips.forEach(c => {
+        c.classList.remove('bg-primary-container', 'text-on-surface', 'border', 'border-secondary-container');
+        c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      });
+      updateChange();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      amountInput.value = '';
+      amountInput.focus();
+      updateChange();
+    });
+
+    quickChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const val = parseFloat(chip.dataset.quick).toFixed(2);
+        amountInput.value = val;
+        quickChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-surface', 'border', 'border-secondary-container');
+          c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+        });
+        chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+        chip.classList.add('bg-primary-container', 'text-on-surface', 'border', 'border-secondary-container');
+        updateChange();
+      });
+    });
+
+    paymentTiles.forEach(tile => {
+      tile.addEventListener('click', () => {
+        paymentTiles.forEach(t => {
+          t.classList.remove('active', 'bg-primary-container', 'text-on-surface', 'ring-2', 'ring-secondary-container');
+          t.classList.add('bg-surface-container', 'text-on-surface-variant');
+          const icon = t.querySelector('.material-symbols-outlined');
+          icon.classList.remove('text-secondary-container');
+          icon.style.fontVariationSettings = "'FILL' 0";
+          t.querySelector('.check-indicator').classList.remove('bg-secondary-container');
+          t.querySelector('.check-indicator').classList.add('bg-transparent');
+          t.querySelector('span:last-child').classList.remove('font-semibold');
+        });
+
+        tile.classList.add('active', 'bg-primary-container', 'text-on-surface', 'ring-2', 'ring-secondary-container');
+        tile.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        const activeIcon = tile.querySelector('.material-symbols-outlined');
+        activeIcon.classList.add('text-secondary-container');
+        activeIcon.style.fontVariationSettings = "'FILL' 1";
+        tile.querySelector('.check-indicator').classList.add('bg-secondary-container');
+        tile.querySelector('.check-indicator').classList.remove('bg-transparent');
+        tile.querySelector('span:last-child').classList.add('font-semibold');
+      });
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      const originalHTML = confirmBtn.innerHTML;
+      confirmBtn.innerHTML = `<span class="material-symbols-outlined text-secondary-container">done_all</span><span>Venta confirmada</span>`;
+      setTimeout(() => {
+        confirmBtn.innerHTML = originalHTML;
+      }, 1500);
+    });
+  </script>
+</body></html>

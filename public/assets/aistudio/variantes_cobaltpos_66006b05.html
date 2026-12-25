@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobaltPOS - Variantes de Producto</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Hide number input spinners for clean POS numeric entry */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    .bicolor-swatch {
+      background: linear-gradient(135deg, #121319 50%, #dc2626 50%);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-surface min-h-screen pb-32">
+<!-- TopAppBar (Task-Focused Sub-Page) -->
+<header class="sticky top-0 z-40 bg-surface-container w-full px-4 h-16 flex justify-between items-center transition-all duration-200">
+<div class="flex items-center gap-3">
+<button aria-label="Volver" class="w-12 h-12 -ml-2 flex items-center justify-center rounded-xl text-on-surface hover:bg-surface-variant active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">Variantes</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">CobaltPOS · Catálogo</p>
+</div>
+</div>
+<button class="px-3 py-2 rounded-xl text-primary font-label-md text-label-md hover:bg-surface-variant active:scale-95 transition-all duration-200 flex items-center gap-1.5" id="reset-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Restablecer</span>
+</button>
+</header>
+<main class="max-w-3xl mx-auto px-margin pt-space-md space-y-space-lg">
+<!-- Product Context Card -->
+<section class="bg-surface-container rounded-[20px] p-space-md flex items-center gap-4">
+<div class="w-16 h-16 rounded-xl overflow-hidden bg-surface-container-high shrink-0">
+<img class="w-full h-full object-cover" data-alt="A sleek, modern structured snapback baseball cap in matte black and crimson red, photographed in a minimalist dark-mode boutique retail studio with subtle cyan rim lighting, crisp fabric texture, high-contrast dark slate background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9ig_ISuXLF7CYnTpZNvIzEJaxHSACZB7riSYg2QfEu35DIoDmp2Dlr0GbkwEpHzHK511CsZvsz6KEf_RkVA-yBYJnd7w09aH6iS45oL3whTcmj5Hkfdqw6F8JggyExUQdwc_Z1H_QReEFu3jAgyKCunljhxlVNCawBi2APkX_32p2xattUlawlnsGheL1qWhNm_PMfyFxLSMs4rDtL22ufWAnHKUipJvOHgxFTI8"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-secondary-container font-label-sm text-label-sm">SKU: GOR-042</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Base: $28.00</span>
+</div>
+<h2 class="font-title-lg text-title-lg text-on-surface truncate mt-1">Gorra Snapback Pro</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Configura tallas, colores y stock por combinación</p>
+</div>
+</section>
+<!-- Tallas (Pill Chips) -->
+<section class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-label-lg text-label-lg text-on-surface">Tallas</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="size-count-label">4 seleccionadas</span>
+</div>
+<div class="flex flex-wrap gap-2" id="size-chips">
+<button class="size-chip min-h-[44px] px-4 py-2 rounded-full font-label-lg text-label-lg transition-all duration-200 active:scale-95 bg-primary-container text-on-surface border border-secondary-container flex items-center gap-1.5" data-size="Única" type="button">
+<span>Única</span>
+</button>
+<button class="size-chip min-h-[44px] px-4 py-2 rounded-full font-label-lg text-label-lg transition-all duration-200 active:scale-95 bg-primary-container text-on-surface border border-secondary-container flex items-center gap-1.5" data-size="Ajustable" type="button">
+<span>Ajustable</span>
+</button>
+<button class="size-chip min-h-[44px] px-4 py-2 rounded-full font-label-lg text-label-lg transition-all duration-200 active:scale-95 bg-primary-container text-on-surface border border-secondary-container flex items-center gap-1.5" data-size="S/M" type="button">
+<span>S/M</span>
+</button>
+<button class="size-chip min-h-[44px] px-4 py-2 rounded-full font-label-lg text-label-lg transition-all duration-200 active:scale-95 bg-primary-container text-on-surface border border-secondary-container flex items-center gap-1.5" data-size="L/XL" type="button">
+<span>L/XL</span>
+</button>
+</div>
+</section>
+<!-- Colores (Circular Swatches including Bicolor) -->
+<section class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-label-lg text-label-lg text-on-surface">Colores</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="color-count-label">3 seleccionados</span>
+</div>
+<div class="grid grid-cols-5 gap-3 bg-surface-container rounded-[20px] p-space-md" id="color-swatches">
+<!-- Negro -->
+<button aria-pressed="true" class="color-swatch group flex flex-col items-center gap-1.5 p-1 rounded-xl active:scale-95 transition-all duration-200" data-color="Negro" type="button">
+<span class="swatch-ring w-11 h-11 rounded-full flex items-center justify-center ring-2 ring-secondary-container ring-offset-2 ring-offset-surface-container bg-surface-container-lowest">
+<span class="material-symbols-outlined text-on-surface text-[18px]">check</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface">Negro</span>
+</button>
+<!-- Bicolor (Negro/Rojo diagonal split) -->
+<button aria-pressed="true" class="color-swatch group flex flex-col items-center gap-1.5 p-1 rounded-xl active:scale-95 transition-all duration-200" data-color="Bicolor" type="button">
+<span class="swatch-ring w-11 h-11 rounded-full flex items-center justify-center ring-2 ring-secondary-container ring-offset-2 ring-offset-surface-container bicolor-swatch">
+<span class="material-symbols-outlined text-on-surface text-[18px] drop-shadow">check</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface">Bicolor</span>
+</button>
+<!-- Cobalto -->
+<button aria-pressed="true" class="color-swatch group flex flex-col items-center gap-1.5 p-1 rounded-xl active:scale-95 transition-all duration-200" data-color="Cobalto" type="button">
+<span class="swatch-ring w-11 h-11 rounded-full flex items-center justify-center ring-2 ring-secondary-container ring-offset-2 ring-offset-surface-container bg-primary-container">
+<span class="material-symbols-outlined text-on-surface text-[18px]">check</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface">Cobalto</span>
+</button>
+<!-- Arena -->
+<button aria-pressed="false" class="color-swatch group flex flex-col items-center gap-1.5 p-1 rounded-xl active:scale-95 transition-all duration-200 opacity-60 hover:opacity-100" data-color="Arena" type="button">
+<span class="swatch-ring w-11 h-11 rounded-full flex items-center justify-center bg-tertiary-fixed border border-outline-variant">
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Arena</span>
+</button>
+<!-- Blanco -->
+<button aria-pressed="false" class="color-swatch group flex flex-col items-center gap-1.5 p-1 rounded-xl active:scale-95 transition-all duration-200 opacity-60 hover:opacity-100" data-color="Blanco" type="button">
+<span class="swatch-ring w-11 h-11 rounded-full flex items-center justify-center bg-on-surface border border-outline-variant">
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Blanco</span>
+</button>
+</div>
+</section>
+<!-- Matriz de Variantes (Talla x Color) -->
+<section class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-label-lg text-label-lg text-on-surface">Matriz de stock y precio</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Precio opcional</span>
+</div>
+<div class="space-y-3" id="matrix-container">
+<!-- Matrix rows injected by JS -->
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Summary & Cobalt Action Button -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-surface-container shadow-lg px-4 py-3">
+<div class="max-w-3xl mx-auto flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface" id="summary-text">12 variantes · 48 unidades</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Listo para POS</span>
+</div>
+<button class="w-full min-h-[48px] bg-primary-container hover:bg-inverse-primary text-on-surface font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2 active:scale-[0.98] transition-all duration-200 shadow-lg" id="save-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Guardar variantes</span>
+</button>
+</div>
+</div>
+<script>
+    (function () {
+      const allSizes = ["Única", "Ajustable", "S/M", "L/XL"];
+      const allColors = [
+        { name: "Negro", swatchClass: "bg-surface-container-lowest" },
+        { name: "Bicolor", swatchClass: "bicolor-swatch" },
+        { name: "Cobalto", swatchClass: "bg-primary-container" },
+        { name: "Arena", swatchClass: "bg-tertiary-fixed" },
+        { name: "Blanco", swatchClass: "bg-on-surface" }
+      ];
+
+      let selectedSizes = new Set(["Única", "Ajustable", "S/M", "L/XL"]);
+      let selectedColors = new Set(["Negro", "Bicolor", "Cobalto"]);
+
+      // Store stock and optional price per key "Size|Color"
+      const variantData = {};
+      function initDefaultData() {
+        allSizes.forEach(s => {
+          allColors.forEach(c => {
+            const key = `${s}|${c.name}`;
+            if (!variantData[key]) {
+              variantData[key] = { stock: 4, price: "" };
+            }
+          });
+        });
+      }
+      initDefaultData();
+
+      const matrixContainer = document.getElementById("matrix-container");
+      const summaryText = document.getElementById("summary-text");
+      const sizeCountLabel = document.getElementById("size-count-label");
+      const colorCountLabel = document.getElementById("color-count-label");
+
+      function updateSummary() {
+        let variantCount = 0;
+        let totalUnits = 0;
+        selectedSizes.forEach(s => {
+          selectedColors.forEach(c => {
+            variantCount++;
+            const key = `${s}|${c}`;
+            totalUnits += Number(variantData[key]?.stock || 0);
+          });
+        });
+        summaryText.textContent = `${variantCount} variantes · ${totalUnits} unidades`;
+        sizeCountLabel.textContent = `${selectedSizes.size} ${selectedSizes.size === 1 ? "seleccionada" : "seleccionadas"}`;
+        colorCountLabel.textContent = `${selectedColors.size} ${selectedColors.size === 1 ? "seleccionado" : "seleccionados"}`;
+      }
+
+      function renderMatrix() {
+        matrixContainer.innerHTML = "";
+
+        if (selectedSizes.size === 0 || selectedColors.size === 0) {
+          matrixContainer.innerHTML = `
+            <div class="bg-surface-container rounded-[20px] p-6 text-center">
+              <span class="material-symbols-outlined text-on-surface-variant text-[32px] mb-2">grid_off</span>
+              <p class="font-body-md text-body-md text-on-surface-variant">Selecciona al menos una talla y un color para generar la matriz.</p>
+            </div>
+          `;
+          updateSummary();
+          return;
+        }
+
+        allSizes.forEach(size => {
+          if (!selectedSizes.has(size)) return;
+
+          const sizeGroup = document.createElement("div");
+          sizeGroup.className = "bg-surface-container rounded-[20px] p-space-md space-y-3";
+
+          const header = document.createElement("div");
+          header.className = "flex items-center justify-between pb-1";
+          header.innerHTML = `
+            <span class="font-title-lg text-title-lg text-on-surface">Talla ${size}</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant">${selectedColors.size} colores</span>
+          `;
+          sizeGroup.appendChild(header);
+
+          allColors.forEach(colorObj => {
+            if (!selectedColors.has(colorObj.name)) return;
+            const key = `${size}|${colorObj.name}`;
+            const data = variantData[key];
+
+            const row = document.createElement("div");
+            row.className = "bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-3";
+
+            row.innerHTML = `
+              <div class="flex items-center gap-2.5 min-w-[96px]">
+                <span class="w-5 h-5 rounded-full shrink-0 border border-outline-variant ${colorObj.swatchClass}"></span>
+                <span class="font-label-lg text-label-lg text-on-surface truncate">${colorObj.name}</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <!-- Editable Stock Cell -->
+                <div class="flex items-center bg-surface-container-high rounded-xl h-12 px-1">
+                  <button type="button" data-action="dec" data-key="${key}" class="w-9 h-10 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant active:scale-90 transition-all" aria-label="Disminuir stock">
+                    <span class="material-symbols-outlined text-[18px]">remove</span>
+                  </button>
+                  <input type="number" min="0" value="${data.stock}" data-field="stock" data-key="${key}" class="w-12 bg-transparent border-0 text-center font-headline-sm text-headline-sm text-on-surface focus:ring-0 p-0" aria-label="Stock ${size} ${colorObj.name}">
+                  <button type="button" data-action="inc" data-key="${key}" class="w-9 h-10 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-variant active:scale-90 transition-all" aria-label="Aumentar stock">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                </div>
+
+                <!-- Optional Price Field -->
+                <div class="relative w-24">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 font-label-md text-label-md text-on-surface-variant">$</span>
+                  <input type="number" step="0.01" min="0" placeholder="28.00" value="${data.price}" data-field="price" data-key="${key}" class="w-full h-12 pl-6 pr-2 bg-surface-container-high rounded-xl border border-transparent focus:border-secondary-container focus:ring-0 font-body-md text-body-md text-on-surface placeholder:text-outline" aria-label="Precio opcional ${size} ${colorObj.name}">
+                </div>
+              </div>
+            `;
+
+            sizeGroup.appendChild(row);
+          });
+
+          matrixContainer.appendChild(sizeGroup);
+        });
+
+        updateSummary();
+      }
+
+      // Size chip toggles
+      document.querySelectorAll(".size-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const size = chip.dataset.size;
+          if (selectedSizes.has(size)) {
+            selectedSizes.delete(size);
+            chip.classList.remove("bg-primary-container", "text-on-surface", "border-secondary-container");
+            chip.classList.add("bg-surface-container", "text-on-surface-variant", "border-outline-variant");
+          } else {
+            selectedSizes.add(size);
+            chip.classList.remove("bg-surface-container", "text-on-surface-variant", "border-outline-variant");
+            chip.classList.add("bg-primary-container", "text-on-surface", "border-secondary-container");
+          }
+          renderMatrix();
+        });
+      });
+
+      // Color swatch toggles
+      document.querySelectorAll(".color-swatch").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const color = btn.dataset.color;
+          const ring = btn.querySelector(".swatch-ring");
+          const label = btn.querySelector("span:last-child");
+
+          if (selectedColors.has(color)) {
+            selectedColors.delete(color);
+            btn.setAttribute("aria-pressed", "false");
+            btn.classList.add("opacity-60", "hover:opacity-100");
+            ring.classList.remove("ring-2", "ring-secondary-container", "ring-offset-2", "ring-offset-surface-container");
+            ring.innerHTML = "";
+            label.classList.remove("text-on-surface");
+            label.classList.add("text-on-surface-variant");
+          } else {
+            selectedColors.add(color);
+            btn.setAttribute("aria-pressed", "true");
+            btn.classList.remove("opacity-60", "hover:opacity-100");
+            ring.classList.add("ring-2", "ring-secondary-container", "ring-offset-2", "ring-offset-surface-container");
+            const checkColor = color === "Blanco" || color === "Arena" ? "text-on-primary-fixed" : "text-on-surface";
+            ring.innerHTML = `<span class="material-symbols-outlined ${checkColor} text-[18px]">check</span>`;
+            label.classList.remove("text-on-surface-variant");
+            label.classList.add("text-on-surface");
+          }
+          renderMatrix();
+        });
+      });
+
+      // Matrix event delegation
+      matrixContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const key = btn.dataset.key;
+        const action = btn.dataset.action;
+        if (action === "inc") {
+          variantData[key].stock = Number(variantData[key].stock) + 1;
+        } else if (action === "dec") {
+          variantData[key].stock = Math.max(0, Number(variantData[key].stock) - 1);
+        }
+        const input = matrixContainer.querySelector(`input[data-field="stock"][data-key="${key}"]`);
+        if (input) input.value = variantData[key].stock;
+        updateSummary();
+      });
+
+      matrixContainer.addEventListener("input", (e) => {
+        const input = e.target;
+        const key = input.dataset.key;
+        const field = input.dataset.field;
+        if (!key || !field) return;
+
+        if (field === "stock") {
+          variantData[key].stock = Math.max(0, parseInt(input.value || "0", 10));
+          updateSummary();
+        } else if (field === "price") {
+          variantData[key].price = input.value;
+        }
+      });
+
+      // Save feedback
+      document.getElementById("save-btn").addEventListener("click", function () {
+        const btn = this;
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = `<span class="material-symbols-outlined text-[20px]">done_all</span><span>Variantes guardadas</span>`;
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+        }, 1600);
+      });
+
+      // Reset
+      document.getElementById("reset-btn").addEventListener("click", () => {
+        allSizes.forEach(s => {
+          allColors.forEach(c => {
+            variantData[`${s}|${c.name}`] = { stock: 4, price: "" };
+          });
+        });
+        renderMatrix();
+      });
+
+      // Initial render
+      renderMatrix();
+    })();
+  </script>
+</body></html>

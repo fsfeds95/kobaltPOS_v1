@@ -1,0 +1,19 @@
+{
+  "name": "kobaltpos-telegram-bot",
+  "version": "1.0.0",
+  "description": "Bot de Telegram conectado a kobaltPOS (Firebase Firestore) para catálogo, compras, apartados con abono y validación de pagos.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/index.js && node --check src/logic.js && node --check src/assistant.js && node --check src/firebase.js && node --check src/bot.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "firebase-admin": "^13.0.2"
+  }
+}

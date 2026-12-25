@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>CobaltPOS - Escáner: Código de barras detectado</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": [
+              "Manrope"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Manrope"
+            ],
+            "display-lg": [
+              "Manrope"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "title-lg": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Manrope"
+            ],
+            "headline-md": [
+              "Manrope"
+            ]
+          },
+          "fontSize": {
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "display-lg": [
+              "40px",
+              {
+                "lineHeight": "48px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "title-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-surface overflow-hidden">
+<!-- Full-screen Camera Viewport -->
+<main class="relative w-full h-[884px] flex flex-col justify-between overflow-hidden bg-surface-container-lowest">
+<!-- Camera Feed Simulation -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover object-center" data-alt="Close-up point-of-sale camera view of a black apparel hangtag with a crisp white barcode resting on folded dark cotton fabric at a modern boutique retail counter. Dim moody ambient lighting with subtle cobalt blue and cyan reflections, shallow depth of field, sleek dark-mode retail aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMgKb3PT0F-jSzuAW3XoiMSOxljJABSssQd1ddTUaPOqF0sAp0gxd9RHDc1IM0g8UL7FigAPxkRh3wCR8PFn6xirCItzypZH9g5FnKU-HNJIwXZrD3eMcFi4UKwuc8NyWX2fBdwqaEwsywis8xfS2SGeAriSuZ8e2BigSoa-1XLvCCspykHN0xn_-GiNjvCPyQGCC6XL5aSfbE6s6yEhpIxO7q93D8JklInJ7Hr7I"/>
+<!-- Dark Translucent Overlay -->
+<div class="absolute inset-0 bg-surface-container-lowest/70 backdrop-blur-[2px]"></div>
+</div>
+<!-- Top Overlay Controls -->
+<header class="relative z-20 flex items-center justify-between px-4 pt-4 pb-2">
+<div class="flex items-center gap-2 bg-surface-container/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-outline-variant/40">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">Código detectado</span>
+</div>
+<!-- Flashlight Off Button -->
+<button aria-label="Linterna apagada" class="w-12 h-12 rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface active:scale-95 transition-all duration-200" id="flash-toggle" type="button">
+<span class="material-symbols-outlined">flash_off</span>
+</button>
+</header>
+<!-- Locked Cobalt Blue Rectangular Reticle -->
+<section class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pb-8">
+<div class="relative w-full max-w-[300px] h-[168px] rounded-xl border-2 border-primary-container bg-primary-container/10 shadow-[0_0_28px_rgba(0,59,149,0.55)] flex items-center justify-center">
+<!-- Corner Accents -->
+<span class="absolute -top-0.5 -left-0.5 w-6 h-6 border-t-4 border-l-4 border-secondary-container rounded-tl-xl"></span>
+<span class="absolute -top-0.5 -right-0.5 w-6 h-6 border-t-4 border-r-4 border-secondary-container rounded-tr-xl"></span>
+<span class="absolute -bottom-0.5 -left-0.5 w-6 h-6 border-b-4 border-l-4 border-secondary-container rounded-bl-xl"></span>
+<span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 border-b-4 border-r-4 border-secondary-container rounded-br-xl"></span>
+<!-- Locked Indicator Badge -->
+<div class="flex items-center gap-1.5 bg-primary-container text-primary-fixed px-3 py-1 rounded-full shadow-md">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="font-label-sm text-label-sm">Bloqueado</span>
+</div>
+</div>
+</section>
+<!-- Bottom Sheet: Barcode Detected -->
+<section aria-label="Detalles del código de barras detectado" class="relative z-30 w-full bg-surface-container rounded-t-3xl border-t border-outline-variant/40 px-4 pt-3 pb-6 shadow-2xl">
+<!-- Sheet Drag Handle -->
+<div class="w-10 h-1 bg-outline-variant rounded-full mx-auto mb-4"></div>
+<!-- Barcode Chip & Number -->
+<div class="flex items-center justify-between gap-3 mb-4">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/40 border border-primary/30 text-primary">
+<span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+<span class="font-label-md text-label-md">Código de barras</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-wider">7591234567890</span>
+</div>
+<!-- Existing Product Card -->
+<div class="bg-surface-container-high rounded-xl p-3.5 border border-outline-variant/30 flex items-center gap-3.5 mb-5">
+<!-- Product Thumbnail -->
+<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container-lowest shrink-0 border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="Studio product photograph of a black oversize cotton t-shirt neatly folded on a dark slate retail surface. Crisp directional lighting highlighting the heavy cotton texture, minimalist boutique streetwear aesthetic, dark-mode background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBudjmUdbpa6RqiKBXaQdcukDwgJtoFwDOEP6ptjOj_mFA21aK8d41GUWcDXb4dX2-SMCgShqIj0AxUOUizU-XMc2rDbpJAHd9o0y2IhvQumIrKCHkq-61qjeslFF78Q0ErvIdLgUaZkEZ-4_Oc43GjdUqTMox4UzqkmCv-MPKiY2QJfEYDoYh9ADK4kGhVP1FyW0HMmqkxNRF6lvSsBcvNC5VcNgDHGYnhcVmlbpU"/>
+</div>
+<!-- Product Details -->
+<div class="flex-1 min-w-0">
+<h1 class="font-headline-sm text-headline-sm text-on-surface truncate mb-1">Franela Oversize</h1>
+<!-- Variant & Stock Chips -->
+<div class="flex flex-wrap items-center gap-2 mb-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-label-sm">
+              M · Negro
+            </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-secondary font-label-sm text-label-sm border border-outline-variant/30">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+              Stock: 8
+            </span>
+</div>
+<!-- Price -->
+<p class="font-headline-md text-headline-md text-on-surface">$12.00</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2.5">
+<button class="w-full h-12 rounded-xl bg-primary-container text-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-inverse-primary active:scale-[0.98] transition-all duration-200 shadow-lg" type="button">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+<span>Agregar a venta</span>
+</button>
+<div class="grid grid-cols-2 gap-2.5">
+<button class="h-12 rounded-xl bg-surface-container-highest text-on-surface border border-outline-variant/50 font-label-lg text-label-lg flex items-center justify-center gap-1.5 hover:bg-surface-variant active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span>Editar producto</span>
+</button>
+<button class="h-12 rounded-xl bg-transparent text-primary border border-outline-variant/30 font-label-lg text-label-lg flex items-center justify-center gap-1.5 hover:bg-surface-variant/50 active:scale-[0.98] transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+<span>Volver a escanear</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<script>
+    const flashBtn = document.getElementById('flash-toggle');
+    let flashOn = false;
+    flashBtn.addEventListener('click', () => {
+      flashOn = !flashOn;
+      const icon = flashBtn.querySelector('.material-symbols-outlined');
+      icon.textContent = flashOn ? 'flash_on' : 'flash_off';
+      flashBtn.setAttribute('aria-label', flashOn ? 'Linterna encendida' : 'Linterna apagada');
+      flashBtn.classList.toggle('text-secondary-container', flashOn);
+      flashBtn.classList.toggle('text-on-surface-variant', !flashOn);
+    });
+  </script>
+</body></html>

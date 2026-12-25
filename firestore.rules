@@ -1,0 +1,1059 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HARDENED HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() >= 1 && arr.size() <= maxLen && (arr[0] is string && arr[0].size() <= 128);
+    }
+
+    function storePath(storeId) {
+      return /databases/$(database)/documents/stores/$(storeId);
+    }
+
+    function storeCodePath(joinCode) {
+      return /databases/$(database)/documents/store_codes/$(joinCode);
+    }
+
+    function memberPath(storeId, uid) {
+      return /databases/$(database)/documents/stores/$(storeId)/members/$(uid);
+    }
+
+    function couponPath(storeId, couponId) {
+      return /databases/$(database)/documents/stores/$(storeId)/coupons/$(couponId);
+    }
+
+    function isStoreOwner(storeId) {
+      return isSignedIn() &&
+        exists(storePath(storeId)) &&
+        request.auth.uid == get(storePath(storeId)).data.ownerUid;
+    }
+
+    function isStoreMember(storeId) {
+      return isSignedIn() &&
+        exists(storePath(storeId)) &&
+        (request.auth.uid == get(storePath(storeId)).data.ownerUid ||
+         request.auth.uid in get(storePath(storeId)).data.memberUids);
+    }
+
+    function isStoreManager(storeId) {
+      return isStoreOwner(storeId) || (
+        isStoreMember(storeId) &&
+        exists(memberPath(storeId, request.auth.uid)) &&
+        get(memberPath(storeId, request.auth.uid)).data.status == 'ACTIVE' &&
+        get(memberPath(storeId, request.auth.uid)).data.permissions.canManageUsers == true
+      );
+    }
+
+    function isStoreAdminOrOwner(storeId) {
+      return isStoreOwner(storeId) || (
+        isSignedIn() &&
+        exists(memberPath(storeId, request.auth.uid)) &&
+        get(memberPath(storeId, request.auth.uid)).data.status == 'ACTIVE' &&
+        get(memberPath(storeId, request.auth.uid)).data.role in ['OWNER', 'ADMIN']
+      );
+    }
+
+    // --- ENTITY VALIDATION HELPERS ---
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 200)) &&
+        (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 1000)) &&
+        (!('activeStoreId' in data) || (data.activeStoreId is string && data.activeStoreId.size() <= 128)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStoreCode(data) {
+      return isValidId(data.storeId) &&
+        data.storeName is string && data.storeName.size() >= 1 && data.storeName.size() <= 100 &&
+        isValidId(data.joinCode) &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        data.active is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStore(data) {
+      return isValidId(data.joinCode) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+        isBoundedStringList(data.memberUids, 25) &&
+        data.ownerUid in data.memberUids &&
+        data.primaryCurrency in ['USD', 'BS'] &&
+        data.exchangeRateBsPerUsd is number && data.exchangeRateBsPerUsd > 0 &&
+        data.taxRatePercent is number && data.taxRatePercent >= 0 && data.taxRatePercent <= 100 &&
+        data.lowStockDefaultThreshold is int && data.lowStockDefaultThreshold >= 0 && data.lowStockDefaultThreshold <= 10000 &&
+        data.autoBackupEnabled is bool &&
+        (!('encryptedBackupDigest' in data) || (data.encryptedBackupDigest is string && data.encryptedBackupDigest.size() <= 512)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPermissionsMap(p) {
+      return p is map &&
+        p.keys().hasAll([
+          'canCreateProducts', 'canEditPrices', 'canAdjustStock',
+          'canProcessSales', 'canViewReports', 'canExportPdf', 'canManageUsers'
+        ]) &&
+        p.keys().hasOnly([
+          'canCreateProducts', 'canEditPrices', 'canAdjustStock',
+          'canProcessSales', 'canViewReports', 'canExportPdf', 'canManageUsers'
+        ]) &&
+        p.canCreateProducts is bool &&
+        p.canEditPrices is bool &&
+        p.canAdjustStock is bool &&
+        p.canProcessSales is bool &&
+        p.canViewReports is bool &&
+        p.canExportPdf is bool &&
+        p.canManageUsers is bool;
+    }
+
+    function isValidStoreMember(data) {
+      return data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        isValidId(data.storeId) &&
+        isBoundedStringList(data.memberUids, 25) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 200)) &&
+        (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 1000)) &&
+        data.role in ['OWNER', 'ADMIN', 'CASHIER'] &&
+        data.status in ['ACTIVE', 'INVITED', 'DISABLED'] &&
+        isValidPermissionsMap(data.permissions) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidProductVideoEntry(v) {
+      return v is map &&
+        v.keys().hasOnly(['url', 'thumbnailUrl', 'durationMs', 'sizeBytes']) &&
+        v.url is string && v.url.size() >= 10 && v.url.size() <= 2000 &&
+        v.url[0:8] == 'https://' &&
+        (!('thumbnailUrl' in v) || (v.thumbnailUrl is string && v.thumbnailUrl.size() <= 2000)) &&
+        v.durationMs is int && v.durationMs >= 1 && v.durationMs <= 30000 &&
+        v.sizeBytes is int && v.sizeBytes >= 1 && v.sizeBytes <= 15728640;
+    }
+
+    function isValidProductVideoList(arr) {
+      return arr is list && arr.size() <= 5 &&
+        (arr.size() == 0 || isValidProductVideoEntry(arr[0]));
+    }
+
+    function isValidProduct(data) {
+      return isValidId(data.storeId) &&
+        isBoundedStringList(data.memberUids, 25) &&
+        data.barcode is string && data.barcode.size() <= 128 &&
+        data.barcodeFormat in ['BARCODE', 'QR'] &&
+        data.sku is string && data.sku.size() >= 1 && data.sku.size() <= 64 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 1000)) &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 64 &&
+        (!('photoUri' in data) || (data.photoUri is string && data.photoUri.size() <= 2000)) &&
+        (!('photoUris' in data) || (
+          data.photoUris is list &&
+          data.photoUris.size() <= 500 &&
+          (data.photoUris.size() == 0 || (data.photoUris[0] is string && data.photoUris[0].size() <= 2000))
+        )) &&
+        (!('videos' in data) || isValidProductVideoList(data.videos)) &&
+        data.basePriceExclTax is number && data.basePriceExclTax >= 0 &&
+        (!('unitCostUsd' in data) || (data.unitCostUsd is number && data.unitCostUsd >= 0)) &&
+        (!('discountEnabled' in data) || data.discountEnabled is bool) &&
+        (!('discountType' in data) || data.discountType in ['FIXED', 'PERCENT']) &&
+        (!('discountValue' in data) || (
+          data.discountValue is number &&
+          data.discountValue >= 0 &&
+          (!('discountType' in data) || data.discountType != 'PERCENT' || data.discountValue <= 100)
+        )) &&
+        data.taxExempt is bool &&
+        data.lowStockThreshold is int && data.lowStockThreshold >= 0 && data.lowStockThreshold <= 10000 &&
+        data.hasVariants is bool &&
+        data.variants is list && data.variants.size() <= 40 &&
+        (data.variants.size() == 0 || data.variants[0] is map) &&
+        data.totalStock is int && data.totalStock >= 0 && data.totalStock <= 1000000 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCustomer(data) {
+      return isValidId(data.storeId) &&
+        isBoundedStringList(data.memberUids, 25) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 40)) &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 200)) &&
+        (!('taxId' in data) || (data.taxId is string && data.taxId.size() <= 40)) &&
+        (!('address' in data) || (data.address is string && data.address.size() <= 300)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
+        data.vip is bool &&
+        data.totalSpent is number && data.totalSpent >= 0 &&
+        data.purchasesCount is int && data.purchasesCount >= 0 &&
+        (!('lastPurchaseAt' in data) || isValidTimestamp(data.lastPurchaseAt)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSale(data) {
+      return isValidId(data.storeId) &&
+        isBoundedStringList(data.memberUids, 25) &&
+        data.folioNumber is string && data.folioNumber.size() >= 1 && data.folioNumber.size() <= 40 &&
+        data.cashierUid is string && data.cashierUid.size() >= 1 && data.cashierUid.size() <= 128 &&
+        data.cashierName is string && data.cashierName.size() >= 1 && data.cashierName.size() <= 100 &&
+        data.customerId is string && data.customerId.size() >= 1 && data.customerId.size() <= 128 &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        data.currency in ['USD', 'BS'] &&
+        data.exchangeRateUsed is number && data.exchangeRateUsed > 0 &&
+        data.subtotalExclTax is number && data.subtotalExclTax >= 0 &&
+        data.taxRatePercent is number && data.taxRatePercent >= 0 && data.taxRatePercent <= 100 &&
+        data.taxAmount is number && data.taxAmount >= 0 &&
+        (!('discountType' in data) || data.discountType in ['FIXED', 'PERCENT']) &&
+        (!('discountPercent' in data) || (data.discountPercent is number && data.discountPercent >= 0 && data.discountPercent <= 100)) &&
+        data.discountAmount is number && data.discountAmount >= 0 &&
+        (!('couponId' in data) || isValidId(data.couponId)) &&
+        (!('couponCode' in data) || (data.couponCode is string && data.couponCode.size() >= 2 && data.couponCode.size() <= 32)) &&
+        data.totalAmount is number && data.totalAmount >= 0 &&
+        (!('totalCostUsd' in data) || (data.totalCostUsd is number && data.totalCostUsd >= 0)) &&
+        (!('grossProfitUsd' in data) || data.grossProfitUsd is number) &&
+        data.paymentMethod in ['CASH', 'CARD', 'MOBILE_PAY', 'MIXED'] &&
+        data.amountTendered is number && data.amountTendered >= 0 &&
+        data.changeAmount is number && data.changeAmount >= 0 &&
+        (!('paymentReference' in data) || (data.paymentReference is string && data.paymentReference.size() <= 120)) &&
+        (!('paymentSplits' in data) || (data.paymentSplits is list && data.paymentSplits.size() <= 10 && (data.paymentSplits.size() == 0 || data.paymentSplits[0] is map))) &&
+        data.status in ['COMPLETED', 'VOIDED'] &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 100 &&
+        data.items[0] is map &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidLayaway(data) {
+      return isValidId(data.storeId) &&
+        isBoundedStringList(data.memberUids, 25) &&
+        data.folioNumber is string && data.folioNumber.size() >= 1 && data.folioNumber.size() <= 40 &&
+        data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+        data.createdByName is string && data.createdByName.size() >= 1 && data.createdByName.size() <= 100 &&
+        data.customerId is string && data.customerId.size() >= 1 && data.customerId.size() <= 128 &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        (!('customerPhone' in data) || (data.customerPhone is string && data.customerPhone.size() <= 40)) &&
+        data.currency in ['USD', 'BS'] &&
+        data.exchangeRateUsed is number && data.exchangeRateUsed > 0 &&
+        data.subtotalExclTax is number && data.subtotalExclTax >= 0 &&
+        data.taxRatePercent is number && data.taxRatePercent >= 0 && data.taxRatePercent <= 100 &&
+        data.taxAmount is number && data.taxAmount >= 0 &&
+        (!('discountType' in data) || data.discountType in ['FIXED', 'PERCENT']) &&
+        (!('discountPercent' in data) || (data.discountPercent is number && data.discountPercent >= 0 && data.discountPercent <= 100)) &&
+        data.discountAmount is number && data.discountAmount >= 0 &&
+        (!('couponId' in data) || isValidId(data.couponId)) &&
+        (!('couponCode' in data) || (data.couponCode is string && data.couponCode.size() >= 2 && data.couponCode.size() <= 32)) &&
+        data.totalAmountUsd is number && data.totalAmountUsd > 0 &&
+        data.paidAmountUsd is number && data.paidAmountUsd >= 0 &&
+        data.remainingBalanceUsd is number && data.remainingBalanceUsd >= 0 &&
+        (!('totalCostUsd' in data) || (data.totalCostUsd is number && data.totalCostUsd >= 0)) &&
+        (!('dueDateMillis' in data) || (data.dueDateMillis is int && data.dueDateMillis > 0)) &&
+        data.status in ['OPEN', 'COMPLETED', 'CANCELLED'] &&
+        (!('linkedSaleId' in data) || (data.linkedSaleId is string && data.linkedSaleId.size() <= 128)) &&
+        (!('linkedTelegramOrderId' in data) || isValidId(data.linkedTelegramOrderId)) &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 100 &&
+        data.items[0] is map &&
+        data.payments is list && data.payments.size() <= 50 &&
+        (data.payments.size() == 0 || data.payments[0] is map) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAppNotification(data) {
+      return isValidId(data.storeId) &&
+        isBoundedStringList(data.memberUids, 25) &&
+        data.type in ['LOW_STOCK', 'SALE', 'SYSTEM'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 500 &&
+        (!('productId' in data) || (data.productId is string && data.productId.size() <= 128)) &&
+        (!('variantId' in data) || (data.variantId is string && data.variantId.size() <= 128)) &&
+        (!('sku' in data) || (data.sku is string && data.sku.size() <= 64)) &&
+        (!('currentStock' in data) || (data.currentStock is int && data.currentStock >= 0)) &&
+        (!('minThreshold' in data) || (data.minThreshold is int && data.minThreshold >= 0)) &&
+        data.read is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCoupon(data) {
+      return isValidId(data.storeId) &&
+        isBoundedStringList(data.memberUids, 25) &&
+        data.code is string && data.code.size() >= 2 && data.code.size() <= 32 &&
+        data.code.matches('^[A-Z0-9_-]+$') &&
+        data.discountPercent is number && data.discountPercent > 0 && data.discountPercent <= 100 &&
+        data.active is bool &&
+        (!('maxUses' in data) || (data.maxUses is int && data.maxUses >= 1 && data.maxUses <= 1000000)) &&
+        data.usedCount is int && data.usedCount >= 0 && data.usedCount <= 1000000 &&
+        (!('maxUses' in data) || data.usedCount <= data.maxUses) &&
+        (!('maxUsesPerUser' in data) || (data.maxUsesPerUser is int && data.maxUsesPerUser in [1, 2])) &&
+        data.userUsageCounts is map &&
+        (!('lastUsageKey' in data) || (data.lastUsageKey is string && data.lastUsageKey.size() >= 1 && data.lastUsageKey.size() <= 128)) &&
+        (!('expiresAtMillis' in data) || (data.expiresAtMillis is int && data.expiresAtMillis > 0)) &&
+        data.createdByUid is string && data.createdByUid.size() >= 1 && data.createdByUid.size() <= 128 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCouponSaleDiscount(data, couponBeforeData, couponAfterData) {
+      return couponBeforeData.active == true &&
+        couponBeforeData.code == data.couponCode &&
+        data.discountType == 'PERCENT' &&
+        data.discountPercent > 0 &&
+        data.discountPercent <= couponBeforeData.discountPercent + 0.01 &&
+        couponAfterData.usedCount == couponBeforeData.usedCount + 1;
+    }
+
+    function isValidTelegramConfig(data) {
+      return isValidId(data.storeId) &&
+        isBoundedStringList(data.memberUids, 25) &&
+        data.enabled is bool &&
+        data.minLayawayDepositPercent is number &&
+        data.minLayawayDepositPercent >= 1 &&
+        data.minLayawayDepositPercent <= 99 &&
+        (!('pagoMovilBank' in data) || (data.pagoMovilBank is string && data.pagoMovilBank.size() <= 80)) &&
+        (!('pagoMovilPhone' in data) || (data.pagoMovilPhone is string && data.pagoMovilPhone.size() <= 40)) &&
+        (!('pagoMovilTaxId' in data) || (data.pagoMovilTaxId is string && data.pagoMovilTaxId.size() <= 40)) &&
+        (!('pagoMovilHolder' in data) || (data.pagoMovilHolder is string && data.pagoMovilHolder.size() <= 120)) &&
+        (!('transferBank' in data) || (data.transferBank is string && data.transferBank.size() <= 80)) &&
+        (!('transferAccountNumber' in data) || (data.transferAccountNumber is string && data.transferAccountNumber.size() <= 60)) &&
+        (!('transferAccountType' in data) || (data.transferAccountType is string && data.transferAccountType.size() <= 40)) &&
+        (!('transferTaxId' in data) || (data.transferTaxId is string && data.transferTaxId.size() <= 40)) &&
+        (!('transferHolder' in data) || (data.transferHolder is string && data.transferHolder.size() <= 120)) &&
+        data.adminChatIds is list && data.adminChatIds.size() <= 20 &&
+        (data.adminChatIds.size() == 0 || (data.adminChatIds[0] is string && data.adminChatIds[0].size() <= 128)) &&
+        (!('botUsername' in data) || (data.botUsername is string && data.botUsername.size() <= 80)) &&
+        (!('hasBotToken' in data) || data.hasBotToken is bool) &&
+        (!('assistantEnabled' in data) || data.assistantEnabled is bool) &&
+        (!('businessSector' in data) || (data.businessSector is string && data.businessSector.size() <= 100)) &&
+        (!('businessHours' in data) || (data.businessHours is string && data.businessHours.size() <= 200)) &&
+        (!('returnPolicy' in data) || (data.returnPolicy is string && data.returnPolicy.size() <= 400)) &&
+        (!('advisorContact' in data) || (data.advisorContact is string && data.advisorContact.size() <= 160)) &&
+        (!('pickupInfo' in data) || (data.pickupInfo is string && data.pickupInfo.size() <= 240)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTelegramBotSecret(data) {
+      return isValidId(data.storeId) &&
+        isBoundedStringList(data.memberUids, 25) &&
+        data.botToken is string &&
+        data.botToken.matches('^[0-9]{6,15}:[A-Za-z0-9_-]{30,80}$') &&
+        (!('botUsername' in data) || (data.botUsername is string && data.botUsername.size() <= 80)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTelegramOrder(data) {
+      return isValidId(data.storeId) &&
+        isBoundedStringList(data.memberUids, 25) &&
+        data.folioNumber is string && data.folioNumber.size() >= 1 && data.folioNumber.size() <= 40 &&
+        data.orderType in ['FULL_SALE', 'LAYAWAY'] &&
+        data.status in ['PENDING_PAYMENT', 'APPROVED', 'REJECTED'] &&
+        data.telegramChatId is string && data.telegramChatId.size() >= 1 && data.telegramChatId.size() <= 32 &&
+        (!('telegramUserId' in data) || (data.telegramUserId is string && data.telegramUserId.size() <= 32)) &&
+        (!('telegramUsername' in data) || (data.telegramUsername is string && data.telegramUsername.size() <= 80)) &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        (!('customerPhone' in data) || (data.customerPhone is string && data.customerPhone.size() <= 40)) &&
+        (!('customerTaxId' in data) || (data.customerTaxId is string && data.customerTaxId.size() <= 40)) &&
+        data.currency in ['USD', 'BS'] &&
+        data.exchangeRateUsed is number && data.exchangeRateUsed > 0 &&
+        data.subtotalExclTax is number && data.subtotalExclTax >= 0 &&
+        data.taxRatePercent is number && data.taxRatePercent >= 0 && data.taxRatePercent <= 100 &&
+        data.taxAmount is number && data.taxAmount >= 0 &&
+        data.discountAmount is number && data.discountAmount >= 0 &&
+        data.totalAmountUsd is number && data.totalAmountUsd >= 0 &&
+        (!('totalCostUsd' in data) || (data.totalCostUsd is number && data.totalCostUsd >= 0)) &&
+        data.depositAmountUsd is number && data.depositAmountUsd >= 0 && data.depositAmountUsd <= data.totalAmountUsd + 0.05 &&
+        data.remainingBalanceUsd is number && data.remainingBalanceUsd >= 0 &&
+        data.paymentMethod in ['PAGO_MOVIL', 'TRANSFER'] &&
+        data.paymentReference is string && data.paymentReference.size() >= 1 && data.paymentReference.size() <= 120 &&
+        data.payerPhone is string && data.payerPhone.size() >= 1 && data.payerPhone.size() <= 40 &&
+        (!('proofImageUrl' in data) || (data.proofImageUrl is string && data.proofImageUrl.size() <= 2000 && data.proofImageUrl.matches('^https://.*'))) &&
+        (!('proofTelegramFileId' in data) || (data.proofTelegramFileId is string && data.proofTelegramFileId.size() <= 256)) &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 50 &&
+        data.items[0] is map &&
+        data.stockReserved is bool &&
+        data.buyerNotified is bool &&
+        (!('reviewedByUid' in data) || (data.reviewedByUid is string && data.reviewedByUid.size() <= 128)) &&
+        (!('reviewedByName' in data) || (data.reviewedByName is string && data.reviewedByName.size() <= 100)) &&
+        (!('rejectionReason' in data) || (data.rejectionReason is string && data.rejectionReason.size() <= 300)) &&
+        (!('linkedSaleId' in data) || (data.linkedSaleId is string && data.linkedSaleId.size() <= 128)) &&
+        (!('linkedLayawayId' in data) || (data.linkedLayawayId is string && data.linkedLayawayId.size() <= 128)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    // --- 1. USERS (Private PII Isolated) ---
+    match /users/{userId} {
+      allow get, list: if isSignedIn() && request.auth.uid == userId;
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        incoming().userId == request.auth.uid &&
+        incoming().keys().hasAll(['userId', 'displayName', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'displayName', 'email', 'photoUrl', 'activeStoreId', 'createdAt', 'updatedAt']) &&
+        isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserProfile(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoUrl', 'activeStoreId', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    // --- 2. STORE CODES (Exact get-only join lookup, no listing) ---
+    match /store_codes/{joinCode} {
+      allow get: if isSignedIn() && isValidId(joinCode);
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+        isValidId(joinCode) &&
+        isValidStoreCode(incoming()) &&
+        incoming().joinCode == joinCode &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().keys().hasAll(['storeId', 'storeName', 'joinCode', 'ownerUid', 'active', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['storeId', 'storeName', 'joinCode', 'ownerUid', 'active', 'createdAt', 'updatedAt']);
+
+      allow update: if isSignedIn() &&
+        isValidId(joinCode) &&
+        isValidStoreCode(incoming()) &&
+        existing().ownerUid == request.auth.uid &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().storeId == existing().storeId &&
+        incoming().joinCode == existing().joinCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['storeName', 'active', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isValidId(joinCode) && existing().ownerUid == request.auth.uid;
+    }
+
+    // --- 3. STORES & SUBCOLLECTIONS ---
+    match /stores/{storeId} {
+      allow get: if isSignedIn() && isValidId(storeId) && (
+        request.auth.uid == existing().ownerUid ||
+        request.auth.uid in existing().memberUids
+      );
+      allow list: if isSignedIn() && request.auth.uid in existing().memberUids;
+
+      allow create: if isSignedIn() &&
+        isValidId(storeId) &&
+        isValidStore(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().keys().hasAll([
+          'joinCode', 'name', 'ownerUid', 'memberUids', 'primaryCurrency',
+          'exchangeRateBsPerUsd', 'taxRatePercent', 'lowStockDefaultThreshold',
+          'autoBackupEnabled', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'joinCode', 'name', 'ownerUid', 'memberUids', 'primaryCurrency',
+          'exchangeRateBsPerUsd', 'taxRatePercent', 'lowStockDefaultThreshold',
+          'autoBackupEnabled', 'encryptedBackupDigest', 'createdAt', 'updatedAt'
+        ]);
+
+      allow update: if isSignedIn() &&
+        isValidId(storeId) &&
+        isValidStore(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().joinCode == existing().joinCode &&
+        incoming().createdAt == existing().createdAt && (
+          // Action A: Store owner or user manager updates store configuration
+          (isStoreManager(storeId) &&
+           incoming().diff(existing()).affectedKeys().hasOnly([
+             'name', 'memberUids', 'primaryCurrency', 'exchangeRateBsPerUsd',
+             'taxRatePercent', 'lowStockDefaultThreshold', 'autoBackupEnabled',
+             'encryptedBackupDigest', 'updatedAt'
+           ])) ||
+          // Action B: Self-join using an active joinCode (can only append self to memberUids)
+          (exists(storeCodePath(existing().joinCode)) &&
+           get(storeCodePath(existing().joinCode)).data.active == true &&
+           get(storeCodePath(existing().joinCode)).data.storeId == storeId &&
+           !(request.auth.uid in existing().memberUids) &&
+           incoming().memberUids.hasAll(existing().memberUids) &&
+           incoming().memberUids.size() == existing().memberUids.size() + 1 &&
+           request.auth.uid in incoming().memberUids &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])) ||
+          // Action C: Non-owner member voluntarily leaves the store (can only remove self)
+          (request.auth.uid != existing().ownerUid &&
+           request.auth.uid in existing().memberUids &&
+           !(request.auth.uid in incoming().memberUids) &&
+           existing().memberUids.hasAll(incoming().memberUids) &&
+           incoming().memberUids.size() == existing().memberUids.size() - 1 &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt']))
+        );
+
+      allow delete: if isSignedIn() && isValidId(storeId) && existing().ownerUid == request.auth.uid;
+
+      // --- 3a. STORE MEMBERS ---
+      match /members/{memberId} {
+        allow get: if isSignedIn() && isValidId(storeId) && isValidId(memberId) && (
+          request.auth.uid == memberId ||
+          request.auth.uid in existing().memberUids ||
+          isStoreMember(storeId)
+        );
+        allow list: if isSignedIn() && request.auth.uid in existing().memberUids;
+
+        allow create: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(memberId) &&
+          isValidStoreMember(incoming()) &&
+          incoming().storeId == storeId &&
+          incoming().uid == memberId &&
+          incoming().keys().hasAll([
+            'uid', 'storeId', 'memberUids', 'displayName', 'role', 'status',
+            'permissions', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'uid', 'storeId', 'memberUids', 'displayName', 'email', 'photoUrl',
+            'role', 'status', 'permissions', 'createdAt', 'updatedAt'
+          ]) && (
+            // Bootstrap creator as OWNER atomically with store creation
+            (memberId == request.auth.uid &&
+             incoming().role == 'OWNER' &&
+             incoming().status == 'ACTIVE' &&
+             request.auth.uid in incoming().memberUids &&
+             getAfter(storePath(storeId)).data.ownerUid == request.auth.uid) ||
+            // Self-join as restricted CASHIER atomically with store memberUids join
+            (memberId == request.auth.uid &&
+             incoming().role == 'CASHIER' &&
+             incoming().status == 'ACTIVE' &&
+             incoming().permissions.canManageUsers == false &&
+             incoming().permissions.canEditPrices == false &&
+             incoming().permissions.canExportPdf == false &&
+             request.auth.uid in incoming().memberUids &&
+             request.auth.uid in getAfter(storePath(storeId)).data.memberUids) ||
+            // Store manager adding/inviting a team member
+            isStoreManager(storeId)
+          );
+
+        allow update: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(memberId) &&
+          isValidStoreMember(incoming()) &&
+          incoming().uid == existing().uid &&
+          incoming().storeId == existing().storeId &&
+          incoming().createdAt == existing().createdAt && (
+            // Manager updates role, status, permissions, or memberUids sync
+            (isStoreManager(storeId) &&
+             incoming().diff(existing()).affectedKeys().hasOnly([
+               'memberUids', 'displayName', 'email', 'photoUrl', 'role', 'status', 'permissions', 'updatedAt'
+             ])) ||
+            // Self updates profile display fields only (never role/permissions/status)
+            (request.auth.uid == memberId &&
+             request.auth.uid in existing().memberUids &&
+             incoming().diff(existing()).affectedKeys().hasOnly([
+               'displayName', 'email', 'photoUrl', 'updatedAt'
+             ]))
+          );
+
+        allow delete: if isSignedIn() && isValidId(storeId) && isValidId(memberId) && (
+          // Store owner kicks/expels a non-owner member
+          (isStoreOwner(storeId) && memberId != request.auth.uid && existing().role != 'OWNER') ||
+          // Store owner deletes the entire store atomically (allows owner member cleanup)
+          (isStoreOwner(storeId) && !existsAfter(storePath(storeId))) ||
+          // Non-owner member voluntarily leaves the store
+          (request.auth.uid == memberId &&
+           existing().role != 'OWNER' &&
+           exists(storePath(storeId)) &&
+           request.auth.uid != get(storePath(storeId)).data.ownerUid)
+        );
+      }
+
+      // --- 3b. PRODUCTS ---
+      match /products/{productId} {
+        allow get: if isSignedIn() && isValidId(storeId) && isValidId(productId) &&
+          request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in existing().memberUids;
+
+        allow create: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(productId) &&
+          isValidProduct(incoming()) &&
+          incoming().storeId == storeId &&
+          request.auth.uid in incoming().memberUids &&
+          (
+            (
+              (!('unitCostUsd' in incoming()) || incoming().unitCostUsd == 0) &&
+              (!('discountEnabled' in incoming()) || incoming().discountEnabled == false) &&
+              (!('discountValue' in incoming()) || incoming().discountValue == 0) &&
+              isStoreMember(storeId)
+            ) ||
+            isStoreAdminOrOwner(storeId)
+          ) &&
+          incoming().keys().hasAll([
+            'storeId', 'memberUids', 'barcode', 'barcodeFormat', 'sku', 'name',
+            'category', 'basePriceExclTax', 'taxExempt', 'lowStockThreshold',
+            'hasVariants', 'variants', 'totalStock', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'storeId', 'memberUids', 'barcode', 'barcodeFormat', 'sku', 'name',
+            'description', 'category', 'photoUri', 'photoUris', 'videos', 'basePriceExclTax', 'unitCostUsd',
+            'discountEnabled', 'discountType', 'discountValue',
+            'taxExempt', 'lowStockThreshold', 'hasVariants', 'variants', 'totalStock',
+            'createdAt', 'updatedAt'
+          ]);
+
+        allow update: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(productId) &&
+          isValidProduct(incoming()) &&
+          incoming().storeId == existing().storeId &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            (!incoming().diff(existing()).affectedKeys().hasAny(['unitCostUsd', 'discountEnabled', 'discountType', 'discountValue']) && isStoreMember(storeId)) ||
+            isStoreAdminOrOwner(storeId)
+          ) &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'memberUids', 'barcode', 'barcodeFormat', 'sku', 'name', 'description',
+            'category', 'photoUri', 'photoUris', 'videos', 'basePriceExclTax', 'unitCostUsd',
+            'discountEnabled', 'discountType', 'discountValue',
+            'taxExempt', 'lowStockThreshold', 'hasVariants', 'variants', 'totalStock', 'updatedAt'
+          ]);
+
+        allow delete: if isSignedIn() && isValidId(storeId) && isValidId(productId) &&
+          isStoreManager(storeId);
+      }
+
+      // --- 3c. CUSTOMERS ---
+      match /customers/{customerId} {
+        allow get: if isSignedIn() && isValidId(storeId) && isValidId(customerId) &&
+          request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in existing().memberUids;
+
+        allow create: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(customerId) &&
+          isValidCustomer(incoming()) &&
+          incoming().storeId == storeId &&
+          request.auth.uid in incoming().memberUids &&
+          isStoreMember(storeId) &&
+          incoming().keys().hasAll([
+            'storeId', 'memberUids', 'name', 'vip', 'totalSpent', 'purchasesCount',
+            'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'storeId', 'memberUids', 'name', 'phone', 'email', 'taxId', 'address', 'notes', 'vip',
+            'totalSpent', 'purchasesCount', 'lastPurchaseAt', 'createdAt', 'updatedAt'
+          ]);
+
+        allow update: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(customerId) &&
+          isValidCustomer(incoming()) &&
+          incoming().storeId == existing().storeId &&
+          incoming().createdAt == existing().createdAt &&
+          isStoreMember(storeId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'memberUids', 'name', 'phone', 'email', 'taxId', 'address', 'notes', 'vip',
+            'totalSpent', 'purchasesCount', 'lastPurchaseAt', 'updatedAt'
+          ]);
+
+        allow delete: if isSignedIn() && isValidId(storeId) && isValidId(customerId) &&
+          isStoreMember(storeId);
+      }
+
+      // --- 3d. SALES ---
+      match /sales/{saleId} {
+        allow get: if isSignedIn() && isValidId(storeId) && isValidId(saleId) &&
+          request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in existing().memberUids;
+
+        allow create: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(saleId) &&
+          isValidSale(incoming()) &&
+          incoming().storeId == storeId &&
+          incoming().cashierUid == request.auth.uid &&
+          incoming().status == 'COMPLETED' &&
+          request.auth.uid in incoming().memberUids &&
+          isStoreMember(storeId) &&
+          (
+            incoming().discountAmount == 0 ||
+            isStoreAdminOrOwner(storeId) ||
+            (
+              'couponId' in incoming() &&
+              isValidId(incoming().couponId) &&
+              'couponCode' in incoming() &&
+              exists(couponPath(storeId, incoming().couponId)) &&
+              isValidCouponSaleDiscount(
+                incoming(),
+                get(couponPath(storeId, incoming().couponId)).data,
+                getAfter(couponPath(storeId, incoming().couponId)).data
+              )
+            )
+          ) &&
+          incoming().keys().hasAll([
+            'storeId', 'memberUids', 'folioNumber', 'cashierUid', 'cashierName',
+            'customerId', 'customerName', 'currency', 'exchangeRateUsed',
+            'subtotalExclTax', 'taxRatePercent', 'taxAmount', 'discountAmount',
+            'totalAmount', 'paymentMethod', 'amountTendered', 'changeAmount',
+            'status', 'items', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'storeId', 'memberUids', 'folioNumber', 'cashierUid', 'cashierName',
+            'customerId', 'customerName', 'currency', 'exchangeRateUsed',
+            'subtotalExclTax', 'taxRatePercent', 'taxAmount',
+            'discountType', 'discountPercent', 'discountAmount', 'couponId', 'couponCode',
+            'totalAmount', 'totalCostUsd', 'grossProfitUsd',
+            'paymentMethod', 'amountTendered', 'changeAmount',
+            'paymentReference', 'paymentSplits', 'status', 'items', 'createdAt', 'updatedAt'
+          ]);
+
+        allow update: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(saleId) &&
+          isValidSale(incoming()) &&
+          incoming().storeId == existing().storeId &&
+          incoming().cashierUid == existing().cashierUid &&
+          incoming().folioNumber == existing().folioNumber &&
+          incoming().createdAt == existing().createdAt &&
+          isStoreMember(storeId) && (
+            // Voiding a completed sale (terminal state locking: cannot un-void unless manager)
+            (existing().status == 'COMPLETED' &&
+             incoming().status == 'VOIDED' &&
+             incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+            // Syncing memberUids on store membership change
+            (incoming().status == existing().status &&
+             incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt']))
+          );
+
+        allow delete: if isSignedIn() && isValidId(storeId) && isValidId(saleId) &&
+          isStoreOwner(storeId);
+      }
+
+      // --- 3f. CUSTOMER LAYAWAYS (APARTADOS — OWNER & ADMIN ONLY) ---
+      match /layaways/{layawayId} {
+        allow get: if isSignedIn() && isValidId(storeId) && isValidId(layawayId) &&
+          request.auth.uid in existing().memberUids &&
+          isStoreAdminOrOwner(storeId);
+        allow list: if isSignedIn() &&
+          request.auth.uid in existing().memberUids &&
+          isStoreAdminOrOwner(storeId);
+
+        allow create: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(layawayId) &&
+          (
+            isStoreAdminOrOwner(storeId) ||
+            (
+              isStoreMember(storeId) &&
+              'linkedTelegramOrderId' in incoming() &&
+              isValidId(incoming().linkedTelegramOrderId) &&
+              exists(/databases/$(database)/documents/stores/$(storeId)/telegram_orders/$(incoming().linkedTelegramOrderId)) &&
+              existsAfter(/databases/$(database)/documents/stores/$(storeId)/telegram_orders/$(incoming().linkedTelegramOrderId)) &&
+              get(/databases/$(database)/documents/stores/$(storeId)/telegram_orders/$(incoming().linkedTelegramOrderId)).data.status == 'PENDING_PAYMENT' &&
+              getAfter(/databases/$(database)/documents/stores/$(storeId)/telegram_orders/$(incoming().linkedTelegramOrderId)).data.status == 'APPROVED'
+            )
+          ) &&
+          isValidLayaway(incoming()) &&
+          incoming().storeId == storeId &&
+          incoming().createdByUid == request.auth.uid &&
+          incoming().status == 'OPEN' &&
+          request.auth.uid in incoming().memberUids &&
+          incoming().keys().hasAll([
+            'storeId', 'memberUids', 'folioNumber', 'createdByUid', 'createdByName',
+            'customerId', 'customerName', 'currency', 'exchangeRateUsed',
+            'subtotalExclTax', 'taxRatePercent', 'taxAmount', 'discountAmount',
+            'totalAmountUsd', 'paidAmountUsd', 'remainingBalanceUsd',
+            'status', 'items', 'payments', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'storeId', 'memberUids', 'folioNumber', 'createdByUid', 'createdByName',
+            'customerId', 'customerName', 'customerPhone', 'currency', 'exchangeRateUsed',
+            'subtotalExclTax', 'taxRatePercent', 'taxAmount',
+            'discountType', 'discountPercent', 'discountAmount', 'couponId', 'couponCode',
+            'totalAmountUsd', 'paidAmountUsd', 'remainingBalanceUsd', 'totalCostUsd',
+            'dueDateMillis', 'status', 'linkedSaleId', 'linkedTelegramOrderId', 'items', 'payments',
+            'createdAt', 'updatedAt'
+          ]);
+
+        allow update: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(layawayId) &&
+          isStoreAdminOrOwner(storeId) &&
+          isValidLayaway(incoming()) &&
+          incoming().storeId == existing().storeId &&
+          incoming().createdByUid == existing().createdByUid &&
+          incoming().folioNumber == existing().folioNumber &&
+          incoming().createdAt == existing().createdAt && (
+            (existing().status == 'OPEN' &&
+             incoming().status in ['OPEN', 'COMPLETED', 'CANCELLED'] &&
+             incoming().diff(existing()).affectedKeys().hasOnly([
+               'memberUids', 'paidAmountUsd', 'remainingBalanceUsd',
+               'payments', 'status', 'linkedSaleId', 'dueDateMillis', 'updatedAt'
+             ])) ||
+            (incoming().status == existing().status &&
+             incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt']))
+          );
+
+        allow delete: if isSignedIn() && isValidId(storeId) && isValidId(layawayId) &&
+          isStoreOwner(storeId);
+      }
+
+      // --- 3e. NOTIFICATIONS ---
+      match /notifications/{notificationId} {
+        allow get: if isSignedIn() && isValidId(storeId) && isValidId(notificationId) &&
+          request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in existing().memberUids;
+
+        allow create: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(notificationId) &&
+          isValidAppNotification(incoming()) &&
+          incoming().storeId == storeId &&
+          request.auth.uid in incoming().memberUids &&
+          isStoreMember(storeId) &&
+          incoming().keys().hasAll([
+            'storeId', 'memberUids', 'type', 'title', 'message', 'read', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'storeId', 'memberUids', 'type', 'title', 'message', 'productId',
+            'variantId', 'sku', 'currentStock', 'minThreshold', 'read',
+            'createdAt', 'updatedAt'
+          ]);
+
+        allow update: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(notificationId) &&
+          isValidAppNotification(incoming()) &&
+          incoming().storeId == existing().storeId &&
+          incoming().createdAt == existing().createdAt &&
+          isStoreMember(storeId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['read', 'memberUids', 'updatedAt']);
+
+        allow delete: if isSignedIn() && isValidId(storeId) && isValidId(notificationId) &&
+          isStoreMember(storeId);
+      }
+
+      // --- 3g. DISCOUNT COUPONS (OWNER MANAGES, ALL ACTIVE MEMBERS REDEEM) ---
+      match /coupons/{couponId} {
+        allow get: if isSignedIn() && isValidId(storeId) && isValidId(couponId) &&
+          request.auth.uid in existing().memberUids;
+        allow list: if isSignedIn() && request.auth.uid in existing().memberUids;
+
+        allow create: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(couponId) &&
+          isStoreOwner(storeId) &&
+          isValidCoupon(incoming()) &&
+          incoming().storeId == storeId &&
+          incoming().createdByUid == request.auth.uid &&
+          incoming().usedCount == 0 &&
+          incoming().userUsageCounts.size() == 0 &&
+          !('lastUsageKey' in incoming()) &&
+          request.auth.uid in incoming().memberUids &&
+          incoming().keys().hasAll([
+            'storeId', 'memberUids', 'code', 'discountPercent', 'active',
+            'usedCount', 'userUsageCounts', 'createdByUid', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'storeId', 'memberUids', 'code', 'discountPercent', 'active',
+            'maxUses', 'usedCount', 'maxUsesPerUser', 'userUsageCounts',
+            'expiresAtMillis', 'createdByUid', 'createdAt', 'updatedAt'
+          ]);
+
+        allow update: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(couponId) &&
+          isValidCoupon(incoming()) &&
+          incoming().storeId == existing().storeId &&
+          incoming().createdByUid == existing().createdByUid &&
+          incoming().createdAt == existing().createdAt && (
+            // Action A: Owner manages coupon settings (cannot tamper with historical counters)
+            (isStoreOwner(storeId) &&
+             incoming().diff(existing()).affectedKeys().hasOnly([
+               'memberUids', 'code', 'discountPercent', 'active',
+               'maxUses', 'maxUsesPerUser', 'expiresAtMillis', 'updatedAt'
+             ])) ||
+            // Action B: Any active store member redeems coupon at checkout (atomic usage increment)
+            (isStoreMember(storeId) &&
+             request.auth.uid in existing().memberUids &&
+             existing().active == true &&
+             (!('maxUses' in existing()) || existing().usedCount < existing().maxUses) &&
+             (!('expiresAtMillis' in existing()) || existing().expiresAtMillis >= request.time.toMillis()) &&
+             incoming().usedCount == existing().usedCount + 1 && (
+               (!('maxUsesPerUser' in existing()) &&
+                incoming().diff(existing()).affectedKeys().hasOnly(['usedCount', 'updatedAt'])) ||
+               ('maxUsesPerUser' in existing() &&
+                incoming().diff(existing()).affectedKeys().hasOnly(['usedCount', 'userUsageCounts', 'lastUsageKey', 'updatedAt']) &&
+                'lastUsageKey' in incoming() &&
+                incoming().lastUsageKey != 'consumidor_final' &&
+                incoming().userUsageCounts.diff(existing().userUsageCounts).affectedKeys().hasOnly([incoming().lastUsageKey]) &&
+                incoming().userUsageCounts.diff(existing().userUsageCounts).affectedKeys().size() == 1 &&
+                incoming().userUsageCounts[incoming().lastUsageKey] is int &&
+                incoming().userUsageCounts[incoming().lastUsageKey] <= existing().maxUsesPerUser &&
+                incoming().userUsageCounts[incoming().lastUsageKey] ==
+                  existing().userUsageCounts.get(incoming().lastUsageKey, 0) + 1)
+             )) ||
+            // Action C: Membership sync propagation
+            (isStoreMember(storeId) &&
+             incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt']))
+          );
+
+        allow delete: if isSignedIn() && isValidId(storeId) && isValidId(couponId) &&
+          isStoreOwner(storeId);
+      }
+
+      // --- 3h. TELEGRAM BOT CONFIGURATION (OWNER/ADMIN MANAGE, ALL MEMBERS READ) ---
+      match /telegram_config/{docId} {
+        allow get: if isSignedIn() && isValidId(storeId) && docId == 'settings' &&
+          isStoreMember(storeId) &&
+          (resource == null || request.auth.uid in existing().memberUids);
+        allow list: if isSignedIn() &&
+          request.auth.uid in existing().memberUids &&
+          isStoreMember(storeId);
+
+        allow create: if isSignedIn() &&
+          isValidId(storeId) &&
+          docId == 'settings' &&
+          isStoreAdminOrOwner(storeId) &&
+          isValidTelegramConfig(incoming()) &&
+          incoming().storeId == storeId &&
+          request.auth.uid in incoming().memberUids &&
+          incoming().keys().hasAll([
+            'storeId', 'memberUids', 'enabled', 'minLayawayDepositPercent',
+            'adminChatIds', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'storeId', 'memberUids', 'enabled', 'minLayawayDepositPercent',
+            'pagoMovilBank', 'pagoMovilPhone', 'pagoMovilTaxId', 'pagoMovilHolder',
+            'transferBank', 'transferAccountNumber', 'transferAccountType', 'transferTaxId', 'transferHolder',
+            'adminChatIds', 'botUsername', 'hasBotToken',
+            'assistantEnabled', 'businessSector', 'businessHours', 'returnPolicy', 'advisorContact', 'pickupInfo',
+            'createdAt', 'updatedAt'
+          ]);
+
+        allow update: if isSignedIn() &&
+          isValidId(storeId) &&
+          docId == 'settings' &&
+          isValidTelegramConfig(incoming()) &&
+          incoming().storeId == existing().storeId &&
+          incoming().createdAt == existing().createdAt && (
+            (isStoreAdminOrOwner(storeId) &&
+             incoming().diff(existing()).affectedKeys().hasOnly([
+               'memberUids', 'enabled', 'minLayawayDepositPercent',
+               'pagoMovilBank', 'pagoMovilPhone', 'pagoMovilTaxId', 'pagoMovilHolder',
+               'transferBank', 'transferAccountNumber', 'transferAccountType', 'transferTaxId', 'transferHolder',
+               'adminChatIds', 'botUsername', 'hasBotToken',
+               'assistantEnabled', 'businessSector', 'businessHours', 'returnPolicy', 'advisorContact', 'pickupInfo',
+               'updatedAt'
+             ])) ||
+            (isStoreMember(storeId) &&
+             incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt']))
+          );
+
+        allow delete: if isSignedIn() && isValidId(storeId) && docId == 'settings' &&
+          isStoreOwner(storeId);
+      }
+
+      // --- 3h-2. TELEGRAM BOT SECRET TOKEN (STRICTLY OWNER-ONLY — BLOCKED FROM ADMINS/CASHIERS/OUTSIDERS) ---
+      match /telegram_secrets/{docId} {
+        allow get: if isSignedIn() && isValidId(storeId) && docId == 'bot' &&
+          isStoreOwner(storeId);
+        allow list: if isSignedIn() && isValidId(storeId) &&
+          isStoreOwner(storeId);
+
+        allow create: if isSignedIn() &&
+          isValidId(storeId) &&
+          docId == 'bot' &&
+          isStoreOwner(storeId) &&
+          isValidTelegramBotSecret(incoming()) &&
+          incoming().storeId == storeId &&
+          request.auth.uid in incoming().memberUids &&
+          incoming().keys().hasAll([
+            'storeId', 'memberUids', 'botToken', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'storeId', 'memberUids', 'botToken', 'botUsername', 'createdAt', 'updatedAt'
+          ]);
+
+        allow update: if isSignedIn() &&
+          isValidId(storeId) &&
+          docId == 'bot' &&
+          isStoreOwner(storeId) &&
+          isValidTelegramBotSecret(incoming()) &&
+          incoming().storeId == existing().storeId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'memberUids', 'botToken', 'botUsername', 'updatedAt'
+          ]);
+
+        allow delete: if isSignedIn() && isValidId(storeId) && docId == 'bot' &&
+          isStoreOwner(storeId);
+      }
+
+      // --- 3i. TELEGRAM BOT ORDERS (BOT USES ADMIN SDK; ALL ACTIVE MEMBERS REVIEW/APPROVE/REJECT) ---
+      match /telegram_orders/{orderId} {
+        allow get: if isSignedIn() && isValidId(storeId) && isValidId(orderId) &&
+          request.auth.uid in existing().memberUids &&
+          isStoreMember(storeId);
+        allow list: if isSignedIn() &&
+          request.auth.uid in existing().memberUids &&
+          isStoreMember(storeId);
+
+        allow create: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(orderId) &&
+          isStoreMember(storeId) &&
+          isValidTelegramOrder(incoming()) &&
+          incoming().storeId == storeId &&
+          incoming().status == 'PENDING_PAYMENT' &&
+          request.auth.uid in incoming().memberUids;
+
+        allow update: if isSignedIn() &&
+          isValidId(storeId) &&
+          isValidId(orderId) &&
+          isStoreMember(storeId) &&
+          isValidTelegramOrder(incoming()) &&
+          incoming().storeId == existing().storeId &&
+          incoming().folioNumber == existing().folioNumber &&
+          incoming().orderType == existing().orderType &&
+          incoming().telegramChatId == existing().telegramChatId &&
+          incoming().totalAmountUsd == existing().totalAmountUsd &&
+          incoming().depositAmountUsd == existing().depositAmountUsd &&
+          incoming().createdAt == existing().createdAt && (
+            (existing().status == 'PENDING_PAYMENT' &&
+             incoming().status in ['APPROVED', 'REJECTED'] &&
+             incoming().diff(existing()).affectedKeys().hasOnly([
+               'status', 'stockReserved', 'reviewedByUid', 'reviewedByName',
+               'rejectionReason', 'linkedSaleId', 'linkedLayawayId', 'buyerNotified', 'updatedAt'
+             ])) ||
+            (incoming().status == existing().status &&
+             incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'buyerNotified', 'updatedAt']))
+          );
+
+        allow delete: if isSignedIn() && isValidId(storeId) && isValidId(orderId) &&
+          isStoreOwner(storeId);
+      }
+    }
+  }
+}

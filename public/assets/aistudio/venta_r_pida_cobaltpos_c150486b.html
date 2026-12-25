@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>CobaltPOS - Venta rápida</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface w-full">
+<div class="flex justify-between items-center w-full px-4 h-16">
+<div class="flex items-center gap-3">
+<button aria-label="Tienda" class="flex items-center justify-center w-10 h-10 rounded-xl text-primary dark:text-primary hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+</button>
+<div class="flex flex-col">
+<span class="text-title-lg font-title-lg font-extrabold tracking-tight text-on-surface dark:text-on-surface">CobaltPOS</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Venta rápida</span>
+</div>
+</div>
+<button aria-label="Notificaciones" class="relative flex items-center justify-center w-10 h-10 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-margin pt-space-sm pb-80 max-w-3xl mx-auto">
+<!-- Search Bar + Scan Button -->
+<section class="mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="search">search</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-low text-on-surface placeholder-on-surface-variant border border-outline-variant focus:border-secondary-container focus:ring-1 focus:ring-secondary-container focus:outline-none text-body-md font-body-md transition-colors" id="product-search" placeholder="Buscar prenda, SKU o código..." type="text"/>
+</div>
+<button aria-label="Escanear código" class="flex items-center justify-center w-12 h-12 rounded-xl bg-primary-container text-secondary-container hover:bg-inverse-primary transition-all duration-200 active:scale-95 shrink-0" type="button">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+</button>
+</div>
+<!-- Category Filter Chips -->
+<div class="flex items-center gap-space-sm overflow-x-auto no-scrollbar pt-3 pb-1">
+<button class="px-4 h-9 rounded-full bg-primary-container text-on-primary-container border border-secondary-container text-label-md font-label-md whitespace-nowrap transition-all active:scale-95" type="button">
+          Todos
+        </button>
+<button class="px-4 h-9 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-variant hover:text-on-surface text-label-md font-label-md whitespace-nowrap transition-all active:scale-95" type="button">
+          Gorras
+        </button>
+<button class="px-4 h-9 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-variant hover:text-on-surface text-label-md font-label-md whitespace-nowrap transition-all active:scale-95" type="button">
+          Camisetas
+        </button>
+<button class="px-4 h-9 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-variant hover:text-on-surface text-label-md font-label-md whitespace-nowrap transition-all active:scale-95" type="button">
+          Sudaderas
+        </button>
+<button class="px-4 h-9 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-variant hover:text-on-surface text-label-md font-label-md whitespace-nowrap transition-all active:scale-95" type="button">
+          Accesorios
+        </button>
+</div>
+</section>
+<!-- 2-Column Product Grid -->
+<section aria-label="Catálogo de productos">
+<div class="grid grid-cols-2 gap-space-md" id="product-grid">
+<!-- Product Card 1 -->
+<article class="group bg-surface-container rounded-xl p-3 flex flex-col justify-between cursor-pointer hover:bg-surface-container-high transition-all duration-200 active:scale-[0.98]" onclick="addToCart('Gorra Snapback Classic', 'M · Negro/Rojo', 19.65)">
+<div>
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-lowest mb-2.5">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Studio product photography of a sleek black and red snapback cap with structured crown and flat brim, resting on a dark matte slate surface. Subtle cobalt blue rim lighting highlights the embroidered stitching and premium wool-blend texture, creating a minimalist boutique retail aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP0eKXsb2ddEqq_hVMx3VY0hJroDk6Bg71NnV-ZX-VHNBu1D8f53aVlIlKRNoHvc4Jw7P38XyVONX48hjMOWoqDin2_Qnl-NzO6RCEbn8lXu_oFEVYny3xPRo0MMGVID1cp35qWjlOFZoz7dVIP1HG9mSHO1z8-T4DrceocqP_Te1wsCwL3W6uCWOc3Z6wCrhuckxX8EZoLdtYQxVM3R5PNdq1bKnl4avxzZqPvqo"/>
+<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 text-secondary text-label-sm font-label-sm">
+                14 disp.
+              </span>
+</div>
+<h3 class="text-body-md font-body-md font-semibold text-on-surface line-clamp-2 leading-snug">
+              Gorra Snapback Classic
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">SKU: CAP-014</p>
+</div>
+<div class="flex items-center justify-between mt-3">
+<span class="text-headline-sm font-headline-sm text-on-surface">$19.65</span>
+<span class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+</span>
+</div>
+</article>
+<!-- Product Card 2 -->
+<article class="group bg-surface-container rounded-xl p-3 flex flex-col justify-between cursor-pointer hover:bg-surface-container-high transition-all duration-200 active:scale-[0.98]" onclick="addToCart('Camiseta Oversize Heavy', 'L · Negro', 22.00)">
+<div>
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-lowest mb-2.5">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist editorial product shot of a heavyweight jet-black oversize cotton t-shirt neatly folded on a dark charcoal counter. Crisp studio lighting accentuates the thick ribbed collar and dense fabric weave, styled in a modern dark-mode streetwear boutique aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiRUfWaLbeGZ5NDxJGiYbt1r8Nyot-cKYdgEVNcfI0005xZP3ttblXnzbLkLe96kdZeKBejQ4rqT6JeUVrT0MIQNoFjelrydcvqdpIqMttLUOvHF5tpgb9FGOjl7yG3EABzbpyYvaeXtl69wevApvH2VskyeMFq89gQ2ngs6F3cWOZZ7xz3CbRf5CC3_T1BJt-_e5dGoaCVEit516_EreNT_mAT_s4orXs6lHuQk8"/>
+<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 text-secondary text-label-sm font-label-sm">
+                28 disp.
+              </span>
+</div>
+<h3 class="text-body-md font-body-md font-semibold text-on-surface line-clamp-2 leading-snug">
+              Camiseta Oversize Heavy
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">SKU: TEE-108</p>
+</div>
+<div class="flex items-center justify-between mt-3">
+<span class="text-headline-sm font-headline-sm text-on-surface">$22.00</span>
+<span class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+</span>
+</div>
+</article>
+<!-- Product Card 3 -->
+<article class="group bg-surface-container rounded-xl p-3 flex flex-col justify-between cursor-pointer hover:bg-surface-container-high transition-all duration-200 active:scale-[0.98]" onclick="addToCart('Sudadera Hoodie Cobalt', 'M · Azul Marino', 48.50)">
+<div>
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-lowest mb-2.5">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High-contrast studio photograph of a deep navy and cobalt blue heavyweight fleece hoodie displayed on a dark slate background. Soft directional lighting reveals the double-lined hood and brushed interior texture, evoking a refined urban apparel retail mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjtXm4em7BgTJogWt0AvKRnfjZMJY-9ymim0uHhrHqC3nCxDJvfHgqWZlpvdyyYOe9lKkUXpMWTcIlC5RxOckbPipt-K4_fyci1tVxmF6yx_8hTE88VToJhXXyz_aOgX6ZwNIgEczGJn7UHIyxYtE7TF_aH3AKseiLFNFJ59JOfvoGhdezOYFjs_vVyuhhEgGL9Mb2lDhRdE5ZUiscgIiLb4Hl9BTxUUc4WuSGhEI"/>
+<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-tertiary-container text-tertiary text-label-sm font-label-sm">
+                3 disp.
+              </span>
+</div>
+<h3 class="text-body-md font-body-md font-semibold text-on-surface line-clamp-2 leading-snug">
+              Sudadera Hoodie Cobalt
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">SKU: HDY-204</p>
+</div>
+<div class="flex items-center justify-between mt-3">
+<span class="text-headline-sm font-headline-sm text-on-surface">$48.50</span>
+<span class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+</span>
+</div>
+</article>
+<!-- Product Card 4 -->
+<article class="group bg-surface-container rounded-xl p-3 flex flex-col justify-between cursor-pointer hover:bg-surface-container-high transition-all duration-200 active:scale-[0.98]" onclick="addToCart('Gorra Trucker Mesh', 'Única · Blanco/Azul', 16.50)">
+<div>
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-lowest mb-2.5">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Clean boutique product photography of a white and cobalt blue trucker cap with breathable mesh back panels, positioned at a three-quarter angle on a dark slate pedestal. Cool studio lighting emphasizes the curved visor and crisp contrast stitching." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB33j7x0AQ3-gbaTfakskdRjvX0ZZEibbFliAxEIXDs7odXkEjkkviulBeyhLGvRAtIXPwxEVDM064J11G_cIBbVWkFAvRPl8oCGiNDkkP1U7qHk0GgnK6EU0ernGWoVUHkUerJtp1qPpSkreFQwhlsVjeYjuv_E-iX_Xpjpqh8kzUol0lJtZI81zNeC4ct5gcW_n8dEROtaXXpxPalv1wQUsg4ObRRtGXKJSY1wMw"/>
+<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 text-secondary text-label-sm font-label-sm">
+                19 disp.
+              </span>
+</div>
+<h3 class="text-body-md font-body-md font-semibold text-on-surface line-clamp-2 leading-snug">
+              Gorra Trucker Mesh
+            </h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">SKU: CAP-089</p>
+</div>
+<div class="flex items-center justify-between mt-3">
+<span class="text-headline-sm font-headline-sm text-on-surface">$16.50</span>
+<span class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+</span>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Expandable Bottom Cart + Fixed Cobalt Pay CTA (Docked above BottomNavBar) -->
+<section aria-label="Carrito de venta" class="fixed bottom-16 left-0 right-0 z-40 bg-surface-container-high rounded-t-xl shadow-lg px-4 pt-2 pb-3">
+<!-- Drag Handle & Toggle -->
+<button aria-expanded="true" class="w-full flex flex-col items-center pb-2 focus:outline-none" id="cart-toggle" onclick="toggleCart()" type="button">
+<span class="w-10 h-1 rounded-full bg-outline-variant mb-2"></span>
+<div class="w-full flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="shopping_bag">shopping_bag</span>
+<span class="text-label-lg font-label-lg text-on-surface">Carrito</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-sm font-label-sm" id="cart-count-badge">2</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200" data-icon="expand_more" id="cart-chevron">expand_more</span>
+</div>
+</button>
+<!-- Expandable Cart Body -->
+<div class="space-y-3 transition-all duration-200" id="cart-body">
+<!-- Cart Items List -->
+<div class="max-h-36 overflow-y-auto space-y-2 pr-1" id="cart-items">
+<!-- Item 1 -->
+<div class="flex items-center justify-between gap-3 bg-surface-container rounded-xl p-2.5">
+<div class="flex items-center gap-2.5 min-w-0">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-container-lowest shrink-0" data-alt="Thumbnail studio photo of a black and red snapback cap on a dark slate background with subtle cobalt rim lighting, matching a modern dark-mode POS interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8M1QNW-5d95QFlMKbxWxw3DLT_--mOSMLUWMzbQzrEamDafo_h70bo27oe227-nSUACuMZ87WJgQnupUomIubCVagRB5X8adRz3LWC5G_C929j6wnlwJR1ratHz4NsCnuQ2GU1mV3_X_wcODho4u5iODI5JqjQSjGa5xrSSfFOIoZaY6Isor4Lw0z62pqGw10zubzKHntfLHqWa6NmQKSSR_VvLpl1j3oL_QLvo0"/>
+<div class="min-w-0">
+<p class="text-body-md font-body-md font-medium text-on-surface truncate">Gorra Snapback Classic</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant truncate">M · Negro/Rojo</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<!-- Quantity Stepper -->
+<div class="flex items-center bg-surface-container-low rounded-lg">
+<button aria-label="Disminuir cantidad" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90" onclick="updateQty(0, -1)" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="remove">remove</span>
+</button>
+<span class="w-5 text-center text-label-md font-label-md text-on-surface" id="qty-0">2</span>
+<button aria-label="Aumentar cantidad" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-90" onclick="updateQty(0, 1)" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+</button>
+</div>
+<span class="w-14 text-right text-label-lg font-label-lg font-semibold text-on-surface" id="price-0">$39.31</span>
+</div>
+</div>
+</div>
+<!-- Customer Row -->
+<button class="w-full flex items-center justify-between px-3 h-11 rounded-xl bg-surface-container hover:bg-surface-variant transition-colors" type="button">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]" data-icon="person">person</span>
+<span class="text-body-md font-body-md text-on-surface">Cliente: Consumidor final</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Totals Breakdown -->
+<div class="space-y-1 pt-1">
+<div class="flex justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Subtotal</span>
+<span id="subtotal-val">$39.31</span>
+</div>
+<div class="flex justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>IVA 16%</span>
+<span id="iva-val">$6.29</span>
+</div>
+<div class="flex justify-between items-baseline pt-1">
+<span class="text-title-lg font-title-lg text-on-surface">Total</span>
+<span class="text-display-lg-mobile font-display-lg-mobile text-on-surface" id="total-val">$45.60</span>
+</div>
+</div>
+</div>
+<!-- Fixed Bottom Cobalt CTA -->
+<button class="mt-3 w-full h-12 rounded-xl bg-primary-container hover:bg-inverse-primary text-primary-fixed text-label-lg font-label-lg font-semibold flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" id="pay-cta" type="button">
+<span id="pay-cta-text">Cobrar $45.60</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</section>
+<!-- BottomNavBar -->
+<nav aria-label="Navegación principal" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container shadow-lg dark:shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm mt-0.5">Inicio</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="point_of_sale" data-weight="fill" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
+<span class="text-label-sm font-label-sm mt-0.5">Ventas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="text-label-sm font-label-sm mt-0.5">Escanear</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="inventory_2">inventory_2</span>
+<span class="text-label-sm font-label-sm mt-0.5">Inventario</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="settings">settings</span>
+<span class="text-label-sm font-label-sm mt-0.5">Ajustes</span>
+</a>
+</nav>
+<script>
+    let cartExpanded = true;
+    const unitPrice = 19.655;
+    let qty = 2;
+
+    function toggleCart() {
+      cartExpanded = !cartExpanded;
+      const body = document.getElementById('cart-body');
+      const chevron = document.getElementById('cart-chevron');
+      const toggleBtn = document.getElementById('cart-toggle');
+
+      if (cartExpanded) {
+        body.classList.remove('hidden');
+        chevron.style.transform = 'rotate(0deg)';
+        toggleBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        body.classList.add('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function updateQty(index, delta) {
+      qty = Math.max(1, qty + delta);
+      const subtotal = qty * unitPrice;
+      const iva = subtotal * 0.16;
+      const total = subtotal + iva;
+
+      document.getElementById('qty-0').textContent = qty;
+      document.getElementById('cart-count-badge').textContent = qty;
+      document.getElementById('price-0').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('subtotal-val').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('iva-val').textContent = '$' + iva.toFixed(2);
+      document.getElementById('total-val').textContent = '$' + total.toFixed(2);
+      document.getElementById('pay-cta-text').textContent = 'Cobrar $' + total.toFixed(2);
+    }
+
+    function addToCart(name, variant, price) {
+      updateQty(0, 1);
+    }
+  </script>
+</body></html>

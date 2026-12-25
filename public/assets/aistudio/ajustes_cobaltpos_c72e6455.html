@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ajustes - CobaltPOS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-6xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+</div>
+<span class="text-title-lg font-title-lg text-on-surface dark:text-on-surface font-bold tracking-tight">CobaltPOS</span>
+</div>
+<!-- Web Navigation Cluster (hidden on mobile, visible on md+) -->
+<nav class="hidden md:flex items-center gap-2">
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="home">home</span>
+<span>Inicio</span>
+</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="point_of_sale">point_of_sale</span>
+<span>Ventas</span>
+</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span>Escanear</span>
+</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span>Inventario</span>
+</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg bg-primary-container text-on-primary-container font-semibold transition-all duration-200 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Ajustes</span>
+</a>
+</nav>
+<button aria-label="Notificaciones" class="w-12 h-12 rounded-xl flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 relative" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-3 right-3 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-6xl mx-auto px-margin pt-space-sm pb-28 md:pb-12 space-y-space-md">
+<!-- Page Title -->
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Ajustes</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Configuración de tienda, equipo y sincronización</p>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<!-- 1. Tarjeta de Perfil (Rol: Dueño) -->
+<section class="md:col-span-6 bg-surface-container rounded-xl p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<img alt="Foto de perfil del dueño" class="w-16 h-16 rounded-full object-cover bg-surface-container-high shrink-0" data-alt="Portrait of a confident boutique retail store owner in a modern dark-mode minimalist apparel studio, wearing a sleek dark jacket and structured cap, soft cool cobalt and cyan rim lighting, crisp studio photography aesthetic, high contrast dark slate background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr-mTBQc-CF1wnQt3ojCfOVebf9DjtREY08CciC3KAP-EfJwTUX6QrqS6tHvOr9XiFpJx48id0iMjcl0iHceLhe_Jo7yHlgzANcKD3bRnAO5kfDRJ-VYqF9-Odgq7m5VDPB1A17ISFOuEqJ0BTpUbYdK-rEgnpooIQjPFVJAWPAH1Pe_V13IWaqwOsPqYab30I-QEjpEMM9u_Sz7KxtF7MelxULFJqJjeL37gHyjg"/>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Mateo Vargas</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">Dueño</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">mateo.vargas@cobaltretail.mx</p>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">+52 55 4892 1034</p>
+</div>
+</div>
+<button aria-label="Editar perfil" class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface-variant hover:bg-surface-variant hover:text-on-surface flex items-center justify-center transition-all duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="pt-space-sm flex items-center justify-between bg-surface-container-low rounded-xl px-space-md py-3">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed-dim" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md">Acceso total de administrador</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">2FA Activo</span>
+</div>
+</section>
+<!-- 2. Tarjeta de Tienda (ID: CBT-8225-XK, Copiar, Compartir, QR) -->
+<section class="md:col-span-6 bg-surface-container rounded-xl p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">Sucursal Principal</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Cobalt Apparel &amp; Headwear</h2>
+<div class="mt-2 inline-flex items-center gap-2 bg-surface-container-lowest px-3 py-1.5 rounded-lg">
+<span class="font-label-sm text-label-sm text-outline">ID:</span>
+<span class="font-headline-sm text-headline-sm text-primary tracking-wide" id="store-id-text">CBT-8225-XK</span>
+</div>
+</div>
+<button aria-label="Ver código QR de tienda" class="w-14 h-14 rounded-xl bg-surface-container-high hover:bg-surface-variant text-secondary flex flex-col items-center justify-center gap-0.5 transition-all duration-200 active:scale-95 shrink-0" onclick="openQrModal()" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="qr_code_2">qr_code_2</span>
+<span class="font-label-sm text-label-sm">QR</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="min-h-[48px] rounded-xl bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-95" onclick="copyStoreId()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="content_copy">content_copy</span>
+<span>Copiar ID</span>
+</button>
+<button class="min-h-[48px] rounded-xl bg-primary-container hover:bg-inverse-primary text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-95" onclick="shareStoreId()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+<span>Compartir</span>
+</button>
+</div>
+</section>
+<!-- 3. Sección "Usuarios y permisos" -->
+<section class="md:col-span-5 bg-surface-container rounded-xl p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary" data-icon="group">group</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Usuarios y permisos</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant">3 activos</span>
+</div>
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl px-3 py-2.5 min-h-[48px]">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-lg text-label-lg">MV</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Mateo Vargas</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dueño • Caja 01</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed-dim" data-icon="shield_person">shield_person</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl px-3 py-2.5 min-h-[48px]">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-lg text-label-lg">SL</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Sofía Lara</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Gerente • Inventario y Ventas</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl px-3 py-2.5 min-h-[48px]">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-lg text-label-lg">DR</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Diego Ruiz</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cajero • Solo Ventas</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<button class="w-full min-h-[48px] rounded-xl bg-surface-container-high hover:bg-surface-variant text-primary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="person_add">person_add</span>
+<span>Gestionar roles y accesos</span>
+</button>
+</section>
+<!-- 4. Sección "Sincronización" -->
+<section class="md:col-span-7 bg-surface-container rounded-xl p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary-fixed-dim" data-icon="cloud_sync">cloud_sync</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Sincronización</h2>
+</div>
+<!-- Badge con escudo "Cifrado AES-256" -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-secondary">
+<span class="material-symbols-outlined text-[16px] text-secondary-container" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-sm text-label-sm">Cifrado AES-256</span>
+</div>
+</div>
+<!-- Estado y botón Forzar sincronización -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-secondary-container shrink-0"></div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface" id="sync-status-text">Sincronizado hace 2 min</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Catálogo, stock y cortes de caja al día</p>
+</div>
+</div>
+<button class="min-h-[48px] px-4 rounded-xl bg-primary-container hover:bg-inverse-primary text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 shrink-0" id="force-sync-btn" onclick="triggerSync()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="sync" id="sync-icon">sync</span>
+<span>Forzar sincronización</span>
+</button>
+</div>
+<!-- Toggle de respaldo automático -->
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl px-space-md py-3 min-h-[48px]">
+<div class="pr-4">
+<p class="font-label-lg text-label-lg text-on-surface">Respaldo automático</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Guardar copia cifrada cada cierre de turno</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-6 w-6 mt-0.5 ml-0.5 transform rounded-full bg-secondary-container transition duration-200"></span>
+</button>
+</div>
+</section>
+<!-- 5. Sección "Apariencia" y Alertas de stock bajo -->
+<section class="md:col-span-12 bg-surface-container rounded-xl p-space-md space-y-space-md">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary" data-icon="palette">palette</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Apariencia y alertas</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Selector Apariencia (Claro / Oscuro / Sistema) -->
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-sm">
+<p class="font-label-lg text-label-lg text-on-surface">Apariencia</p>
+<div class="grid grid-cols-3 gap-2" id="theme-selector">
+<button class="theme-btn min-h-[48px] rounded-xl bg-surface-container-high text-on-surface-variant hover:bg-surface-variant font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all duration-200" onclick="selectTheme(this)" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="light_mode">light_mode</span>
+<span>Claro</span>
+</button>
+<button class="theme-btn min-h-[48px] rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all duration-200" onclick="selectTheme(this)" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="dark_mode" style="font-variation-settings: 'FILL' 1;">dark_mode</span>
+<span>Oscuro</span>
+</button>
+<button class="theme-btn min-h-[48px] rounded-xl bg-surface-container-high text-on-surface-variant hover:bg-surface-variant font-label-md text-label-md flex items-center justify-center gap-1.5 transition-all duration-200" onclick="selectTheme(this)" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="settings_brightness">settings_brightness</span>
+<span>Sistema</span>
+</button>
+</div>
+</div>
+<!-- Toggle de alertas de stock bajo -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory">inventory</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Alertas de stock bajo</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Notificar cuando queden menos de 5 unidades</p>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-primary-container transition-colors duration-200 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-6 w-6 mt-0.5 ml-0.5 transform rounded-full bg-secondary-container transition duration-200"></span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Discrete Footer -->
+<footer class="pt-space-sm pb-space-md flex items-center justify-between text-outline font-label-sm text-label-sm px-1">
+<span>CobaltPOS • Retail Edition</span>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>V 0.0.1</span>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar (Mobile only: md:hidden) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container shadow-lg dark:shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Inicio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="font-label-sm text-label-sm mt-0.5">Ventas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm mt-0.5">Escanear</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-0.5">Inventario</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm mt-0.5">Ajustes</span>
+</a>
+</nav>
+<!-- QR Modal -->
+<div class="hidden fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4" id="qr-modal">
+<div class="bg-surface-container rounded-xl p-6 max-w-sm w-full space-y-4 shadow-xl">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">QR de Tienda</h3>
+<button class="w-9 h-9 rounded-xl bg-surface-container-high text-on-surface-variant flex items-center justify-center" onclick="closeQrModal()" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="bg-on-surface rounded-xl p-6 flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-surface text-[120px]" data-icon="qr_code_2">qr_code_2</span>
+<span class="font-headline-sm text-headline-sm text-surface mt-2">CBT-8225-XK</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">Escanea este código desde otro dispositivo CobaltPOS para vincular la sucursal.</p>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-surface-container-highest text-on-surface px-4 py-2.5 rounded-xl shadow-lg font-label-md text-label-md flex items-center gap-2" id="toast">
+<span class="material-symbols-outlined text-[18px] text-secondary-container" data-icon="check_circle">check_circle</span>
+<span id="toast-msg">Acción completada</span>
+</div>
+<script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function copyStoreId() {
+      const idText = document.getElementById('store-id-text').textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(idText);
+      }
+      showToast('ID CBT-8225-XK copiado');
+    }
+
+    function shareStoreId() {
+      if (navigator.share) {
+        navigator.share({ title: 'CobaltPOS', text: 'ID de tienda: CBT-8225-XK' }).catch(() => {});
+      } else {
+        showToast('Enlace de tienda listo para compartir');
+      }
+    }
+
+    function openQrModal() {
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+    }
+
+    function triggerSync() {
+      const icon = document.getElementById('sync-icon');
+      const status = document.getElementById('sync-status-text');
+      icon.classList.add('animate-spin');
+      status.textContent = 'Sincronizando...';
+      setTimeout(() => {
+        icon.classList.remove('animate-spin');
+        status.textContent = 'Sincronizado ahora mismo';
+        showToast('Sincronización completada');
+      }, 1000);
+    }
+
+    function toggleSwitch(btn) {
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', String(!isChecked));
+      const knob = btn.querySelector('span');
+      if (!isChecked) {
+        btn.classList.remove('bg-surface-container-highest');
+        btn.classList.add('bg-primary-container');
+        knob.classList.remove('translate-x-0', 'bg-outline');
+        knob.classList.add('translate-x-5', 'bg-secondary-container');
+      } else {
+        btn.classList.remove('bg-primary-container');
+        btn.classList.add('bg-surface-container-highest');
+        knob.classList.remove('translate-x-5', 'bg-secondary-container');
+        knob.classList.add('translate-x-0', 'bg-outline');
+      }
+    }
+
+    function selectTheme(btn) {
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary-container');
+        b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      });
+      btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+      btn.classList.add('bg-primary-container', 'text-on-primary-container');
+      showToast('Apariencia actualizada');
+    }
+  </script>
+</body></html>

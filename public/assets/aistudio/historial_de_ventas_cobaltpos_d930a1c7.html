@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobaltPOS — Historial de ventas</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container dark:bg-surface-container">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-5xl mx-auto">
+<div class="flex items-center gap-3">
+<button aria-label="Tienda" class="p-2 rounded-xl text-primary dark:text-primary hover:bg-surface-variant dark:hover:bg-surface-variant transition-all duration-200 active:scale-95" data-icon="storefront" type="button">
+<span class="material-symbols-outlined">storefront</span>
+</button>
+<span class="text-title-lg font-title-lg font-bold tracking-tight text-on-surface dark:text-on-surface">CobaltPOS</span>
+</div>
+<!-- Desktop Navigation Cluster -->
+<nav aria-label="Navegación principal" class="hidden md:flex items-center gap-2">
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">Inicio</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-primary dark:text-primary font-semibold bg-surface-container-high transition-all duration-200" href="#">Ventas</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">Escanear</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">Inventario</a>
+<a class="px-3 py-2 rounded-xl text-label-lg font-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">Ajustes</a>
+</nav>
+<button aria-label="Notificaciones" class="relative p-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" data-icon="notifications" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-5xl mx-auto px-margin pt-space-md pb-28 md:pb-space-xl">
+<!-- Page Header -->
+<div class="flex items-baseline justify-between mb-space-md">
+<h1 class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface">Historial de ventas</h1>
+<span class="font-label-md text-label-md text-on-surface-variant">Turno vespertino</span>
+</div>
+<!-- Top Search Bar -->
+<div class="mb-space-md">
+<div class="relative flex items-center">
+<span class="absolute left-3.5 text-on-surface-variant pointer-events-none flex items-center" data-icon="search">
+<span class="material-symbols-outlined">search</span>
+</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md border border-outline-variant focus:border-secondary-container focus:ring-1 focus:ring-secondary-container focus:outline-none transition-colors" id="sales-search" placeholder="Buscar por # ticket, cliente o método..." type="search"/>
+</div>
+</div>
+<!-- Filter Pill Chips -->
+<div aria-label="Filtrar por período" class="flex items-center gap-space-sm mb-space-lg overflow-x-auto pb-1" role="tablist">
+<button class="filter-chip min-h-[40px] px-4 py-2 rounded-full font-label-lg text-label-lg bg-primary-container text-on-primary-container border border-secondary-container transition-all duration-200 active:scale-95" data-filter="hoy" type="button">
+        Hoy
+      </button>
+<button class="filter-chip min-h-[40px] px-4 py-2 rounded-full font-label-lg text-label-lg bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" data-filter="semana" type="button">
+        Semana
+      </button>
+<button class="filter-chip min-h-[40px] px-4 py-2 rounded-full font-label-lg text-label-lg bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" data-filter="mes" type="button">
+        Mes
+      </button>
+</div>
+<!-- Sales List Grouped by Date -->
+<div class="space-y-space-lg" id="sales-groups">
+<!-- Date Group: Hoy -->
+<section class="sale-group" data-period="hoy">
+<div class="flex items-center justify-between mb-space-sm px-1">
+<h2 class="font-label-lg text-label-lg text-on-surface-variant">Hoy — 24 Oct</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 tickets</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Sale Card 1 -->
+<article class="sale-card bg-surface-container rounded-xl p-space-md border border-outline-variant/40 hover:bg-surface-container-high transition-colors cursor-pointer" data-search="0132 carlos mendoza tarjeta">
+<div class="flex items-start justify-between gap-3 mb-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg text-primary">#0132</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• 14:32</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mt-0.5">Carlos Mendoza</p>
+</div>
+<span class="flex items-center justify-center p-1.5 rounded-lg bg-surface-container-low" data-icon="cloud_done" style="color: #16A34A;" title="Sincronizado">
+<span class="material-symbols-outlined">cloud_done</span>
+</span>
+</div>
+<div class="flex items-end justify-between gap-3 pt-2 border-t border-outline-variant/30">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center text-primary" data-icon="credit_card">
+<span class="material-symbols-outlined" style="font-size: 16px;">credit_card</span>
+</span>
+                Tarjeta
+              </span>
+<span class="font-headline-md text-headline-md text-on-surface tracking-tight">$1,450.00</span>
+</div>
+</article>
+<!-- Sale Card 2 -->
+<article class="sale-card bg-surface-container rounded-xl p-space-md border border-outline-variant/40 hover:bg-surface-container-high transition-colors cursor-pointer" data-search="0131 sofia ramirez efectivo">
+<div class="flex items-start justify-between gap-3 mb-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg text-primary">#0131</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• 13:15</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mt-0.5">Sofía Ramírez</p>
+</div>
+<span class="flex items-center justify-center p-1.5 rounded-lg bg-surface-container-low" data-icon="cloud_done" style="color: #16A34A;" title="Sincronizado">
+<span class="material-symbols-outlined">cloud_done</span>
+</span>
+</div>
+<div class="flex items-end justify-between gap-3 pt-2 border-t border-outline-variant/30">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center text-secondary" data-icon="payments">
+<span class="material-symbols-outlined" style="font-size: 16px;">payments</span>
+</span>
+                Efectivo
+              </span>
+<span class="font-headline-md text-headline-md text-on-surface tracking-tight">$680.00</span>
+</div>
+</article>
+<!-- Sale Card 3 -->
+<article class="sale-card bg-surface-container rounded-xl p-space-md border border-outline-variant/40 hover:bg-surface-container-high transition-colors cursor-pointer" data-search="0130 cliente mostrador transferencia">
+<div class="flex items-start justify-between gap-3 mb-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg text-primary">#0130</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• 11:08</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mt-0.5">Cliente Mostrador</p>
+</div>
+<span class="flex items-center justify-center p-1.5 rounded-lg bg-surface-container-low" data-icon="cloud_done" style="color: #16A34A;" title="Sincronizado">
+<span class="material-symbols-outlined">cloud_done</span>
+</span>
+</div>
+<div class="flex items-end justify-between gap-3 pt-2 border-t border-outline-variant/30">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center text-primary" data-icon="account_balance">
+<span class="material-symbols-outlined" style="font-size: 16px;">account_balance</span>
+</span>
+                Transferencia
+              </span>
+<span class="font-headline-md text-headline-md text-on-surface tracking-tight">$2,190.00</span>
+</div>
+</article>
+</div>
+</section>
+<!-- Date Group: Ayer -->
+<section class="sale-group" data-period="semana">
+<div class="flex items-center justify-between mb-space-sm px-1">
+<h2 class="font-label-lg text-label-lg text-on-surface-variant">Ayer — 23 Oct</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 tickets</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Sale Card 4 -->
+<article class="sale-card bg-surface-container rounded-xl p-space-md border border-outline-variant/40 hover:bg-surface-container-high transition-colors cursor-pointer" data-search="0129 mateo silva tarjeta">
+<div class="flex items-start justify-between gap-3 mb-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg text-primary">#0129</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• 18:45</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mt-0.5">Mateo Silva</p>
+</div>
+<span class="flex items-center justify-center p-1.5 rounded-lg bg-surface-container-low" data-icon="cloud_done" style="color: #16A34A;" title="Sincronizado">
+<span class="material-symbols-outlined">cloud_done</span>
+</span>
+</div>
+<div class="flex items-end justify-between gap-3 pt-2 border-t border-outline-variant/30">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center text-primary" data-icon="credit_card">
+<span class="material-symbols-outlined" style="font-size: 16px;">credit_card</span>
+</span>
+                Tarjeta
+              </span>
+<span class="font-headline-md text-headline-md text-on-surface tracking-tight">$890.00</span>
+</div>
+</article>
+<!-- Sale Card 5 -->
+<article class="sale-card bg-surface-container rounded-xl p-space-md border border-outline-variant/40 hover:bg-surface-container-high transition-colors cursor-pointer" data-search="0128 valeria cruz efectivo">
+<div class="flex items-start justify-between gap-3 mb-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg text-primary">#0128</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• 16:20</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mt-0.5">Valeria Cruz</p>
+</div>
+<span class="flex items-center justify-center p-1.5 rounded-lg bg-surface-container-low" data-icon="cloud_done" style="color: #16A34A;" title="Sincronizado">
+<span class="material-symbols-outlined">cloud_done</span>
+</span>
+</div>
+<div class="flex items-end justify-between gap-3 pt-2 border-t border-outline-variant/30">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center text-secondary" data-icon="payments">
+<span class="material-symbols-outlined" style="font-size: 16px;">payments</span>
+</span>
+                Efectivo
+              </span>
+<span class="font-headline-md text-headline-md text-on-surface tracking-tight">$540.00</span>
+</div>
+</article>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav aria-label="Navegación inferior" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container dark:bg-surface-container shadow-lg dark:shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="flex items-center justify-center" data-icon="home">
+<span class="material-symbols-outlined">home</span>
+</span>
+<span class="text-label-sm font-label-sm mt-0.5">Inicio</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 transition-all duration-200 active:scale-95" href="#">
+<span class="flex items-center justify-center" data-icon="point_of_sale" data-weight="fill">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
+</span>
+<span class="text-label-sm font-label-sm mt-0.5">Ventas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="flex items-center justify-center" data-icon="qr_code_scanner">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+</span>
+<span class="text-label-sm font-label-sm mt-0.5">Escanear</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="flex items-center justify-center" data-icon="inventory_2">
+<span class="material-symbols-outlined">inventory_2</span>
+</span>
+<span class="text-label-sm font-label-sm mt-0.5">Inventario</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 rounded-xl hover:bg-surface-variant dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="flex items-center justify-center" data-icon="settings">
+<span class="material-symbols-outlined">settings</span>
+</span>
+<span class="text-label-sm font-label-sm mt-0.5">Ajustes</span>
+</a>
+</nav>
+<script>
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const searchInput = document.getElementById('sales-search');
+    const saleCards = document.querySelectorAll('.sale-card');
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach((c) => {
+          c.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-secondary-container');
+          c.classList.add('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+        });
+        chip.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+        chip.classList.add('bg-primary-container', 'text-on-primary-container', 'border-secondary-container');
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      saleCards.forEach((card) => {
+        const text = card.getAttribute('data-search') || '';
+        card.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+  </script>
+</body></html>

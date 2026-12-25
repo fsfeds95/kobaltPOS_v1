@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobaltPOS - Comparte tu tienda</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": [
+              "Manrope"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Manrope"
+            ],
+            "display-lg": [
+              "Manrope"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "title-lg": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Manrope"
+            ],
+            "headline-md": [
+              "Manrope"
+            ]
+          },
+          "fontSize": {
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "display-lg": [
+              "40px",
+              {
+                "lineHeight": "48px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "title-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-primary-fixed">
+<!-- TopAppBar (Minimal Onboarding Header, no borders) -->
+<header class="w-full bg-surface-container flex justify-between items-center px-4 h-16 shrink-0">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-secondary-fixed">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+</div>
+<span class="font-title-lg text-title-lg font-extrabold tracking-tight text-on-surface">CobaltPOS</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1.5 rounded-full">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Paso 2 de 2</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col items-center justify-center px-4 py-6 sm:px-6">
+<div class="w-full max-w-md flex flex-col gap-6">
+<!-- Header Copy -->
+<div class="text-center flex flex-col gap-2">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Comparte tu tienda</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Pega este ID en otro dispositivo para unirte
+        </p>
+</div>
+<!-- Central Card -->
+<section class="bg-surface-container rounded-[20px] p-5 sm:p-6 flex flex-col items-center gap-6 border border-outline-variant/30 shadow-lg">
+<!-- Store ID Display -->
+<div class="w-full flex flex-col items-center gap-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider">ID DE TIENDA</span>
+<div class="w-full bg-surface-container-lowest rounded-xl py-4 px-4 flex items-center justify-center border border-outline-variant/40">
+<span class="font-mono-code text-2xl sm:text-3xl font-bold tracking-widest text-secondary-fixed select-all" id="store-id-text">
+              CBT-8225-XK
+            </span>
+</div>
+<!-- Action Buttons: Copiar & Compartir -->
+<div class="w-full grid grid-cols-2 gap-3 mt-1">
+<button class="min-h-[48px] rounded-[14px] bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" id="btn-copy" onclick="copyStoreId()" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary" id="copy-icon">content_copy</span>
+<span id="copy-label">Copiar</span>
+</button>
+<button class="min-h-[48px] rounded-[14px] bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" id="btn-share" onclick="shareStoreId()" type="button">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">share</span>
+<span>Compartir</span>
+</button>
+</div>
+</div>
+<!-- Subtle Divider -->
+<div class="w-full h-px bg-outline-variant/30"></div>
+<!-- Large QR Code Container -->
+<div class="flex flex-col items-center gap-3 w-full">
+<div class="bg-inverse-surface p-4 rounded-2xl shadow-md flex items-center justify-center">
+<canvas class="w-48 h-48 sm:w-52 sm:h-52 rounded-lg" height="200" id="qr-canvas" width="200"></canvas>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-center">
+            Escanea este código desde la app CobaltPOS
+          </span>
+</div>
+</section>
+<!-- Primary CTA Button: Ir al inicio -->
+<button class="w-full min-h-[52px] rounded-[14px] bg-primary-container hover:bg-inverse-primary text-primary-fixed font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-lg transition-all duration-200 active:scale-[0.98]" onclick="goToHome()" type="button">
+<span>Ir al inicio</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-surface-container-highest text-on-surface px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-200 z-50 border border-outline-variant/40" id="toast">
+<span class="material-symbols-outlined text-[18px] text-secondary-container">check_circle</span>
+<span class="font-label-md text-label-md" id="toast-message">ID copiado al portapapeles</span>
+</div>
+<script>
+    // Generate a crisp, deterministic QR-like matrix on canvas for CBT-8225-XK
+    (function renderQRCode() {
+      const canvas = document.getElementById('qr-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const modules = 25;
+      const cellSize = size / modules;
+
+      // Clear background
+      ctx.fillStyle = '#e2e2ea';
+      ctx.fillRect(0, 0, size, size);
+
+      // Helper to draw finder patterns
+      function drawFinder(startX, startY) {
+        ctx.fillStyle = '#0c0e14';
+        ctx.fillRect(startX * cellSize, startY * cellSize, 7 * cellSize, 7 * cellSize);
+        ctx.fillStyle = '#e2e2ea';
+        ctx.fillRect((startX + 1) * cellSize, (startY + 1) * cellSize, 5 * cellSize, 5 * cellSize);
+        ctx.fillStyle = '#003b95';
+        ctx.fillRect((startX + 2) * cellSize, (startY + 2) * cellSize, 3 * cellSize, 3 * cellSize);
+      }
+
+      drawFinder(0, 0);
+      drawFinder(modules - 7, 0);
+      drawFinder(0, modules - 7);
+
+      // Deterministic pseudo-random pattern for data modules
+      const seedStr = 'CBT-8225-XK';
+      let seed = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        seed = (seed * 31 + seedStr.charCodeAt(i)) % 100000;
+      }
+
+      function nextRand() {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      }
+
+      ctx.fillStyle = '#0c0e14';
+      for (let y = 0; y < modules; y++) {
+        for (let x = 0; x < modules; x++) {
+          const inTopLeft = x < 8 && y < 8;
+          const inTopRight = x >= modules - 8 && y < 8;
+          const inBottomLeft = x < 8 && y >= modules - 8;
+          if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+          // Timing patterns
+          if (x === 6 || y === 6) {
+            if ((x + y) % 2 === 0) {
+              ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+            }
+            continue;
+          }
+
+          if (nextRand() > 0.48) {
+            ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+    })();
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function copyStoreId() {
+      const idText = document.getElementById('store-id-text').textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(idText).catch(() => {});
+      }
+      const copyIcon = document.getElementById('copy-icon');
+      const copyLabel = document.getElementById('copy-label');
+      copyIcon.textContent = 'check';
+      copyLabel.textContent = 'Copiado';
+      showToast('ID copiado: ' + idText);
+
+      setTimeout(() => {
+        copyIcon.textContent = 'content_copy';
+        copyLabel.textContent = 'Copiar';
+      }, 2000);
+    }
+
+    function shareStoreId() {
+      const idText = document.getElementById('store-id-text').textContent.trim();
+      if (navigator.share) {
+        navigator.share({
+          title: 'CobaltPOS - Únete a mi tienda',
+          text: 'Usa este ID para unirte a mi tienda en CobaltPOS: ' + idText
+        }).catch(() => {});
+      } else {
+        copyStoreId();
+        showToast('Enlace listo para compartir');
+      }
+    }
+
+    function goToHome() {
+      showToast('Iniciando CobaltPOS...');
+    }
+  </script>
+</body></html>

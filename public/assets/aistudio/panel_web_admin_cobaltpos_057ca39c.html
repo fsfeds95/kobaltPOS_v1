@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobaltPOS — Administración de Usuarios</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex">
+<!-- Sidebar Izquierdo -->
+<aside class="w-64 shrink-0 bg-surface-container flex flex-col justify-between min-h-screen py-6 px-4">
+<div class="space-y-8">
+<!-- Brand Anchor -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+</div>
+<div>
+<span class="font-title-lg text-title-lg text-on-surface font-extrabold tracking-tight block">CobaltPOS</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Admin Console</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navegación principal" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">store</span>
+<span class="font-label-lg text-label-lg">Tiendas</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-primary-container text-on-primary-container font-semibold transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-lg text-label-lg">Usuarios</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-lg text-label-lg">Reportes</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">cloud_sync</span>
+<span class="font-label-lg text-label-lg">Respaldos</span>
+</a>
+</nav>
+</div>
+<!-- Discrete Footer -->
+<div class="px-3 py-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sincronizado</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">V 0.0.1</span>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar (Shell Border Ban: no border-b, tonal surface layering) -->
+<header class="bg-surface-container flex justify-between items-center w-full px-8 h-16 shrink-0">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Gestión de Usuarios</h1>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Notificaciones" class="w-10 h-10 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200" type="button">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<img alt="Director" class="w-9 h-9 rounded-full object-cover" data-alt="Portrait of a confident boutique retail operations director in a dark minimalist studio, wearing a tailored charcoal blazer, subtle cobalt blue rim lighting matching a sleek dark-mode corporate POS interface, crisp focus, high-contrast editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUYkPe0P7zIbym-h6Dgd57C16bre75zGSdHYMNyRwepavJuFbVaheuY3Pmspr0jOgAhjPTeVL-BHBJ6zXMtkge2EeQgqkPXSEf2ldg26tIcqA-7j8yU83nmOfUSIE_lTVXcdIIieLCjy0RnPNFiOb3xLeUKgcr505Vw0_TKGO3uSlqE9V7dhhdLW4gKmDVmiyR6WUljyUQF17Hb1EtxMJxftbfOyrxATbv8iRJs6o"/>
+<div class="hidden sm:block">
+<p class="font-label-md text-label-md text-on-surface">Mateo Silva</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Dueño</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-8 space-y-6 max-w-[1440px] w-full mx-auto">
+<!-- Top Action & Summary Row -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Equipo y Accesos</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Administra roles, tiendas asignadas y permisos granulares de tu personal.</p>
+</div>
+<button class="bg-primary-container hover:bg-inverse-primary text-on-surface font-label-lg text-label-lg px-5 py-3 rounded-xl flex items-center gap-2 transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">person_add</span>
+<span>Invitar usuario</span>
+</button>
+</div>
+<!-- Filter & Search Bar -->
+<div class="bg-surface-container rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+<div class="relative flex-1 min-w-[260px] max-w-md">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline border border-outline-variant focus:border-secondary-container focus:ring-0 font-body-md text-body-md" placeholder="Buscar por nombre, correo o tienda..." type="text"/>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container border border-secondary-container font-label-md text-label-md" type="button">Todos (6)</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">Dueño</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">Admin</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">Cajero</button>
+</div>
+</div>
+<!-- Users Table Card -->
+<div class="bg-surface-container rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-on-surface-variant font-label-md text-label-md">
+<th class="py-4 px-6">Usuario</th>
+<th class="py-4 px-6">Rol</th>
+<th class="py-4 px-6">Tiendas asignadas</th>
+<th class="py-4 px-6">Estado</th>
+<th class="py-4 px-6 text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<img alt="Mateo Silva" class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Headshot portrait of a smiling young Latino male retail manager in a dark minimalist apparel boutique, wearing a sleek black crewneck sweater, soft cobalt blue accent lighting, modern corporate dark-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU1kvBUd2mAhIKZwXr5DMChaB2vnx2kOHRU_ggWtGQ-_xC5_wpAjqag8IhZ-afW65VfKwXPOtNPAleKm0MawOjYwE42hzFfwxCvr0yr_IxQUZkHMJNNnhCsR8j6WwblvKSRptSQPG-OddT_wPrjfDi6CF1G73u8vMTZiU_v3JWcpur36TV5G4nmG2lAYvX_F0zn0KHl78PQfrtoBnMV4mngwKu9cZjgNIGn6HLSCY"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Mateo Silva</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">mateo.silva@cobaltpos.mx</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+                    Dueño
+                  </span>
+</td>
+<td class="py-4 px-6">
+<span class="font-body-md text-body-md text-on-surface">Todas las tiendas (4)</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                    Activo
+                  </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" onclick="openModal('Mateo Silva')" type="button">Permisos</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<img alt="Valeria Mendoza" class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Editorial portrait of a poised Latina female store administrator in a modern streetwear boutique, wearing minimalist silver earrings and a dark slate jacket, moody studio lighting with subtle cyan highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRB2yijkTJSHcNN1YyjUpBSuwUQ8lSfgY6zQlh2kFlWigTDbRWmIwVjXlxhVfLh7BtytlsdTfmeDoECHzbae5t2xI3444E5OF34b5JT4TGNAqDRtBXJXNwp5R28_kd23_kYTu5cdT_3GsMSu--x_WBrekj3TMpUX3TRZQPpiZdaA90nDBTqHBpsFtP81xjvkw5k5BGAtRzwdlgqgvB-N2iUkWpmezPfGeJUtNzwQI"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Valeria Mendoza</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">valeria.m@cobaltpos.mx</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
+                    Admin
+                  </span>
+</td>
+<td class="py-4 px-6">
+<span class="font-body-md text-body-md text-on-surface">Roma Norte, Polanco</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                    Activo
+                  </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" onclick="openModal('Valeria Mendoza')" type="button">Permisos</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<img alt="Diego Morales" class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Portrait of a friendly young male retail cashier wearing a dark minimalist cap and black tee in a contemporary headwear store, soft dark-mode lighting with deep cobalt shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYQlFFV98lAOuxsSYjOzd079NbeH8Lpc_MD8MbaeQdzclZNBSWjYzSs1RA3pghyEVY4DSajh1P2G6K8cBL4r34449JrioO3UP5q612I5NjtcN7cJbg0BqEPmw-6tsYfKa619-hERzvOw7OxYvJ8INoBMcxTpOF1-XDbBScLPjGYq-exMYdY7KztUGT9A3ZkzR1ZlSdmz7dz23Yn7zTacgU_yt77JlU_AjTlvNes6E"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Diego Morales</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">diego.morales@cobaltpos.mx</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">point_of_sale</span>
+                    Cajero
+                  </span>
+</td>
+<td class="py-4 px-6">
+<span class="font-body-md text-body-md text-on-surface">Roma Norte</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                    Activo
+                  </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" onclick="openModal('Diego Morales')" type="button">Permisos</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<img alt="Camila Rojas" class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Portrait of a stylish young woman working as a boutique cashier, wearing a dark turtleneck in a dimly lit modern retail space with subtle blue-tinted ambient light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrXZ9uS06ALCX56OY6mXM6QYyEWDIlyOBgI0yArm6HxsdxBJVDGxaxQaAlmHOVrxYBdTVqiV8Wq6ncPvGff8OMFM4nWfE-vhUIj_hK4Y9ze-cpM2ejgtcWc-PsWfynDvRRplEyHTtY49FTx9ArKSf8wwFYOuO_Vqg9_q1Vz2kOdY_J2g0CJQl3RxKnZDPEbvBfr1JE0Hzj66ZdbQVCWFPYz57V9mg-FzTL9PhP1mM"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Camila Rojas</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">camila.rojas@cobaltpos.mx</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">point_of_sale</span>
+                    Cajero
+                  </span>
+</td>
+<td class="py-4 px-6">
+<span class="font-body-md text-body-md text-on-surface">Condesa</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 font-label-md text-label-md text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                    Invitado
+                  </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-md text-label-md transition-colors" onclick="openModal('Camila Rojas')" type="button">Permisos</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal "Permisos" (Abierto por defecto) -->
+<div aria-labelledby="modalTitle" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-4" id="permissionsModal" role="dialog">
+<div class="bg-surface-container-high w-full max-w-lg rounded-xl shadow-2xl overflow-hidden border border-outline-variant/40">
+<!-- Modal Header -->
+<div class="px-6 py-5 bg-surface-container flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modalTitle">Permisos</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="modalSubtitle">Configurando accesos para Valeria Mendoza (Admin)</p>
+</div>
+<button aria-label="Cerrar modal" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors" onclick="closeModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body: Toggles -->
+<div class="p-6 space-y-3 max-h-[665px] overflow-y-auto">
+<!-- Toggle 1 -->
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container hover:bg-surface-variant/50 cursor-pointer transition-colors">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Crear productos</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dar de alta nuevos SKUs, tallas y variantes</p>
+</div>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-surface peer-checked:after:bg-secondary-container after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+<!-- Toggle 2 -->
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container hover:bg-surface-variant/50 cursor-pointer transition-colors">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Editar precios</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Modificar precios de lista y descuentos</p>
+</div>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-surface peer-checked:after:bg-secondary-container after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+<!-- Toggle 3 -->
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container hover:bg-surface-variant/50 cursor-pointer transition-colors">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Ajustar stock</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Registrar entradas, mermas y traspasos</p>
+</div>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-surface peer-checked:after:bg-secondary-container after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+<!-- Toggle 4 -->
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container hover:bg-surface-variant/50 cursor-pointer transition-colors">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Cobrar</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Procesar ventas en caja y emitir tickets</p>
+</div>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-surface peer-checked:after:bg-secondary-container after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+<!-- Toggle 5 -->
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container hover:bg-surface-variant/50 cursor-pointer transition-colors">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Ver reportes</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Consultar cortes de caja y métricas de venta</p>
+</div>
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-surface peer-checked:after:bg-secondary-container after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+<!-- Toggle 6 -->
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container hover:bg-surface-variant/50 cursor-pointer transition-colors">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Exportar PDF</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Descargar reportes financieros e inventario</p>
+</div>
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-surface peer-checked:after:bg-secondary-container after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+<!-- Toggle 7 -->
+<label class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container hover:bg-surface-variant/50 cursor-pointer transition-colors">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Gestionar usuarios</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Invitar personal y editar roles asignados</p>
+</div>
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-surface peer-checked:after:bg-secondary-container after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+</label>
+</div>
+<!-- Modal Footer -->
+<div class="px-6 py-4 bg-surface-container flex items-center justify-end gap-3">
+<button class="px-4 py-2.5 rounded-xl bg-surface-container-highest hover:bg-surface-variant text-on-surface font-label-lg text-label-lg transition-colors" onclick="closeModal()" type="button">Cancelar</button>
+<button class="px-5 py-2.5 rounded-xl bg-primary-container hover:bg-inverse-primary text-on-surface font-label-lg text-label-lg transition-colors" onclick="closeModal()" type="button">Guardar cambios</button>
+</div>
+</div>
+</div>
+<script>
+    const modal = document.getElementById('permissionsModal');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+
+    function openModal(userName) {
+      modalSubtitle.textContent = `Configurando accesos para ${userName}`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body></html>

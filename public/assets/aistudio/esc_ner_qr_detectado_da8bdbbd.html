@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>CobaltPOS - Escáner QR</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @keyframes scanSweep {
+      0% {
+        top: 6%;
+        opacity: 0.35;
+      }
+      50% {
+        top: 90%;
+        opacity: 1;
+      }
+      100% {
+        top: 6%;
+        opacity: 0.35;
+      }
+    }
+    .scan-line {
+      animation: scanSweep 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-fixed overflow-hidden">
+<div class="relative w-full h-screen flex flex-col justify-between overflow-hidden">
+<!-- Full-screen Camera Feed -->
+<img class="absolute inset-0 w-full h-full object-cover z-0" data-alt="Close-up point-of-view camera feed of a sleek dark boutique apparel retail counter, focusing on a matte black hangtag with a crisp white QR code attached to a structured navy baseball cap. Soft ambient slate and cool cyan counter lighting illuminates the woven fabric texture, creating a modern dark-mode point-of-sale atmosphere with shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIfLmBKPE4m3BWuv9C5rymReUKKHLpEk4nLCvtxNtMz0K_YK8KFu-CY4kxDuN5i5_Myeo8gk_sveF4pdRFkcD6WuJWMB6StjsyyaUmJRgNdSQyv7XwBCXNOgX35pxrQO6iHm6a_hjYm91orNGfKCC3Ia3DnvWXv4ijO1dhQPM1WeZRU4vrhwsQruL5kzAjlbH5IAQgQn2oq77U5zuUHLX85PEcWvmjD4HLnIMjmUA"/>
+<!-- Translucent Dark Overlay -->
+<div class="absolute inset-0 bg-surface-container-lowest/75 z-10 pointer-events-none"></div>
+<!-- Top Floating Camera Controls -->
+<header class="relative z-20 flex items-center justify-between px-4 pt-4 pb-2">
+<button aria-label="Cerrar escáner" class="w-12 h-12 rounded-full bg-surface-container/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:bg-surface-variant transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="px-4 py-1.5 rounded-full bg-surface-container/80 backdrop-blur-md flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">Escáner CobaltPOS</span>
+</div>
+<button aria-label="Alternar linterna" class="w-12 h-12 rounded-full bg-surface-container/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:bg-surface-variant transition-all active:scale-95" id="flashToggle" type="button">
+<span class="material-symbols-outlined" id="flashIcon">flash_off</span>
+</button>
+</header>
+<!-- Central QR Reticle -->
+<main class="relative z-20 flex-1 flex flex-col items-center justify-center px-4 pb-12">
+<div class="relative w-64 h-64 rounded-xl border-2 border-secondary-container/40 bg-surface-container-lowest/10 backdrop-blur-[1px] shadow-[0_0_40px_rgba(0,227,253,0.18)] overflow-hidden">
+<!-- Corner Brackets -->
+<span class="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-secondary-container rounded-tl-xl"></span>
+<span class="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-secondary-container rounded-tr-xl"></span>
+<span class="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-secondary-container rounded-bl-xl"></span>
+<span class="absolute bottom-0 right-0 w-7 h-7 border-b-4 border-r-4 border-secondary-container rounded-br-xl"></span>
+<!-- Sweeping Scan Line -->
+<div class="scan-line absolute left-3 right-3 h-0.5 bg-secondary-container shadow-[0_0_12px_2px_rgba(0,227,253,0.85)] rounded-full"></div>
+</div>
+<p class="mt-4 font-label-md text-label-md text-secondary bg-surface-container/80 backdrop-blur-md px-3.5 py-1.5 rounded-full">
+        QR detectado correctamente
+      </p>
+</main>
+<!-- Bottom Floating Sheet (Estado 2: QR detectado) -->
+<section aria-label="Resultado del escaneo" class="relative z-30 w-full max-w-lg mx-auto bg-surface-container rounded-t-xl px-4 pt-3 pb-6 shadow-2xl border-t border-outline-variant/30">
+<!-- Sheet Handle -->
+<div class="w-10 h-1 bg-outline-variant rounded-full mx-auto mb-4"></div>
+<!-- Chip Píldora "Código QR" -->
+<div class="flex items-center justify-between mb-3">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container border border-secondary-container/60 text-secondary">
+<span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+<span class="font-label-sm text-label-sm">Código QR</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Lectura instantánea</span>
+</div>
+<!-- Texto del código leído -->
+<div class="bg-surface-container-low rounded-xl p-4 mb-5 border border-outline-variant/25">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Contenido detectado</p>
+<p class="font-headline-sm text-headline-sm text-on-surface break-all" id="detectedCode">
+          COBALT-CAP-950-BLK-M
+        </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Gorra Snapback Classic Negra · Talla M
+        </p>
+</div>
+<!-- Botón "Volver a escanear" -->
+<button class="w-full min-h-[48px] rounded-xl bg-primary-container hover:bg-inverse-primary text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all active:scale-[0.98]" id="rescanBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span>Volver a escanear</span>
+</button>
+</section>
+</div>
+<script>
+    const flashToggle = document.getElementById('flashToggle');
+    const flashIcon = document.getElementById('flashIcon');
+    let flashOn = false;
+
+    flashToggle.addEventListener('click', () => {
+      flashOn = !flashOn;
+      flashIcon.textContent = flashOn ? 'flash_on' : 'flash_off';
+      flashToggle.classList.toggle('text-secondary-container', flashOn);
+    });
+
+    const rescanBtn = document.getElementById('rescanBtn');
+    rescanBtn.addEventListener('click', () => {
+      rescanBtn.classList.add('opacity-80');
+      setTimeout(() => rescanBtn.classList.remove('opacity-80'), 200);
+    });
+  </script>
+</body></html>

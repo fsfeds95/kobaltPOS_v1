@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Acerca de - CobaltPOS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container">
+<div class="max-w-lg mx-auto flex justify-between items-center w-full px-4 h-16">
+<button aria-label="Volver" class="w-12 h-12 -ml-2 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">Acerca de</h1>
+<div class="w-10"></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-lg mx-auto px-4 py-8 flex flex-col justify-between">
+<!-- Brand Identity Section -->
+<div class="flex flex-col items-center text-center pt-4 pb-8">
+<div class="relative mb-6">
+<div class="w-24 h-24 rounded-xl bg-primary-container flex items-center justify-center shadow-lg ring-1 ring-outline-variant">
+<span class="material-symbols-outlined text-secondary-container text-5xl" style="font-variation-settings: 'FILL' 1;">storefront</span>
+</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-surface flex items-center justify-center">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold tracking-tight text-on-surface mb-1">CobaltPOS</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Versión V 0.0.1</p>
+</div>
+<!-- Legal & Info Links -->
+<div class="w-full space-y-3 my-auto">
+<a class="group flex items-center justify-between w-full min-h-[56px] px-4 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-[0.99] transition-all duration-200" href="#terminos">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<span class="font-body-lg text-body-lg text-on-surface">Términos y condiciones</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors">chevron_right</span>
+</a>
+<a class="group flex items-center justify-between w-full min-h-[56px] px-4 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-[0.99] transition-all duration-200" href="#privacidad">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">shield</span>
+<span class="font-body-lg text-body-lg text-on-surface">Política de privacidad</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors">chevron_right</span>
+</a>
+</div>
+<!-- Bottom Action -->
+<div class="w-full pt-8 pb-4">
+<button class="w-full min-h-[52px] px-6 py-3 rounded-xl bg-error-container text-on-error-container hover:opacity-90 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 font-label-lg text-label-lg font-semibold" id="logoutBtn" type="button">
+<span class="material-symbols-outlined">logout</span>
+<span>Cerrar sesión</span>
+</button>
+</div>
+</main>
+<!-- Subtle Confirmation Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm px-4" id="logoutModal">
+<div class="w-full max-w-sm rounded-xl bg-surface-container-high p-6 shadow-xl ring-1 ring-outline-variant">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-error">logout</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cerrar sesión</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">¿Estás seguro de que deseas cerrar tu sesión actual en CobaltPOS?</p>
+<div class="flex items-center justify-end gap-3">
+<button class="min-h-[44px] px-4 py-2 rounded-xl bg-surface-variant text-on-surface hover:bg-surface-bright font-label-lg text-label-lg transition-colors" id="cancelLogout" type="button">Cancelar</button>
+<button class="min-h-[44px] px-4 py-2 rounded-xl bg-error-container text-on-error-container hover:opacity-90 font-label-lg text-label-lg transition-opacity" id="confirmLogout" type="button">Cerrar sesión</button>
+</div>
+</div>
+</div>
+<script>
+    const logoutBtn = document.getElementById('logoutBtn');
+    const logoutModal = document.getElementById('logoutModal');
+    const cancelLogout = document.getElementById('cancelLogout');
+    const confirmLogout = document.getElementById('confirmLogout');
+
+    logoutBtn.addEventListener('click', () => {
+      logoutModal.classList.remove('hidden');
+      logoutModal.classList.add('flex');
+    });
+
+    const closeModal = () => {
+      logoutModal.classList.add('hidden');
+      logoutModal.classList.remove('flex');
+    };
+
+    cancelLogout.addEventListener('click', closeModal);
+    confirmLogout.addEventListener('click', closeModal);
+    logoutModal.addEventListener('click', (e) => {
+      if (e.target === logoutModal) closeModal();
+    });
+  </script>
+</body></html>

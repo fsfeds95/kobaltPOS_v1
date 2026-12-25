@@ -1,0 +1,6 @@
+{
+  "name": "kobaltPOS",
+  "description": "Sistema POS e inventario para Android con sincronización en la nube, escáner inteligente, variantes de ropa, reportes PDF y consola administrativa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

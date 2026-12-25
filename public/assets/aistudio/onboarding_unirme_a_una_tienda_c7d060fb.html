@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobaltPOS - Unirme a una tienda</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Manrope"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Manrope"],
+            "display-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top App Bar (Onboarding Step 3) -->
+<header class="bg-surface sticky top-0 z-40 w-full">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-md mx-auto">
+<button aria-label="Volver" class="w-12 h-12 -ml-2 flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-variant hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<!-- Step Indicator -->
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-1.5 rounded-full bg-surface-variant"></span>
+<span class="w-2 h-1.5 rounded-full bg-surface-variant"></span>
+<span class="w-6 h-1.5 rounded-full bg-secondary-container"></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Paso 3 de 3</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-4 pb-8 flex flex-col justify-between gap-6">
+<div class="space-y-6">
+<!-- Header Section -->
+<section class="space-y-2">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-primary">
+<span class="material-symbols-outlined text-base" data-icon="storefront">storefront</span>
+<span class="font-label-sm text-label-sm">CobaltPOS</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Unirme a una tienda
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Ingresa el identificador único que te compartió el administrador o escanea el código QR de la sucursal.
+        </p>
+</section>
+<!-- Store ID Input + Integrated Paste Button -->
+<section class="space-y-3">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="store-id-input">
+          ID de tienda
+        </label>
+<div class="relative flex items-center bg-surface-container rounded-xl border border-outline-variant focus-within:border-secondary-container transition-colors duration-200">
+<span class="material-symbols-outlined pl-3.5 text-on-surface-variant" data-icon="tag">tag</span>
+<input class="w-full bg-transparent border-0 py-3.5 pl-2.5 pr-24 font-body-lg text-body-lg text-on-surface placeholder:text-outline focus:ring-0" id="store-id-input" placeholder="Ej. CBLT-8842-MX" type="text" value="CBLT-8842-MX"/>
+<button class="absolute right-2 px-3.5 py-2 rounded-lg bg-surface-container-high hover:bg-surface-variant text-secondary font-label-md text-label-md flex items-center gap-1.5 active:scale-95 transition-all duration-200" id="paste-btn" type="button">
+<span class="material-symbols-outlined text-base" data-icon="content_paste">content_paste</span>
+<span>Pegar</span>
+</button>
+</div>
+<!-- QR Scan Option -->
+<button class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center gap-2.5 border border-outline-variant/50 active:scale-[0.98] transition-all duration-200" id="scan-qr-btn" type="button">
+<span class="material-symbols-outlined text-secondary-container" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="font-label-lg text-label-lg">Escanear código QR</span>
+</button>
+</section>
+<!-- Found Store Preview Card -->
+<section class="bg-surface-container rounded-xl p-4 border border-outline-variant/60 space-y-4 transition-all duration-300" id="store-preview-card">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary-container flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+            Tienda encontrada
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sucursal Centro</span>
+</div>
+<div class="flex items-center gap-3.5">
+<div class="w-14 h-14 rounded-xl overflow-hidden bg-surface-container-high shrink-0 border border-outline-variant/50">
+<img class="w-full h-full object-cover" data-alt="Minimalist luxury streetwear and headwear boutique logo featuring a geometric cobalt blue crown emblem on a sleek matte dark obsidian background, crisp modern corporate retail aesthetic, high contrast studio lighting, clean vector-inspired emblem" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl1TI4DSqm1P1HvzYdySsMbELwd4t-6sxJtpCh1bDrDFOH_s-AYVy0KTgL5LxI60pa6_Hy5LJnK_xx4MCaQwbidTznrusb8gt2ktm-jOTbqJ9gpMk9hh50bwHubabRkQ3Y_qAuRUZNbYZfNSZyx6fzB0gIqy7foJ12ZEcP_lqty_u_GKu-3aP_EMrs8qm65W0uas1-njpbJKIMypO-fYVeNiF-PangPVDO7sJQwq4"/>
+</div>
+<div class="min-w-0 flex-1 space-y-1">
+<h2 class="font-title-lg text-title-lg text-on-surface truncate">
+              Vanguardia Caps &amp; Apparel
+            </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+              Av. Reforma 245, Ciudad de México
+            </p>
+</div>
+</div>
+<!-- Role Chip -->
+<div class="pt-1 flex items-center justify-between border-t border-outline-variant/40">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-container/60 border border-primary/30 text-primary">
+<span class="material-symbols-outlined text-base" data-icon="badge">badge</span>
+<span class="font-label-md text-label-md">Te unirás como Cajero</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="verified">verified</span>
+</div>
+</section>
+</div>
+<!-- Primary Action Button -->
+<div class="pt-2 space-y-3">
+<button class="w-full min-h-[52px] px-6 py-3.5 rounded-xl bg-primary-container hover:bg-inverse-primary text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all duration-200" id="join-btn" type="button">
+<span>Unirme</span>
+<span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</main>
+<script>
+    const pasteBtn = document.getElementById('paste-btn');
+    const storeInput = document.getElementById('store-id-input');
+    const scanQrBtn = document.getElementById('scan-qr-btn');
+    const joinBtn = document.getElementById('join-btn');
+    const previewCard = document.getElementById('store-preview-card');
+
+    pasteBtn.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        storeInput.value = text || 'CBLT-8842-MX';
+      } catch {
+        storeInput.value = 'CBLT-8842-MX';
+      }
+      previewCard.classList.remove('opacity-50');
+      storeInput.focus();
+    });
+
+    scanQrBtn.addEventListener('click', () => {
+      scanQrBtn.classList.add('bg-surface-container-high');
+      setTimeout(() => {
+        storeInput.value = 'CBLT-8842-MX';
+        scanQrBtn.classList.remove('bg-surface-container-high');
+      }, 250);
+    });
+
+    joinBtn.addEventListener('click', () => {
+      joinBtn.innerHTML = '<span>Uniéndose...</span>';
+      joinBtn.classList.add('opacity-90');
+    });
+  </script>
+</body></html>

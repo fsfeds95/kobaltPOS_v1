@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobaltPOS - Detalle de producto</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#002c72",
+            "surface-tint": "#b2c5ff",
+            "inverse-primary": "#315ab4",
+            "secondary-container": "#00e3fd",
+            "on-primary-fixed": "#001847",
+            "surface-dim": "#121319",
+            "on-tertiary-container": "#ff8f67",
+            "tertiary": "#ffb59c",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-container": "#1e1f25",
+            "on-surface": "#e2e2ea",
+            "background": "#121319",
+            "surface-bright": "#37393f",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380c00",
+            "primary": "#b2c5ff",
+            "tertiary-fixed-dim": "#ffb59c",
+            "on-error": "#690005",
+            "on-secondary-fixed": "#001f24",
+            "surface-variant": "#33343b",
+            "tertiary-container": "#782501",
+            "inverse-surface": "#e2e2ea",
+            "secondary-fixed-dim": "#00daf3",
+            "secondary-fixed": "#9cf0ff",
+            "surface-container-highest": "#33343b",
+            "secondary": "#bdf4ff",
+            "on-tertiary-fixed-variant": "#7f2a05",
+            "on-secondary": "#00363d",
+            "error-container": "#93000a",
+            "outline": "#8d909d",
+            "surface-container-high": "#282a30",
+            "primary-container": "#003b95",
+            "primary-fixed-dim": "#b2c5ff",
+            "primary-fixed": "#dae2ff",
+            "inverse-on-surface": "#2f3036",
+            "on-tertiary": "#5c1a00",
+            "on-secondary-container": "#00616d",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1a1b21",
+            "outline-variant": "#434652",
+            "on-background": "#e2e2ea",
+            "on-surface-variant": "#c4c6d4",
+            "on-secondary-fixed-variant": "#004f58",
+            "surface-container-lowest": "#0c0e14",
+            "surface": "#121319",
+            "on-primary-container": "#8cabff",
+            "on-primary-fixed-variant": "#0e419b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": [
+              "Manrope"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Manrope"
+            ],
+            "display-lg": [
+              "Manrope"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "title-lg": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Manrope"
+            ],
+            "headline-md": [
+              "Manrope"
+            ]
+          },
+          "fontSize": {
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "display-lg": [
+              "40px",
+              {
+                "lineHeight": "48px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "title-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen pb-28">
+<!-- TopAppBar (Task-Focused Sub-page: Back Action + Title) -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface w-full">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-5xl mx-auto">
+<div class="flex items-center gap-3">
+<button aria-label="Volver" class="w-12 h-12 -ml-2 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-variant transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Detalle de producto</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">CobaltPOS • Inventario</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Imprimir etiqueta" class="w-12 h-12 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-5xl mx-auto px-4 pt-2 space-y-4">
+<!-- Bento Grid: Product Hero + Pricing & Description -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<!-- Product Photo Card -->
+<div class="md:col-span-5 bg-surface-container rounded-xl p-4 flex flex-col justify-between relative overflow-hidden">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="A sleek, studio-lit product photograph of a premium minimalist navy blue structured baseball cap with subtle embroidered tonal stitching, centered on a dark matte charcoal slate background. Crisp rim lighting highlights the textured cotton twill fabric and curved brim, evoking a modern boutique apparel retail aesthetic with deep cobalt and slate tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABjcmq2hfCsQVz7Q625ZW3RGszclaipOIes0XwugbRal2IZ-307RxgROIQ2tpdV0GGY6dcm-JLkSGod_Ayijp_UGrRJxrOq-rBGbpFrVusC_hLLa-g8mN-ZiIiEUj8GIe2MtRhEaFjZe_mV4qVV2NyiaHaqmG8xbJZfcfaBgVZO3MFTL0rTydKUqruCmA18063qMkWOy5psS8kWSBJzQ4WL_zk3kYxAWGtQ-JOQSk"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-highest/90 backdrop-blur-sm text-secondary font-label-sm text-label-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+            En catálogo
+          </span>
+</div>
+</div>
+<!-- Product Identity, Barcode, Price & Description -->
+<div class="md:col-span-7 bg-surface-container rounded-xl p-5 flex flex-col justify-between gap-4">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Headwear • Gorras</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-0.5">Gorra Structured Cobalt Twill</h2>
+</div>
+</div>
+<!-- Barcode Pill -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="barcode">barcode</span>
+<span class="font-label-md text-label-md tracking-wider text-on-surface">7501055310842</span>
+</div>
+<!-- Price without VAT -->
+<div class="pt-1 flex items-baseline gap-2">
+<span class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">$420.00</span>
+<span class="font-label-md text-label-md text-on-surface-variant">MXN (sin IVA)</span>
+</div>
+</div>
+<!-- Description -->
+<div class="pt-3 border-t border-outline-variant/40">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Descripción</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Gorra estructurada de 6 paneles confeccionada en sarga de algodón peinado de alto gramaje. Visera curva pre-formada, ojales bordados al tono y broche metálico ajustable en la parte posterior.
+          </p>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Variants + Quick Stock Adjustment -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-4">
+<!-- Lista de Variantes con Stock Actual -->
+<div class="md:col-span-6 bg-surface-container rounded-xl p-5 space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Variantes y stock actual</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 variantes</span>
+</div>
+<div class="space-y-2" id="variants-list">
+<!-- Variant 1 (Selected by default) -->
+<button class="variant-item w-full min-h-[48px] px-4 py-3 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-between transition-all duration-200 active:scale-[0.99]" data-stock="14" data-variant="Azul Marino / Única" type="button">
+<div class="flex items-center gap-3 text-left">
+<span class="w-3 h-3 rounded-full bg-secondary-container shrink-0"></span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Azul Marino • Única</p>
+<p class="font-label-sm text-label-sm text-on-primary-container">SKU: COB-CAP-NVY</p>
+</div>
+</div>
+<div class="text-right">
+<span class="variant-stock font-headline-sm text-headline-sm text-on-surface">14</span>
+<span class="font-label-sm text-label-sm text-on-primary-container block">uds.</span>
+</div>
+</button>
+<!-- Variant 2 -->
+<button class="variant-item w-full min-h-[48px] px-4 py-3 rounded-xl bg-surface-container-high text-on-surface-variant hover:bg-surface-variant flex items-center justify-between transition-all duration-200 active:scale-[0.99]" data-stock="3" data-variant="Negro Mate / Única" type="button">
+<div class="flex items-center gap-3 text-left">
+<span class="w-3 h-3 rounded-full bg-surface-container-lowest border border-outline shrink-0"></span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Negro Mate • Única</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">SKU: COB-CAP-BLK</p>
+</div>
+</div>
+<div class="text-right">
+<span class="variant-stock font-headline-sm text-headline-sm text-tertiary">3</span>
+<span class="font-label-sm text-label-sm text-tertiary block">Stock bajo</span>
+</div>
+</button>
+<!-- Variant 3 -->
+<button class="variant-item w-full min-h-[48px] px-4 py-3 rounded-xl bg-surface-container-high text-on-surface-variant hover:bg-surface-variant flex items-center justify-between transition-all duration-200 active:scale-[0.99]" data-stock="9" data-variant="Gris Pizarra / Única" type="button">
+<div class="flex items-center gap-3 text-left">
+<span class="w-3 h-3 rounded-full bg-outline shrink-0"></span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Gris Pizarra • Única</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">SKU: COB-CAP-SLT</p>
+</div>
+</div>
+<div class="text-right">
+<span class="variant-stock font-headline-sm text-headline-sm text-on-surface">9</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">uds.</span>
+</div>
+</button>
+<!-- Variant 4 -->
+<button class="variant-item w-full min-h-[48px] px-4 py-3 rounded-xl bg-surface-container-high text-on-surface-variant hover:bg-surface-variant flex items-center justify-between transition-all duration-200 active:scale-[0.99]" data-stock="0" data-variant="Oliva / Única" type="button">
+<div class="flex items-center gap-3 text-left">
+<span class="w-3 h-3 rounded-full bg-outline-variant shrink-0"></span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Oliva • Única</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">SKU: COB-CAP-OLV</p>
+</div>
+</div>
+<div class="text-right">
+<span class="variant-stock font-headline-sm text-headline-sm text-error">0</span>
+<span class="font-label-sm text-label-sm text-error block">Agotado</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Ajuste Rápido de Stock + Alerta -->
+<div class="md:col-span-6 space-y-4">
+<div class="bg-surface-container rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ajuste rápido de stock</h3>
+<p class="font-label-sm text-label-sm text-primary mt-0.5" id="selected-variant-label">Azul Marino • Única</p>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Nuevo total</span>
+<span class="font-headline-md text-headline-md text-secondary" id="projected-stock">14</span>
+</div>
+</div>
+<!-- Stepper (- / +) -->
+<div class="flex items-center justify-between bg-surface-container-high rounded-xl p-2">
+<button aria-label="Disminuir cantidad" class="w-12 h-12 rounded-lg bg-surface-container-highest hover:bg-surface-variant text-on-surface flex items-center justify-center transition-all duration-150 active:scale-95" id="btn-minus" type="button">
+<span class="material-symbols-outlined" data-icon="remove">remove</span>
+</button>
+<div class="text-center px-4">
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface" id="delta-value">0</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Ajuste</span>
+</div>
+<button aria-label="Aumentar cantidad" class="w-12 h-12 rounded-lg bg-primary-container hover:bg-inverse-primary text-on-surface flex items-center justify-center transition-all duration-150 active:scale-95" id="btn-plus" type="button">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+<!-- Selector de Motivo -->
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">Motivo del movimiento</p>
+<div class="grid grid-cols-3 gap-2" id="reason-selector">
+<button class="reason-chip min-h-[48px] px-3 py-2 rounded-full bg-primary-container text-on-primary-container border border-secondary-container/60 font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-all duration-150" data-reason="Entrada" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="south_west">south_west</span>
+<span>Entrada</span>
+</button>
+<button class="reason-chip min-h-[48px] px-3 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-variant font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-all duration-150" data-reason="Merma" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="broken_image">broken_image</span>
+<span>Merma</span>
+</button>
+<button class="reason-chip min-h-[48px] px-3 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-variant font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-all duration-150" data-reason="Conteo" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="fact_check">fact_check</span>
+<span>Conteo</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Campo: Alerta cuando quede menos de 5 -->
+<div class="bg-surface-container rounded-xl p-4 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/60 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+</div>
+<div>
+<label class="font-label-lg text-label-lg text-on-surface block" for="low-stock-threshold">Alerta de stock bajo</label>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Alerta cuando quede menos de</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-16 h-12 text-center rounded-xl bg-surface-container-high border border-outline-variant focus:border-secondary-container focus:ring-0 font-headline-sm text-headline-sm text-on-surface" id="low-stock-threshold" max="99" min="1" type="number" value="5"/>
+<span class="font-label-md text-label-md text-on-surface-variant">uds.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Historial Reciente de Movimientos de Stock -->
+<section class="bg-surface-container rounded-xl p-5 space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Historial reciente de movimientos</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Últimos registros</span>
+</div>
+<div class="divide-y divide-outline-variant/30" id="history-list">
+<!-- Row 1 -->
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/60 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="south_west">south_west</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Entrada • Azul Marino</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hoy, 10:24 AM • Por Carlos M.</p>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-secondary">+10</span>
+</div>
+<!-- Row 2 -->
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-error-container/50 text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="broken_image">broken_image</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Merma • Negro Mate</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ayer, 06:15 PM • Por Ana R.</p>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-error">-1</span>
+</div>
+<!-- Row 3 -->
+<div class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="fact_check">fact_check</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Conteo • Gris Pizarra</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">12 May, 09:00 AM • Por Carlos M.</p>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">9 uds.</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Toast Feedback -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-surface-container-highest text-secondary font-label-lg text-label-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2" id="save-toast">
+<span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
+<span>Cambios guardados</span>
+</div>
+<!-- Botones Inferiores Fijos: Editar y Guardar -->
+<footer class="fixed bottom-0 left-0 w-full z-40 bg-surface-container/95 backdrop-blur-md">
+<div class="max-w-5xl mx-auto px-4 py-3 flex items-center gap-3">
+<button class="flex-1 min-h-[48px] rounded-xl bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" id="btn-edit" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+<span>Editar</span>
+</button>
+<button class="flex-[1.4] min-h-[48px] rounded-xl bg-primary-container hover:bg-inverse-primary text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" id="btn-save" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="save">save</span>
+<span>Guardar</span>
+</button>
+</div>
+</footer>
+<script>
+    (function () {
+      let currentBaseStock = 14;
+      let delta = 0;
+      let selectedReason = 'Entrada';
+      let selectedVariantName = 'Azul Marino / Única';
+      let activeVariantBtn = document.querySelector('.variant-item');
+
+      const deltaEl = document.getElementById('delta-value');
+      const projectedEl = document.getElementById('projected-stock');
+      const variantLabelEl = document.getElementById('selected-variant-label');
+      const btnMinus = document.getElementById('btn-minus');
+      const btnPlus = document.getElementById('btn-plus');
+      const btnSave = document.getElementById('btn-save');
+      const toast = document.getElementById('save-toast');
+      const historyList = document.getElementById('history-list');
+
+      function updateStockDisplay() {
+        const projected = Math.max(0, currentBaseStock + delta);
+        deltaEl.textContent = delta > 0 ? `+${delta}` : `${delta}`;
+        projectedEl.textContent = projected;
+      }
+
+      document.querySelectorAll('.variant-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.variant-item').forEach((b) => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container');
+            b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          });
+          btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+
+          activeVariantBtn = btn;
+          currentBaseStock = parseInt(btn.dataset.stock, 10) || 0;
+          selectedVariantName = btn.dataset.variant;
+          variantLabelEl.textContent = selectedVariantName.replace(' / ', ' • ');
+          delta = 0;
+          updateStockDisplay();
+        });
+      });
+
+      btnMinus.addEventListener('click', () => {
+        if (currentBaseStock + delta > 0) {
+          delta -= 1;
+          updateStockDisplay();
+        }
+      });
+
+      btnPlus.addEventListener('click', () => {
+        delta += 1;
+        updateStockDisplay();
+      });
+
+      document.querySelectorAll('.reason-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.reason-chip').forEach((c) => {
+            c.classList.remove('bg-primary-container', 'text-on-primary-container', 'border', 'border-secondary-container/60');
+            c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          });
+          chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+          chip.classList.add('bg-primary-container', 'text-on-primary-container', 'border', 'border-secondary-container/60');
+          selectedReason = chip.dataset.reason;
+        });
+      });
+
+      btnSave.addEventListener('click', () => {
+        if (delta !== 0 && activeVariantBtn) {
+          const newStock = Math.max(0, currentBaseStock + delta);
+          currentBaseStock = newStock;
+          activeVariantBtn.dataset.stock = newStock;
+          const stockSpan = activeVariantBtn.querySelector('.variant-stock');
+          if (stockSpan) stockSpan.textContent = newStock;
+
+          const sign = delta > 0 ? `+${delta}` : `${delta}`;
+          const colorClass = delta > 0 ? 'text-secondary' : 'text-error';
+          const row = document.createElement('div');
+          row.className = 'py-3 flex items-center justify-between gap-3';
+          row.innerHTML = `
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-primary-container/60 text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">sync</span>
+              </div>
+              <div>
+                <p class="font-label-lg text-label-lg text-on-surface">${selectedReason} • ${selectedVariantName.split(' / ')[0]}</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Ahora • Ajuste rápido</p>
+              </div>
+            </div>
+            <span class="font-headline-sm text-headline-sm ${colorClass}">${sign}</span>
+          `;
+          historyList.prepend(row);
+          delta = 0;
+          updateStockDisplay();
+        }
+
+        toast.classList.remove('opacity-0');
+        setTimeout(() => toast.classList.add('opacity-0'), 2200);
+      });
+    })();
+  </script>
+</body></html>
