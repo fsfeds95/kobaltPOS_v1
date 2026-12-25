@@ -349,72 +349,6 @@
         "createdAt",
         "updatedAt"
       ]
-    },
-    "TelegramConfig": {
-      "title": "TelegramConfig",
-      "description": "Per-store Telegram Bot payment details, minimum layaway deposit %, and authorized admin chat IDs.",
-      "type": "object",
-      "properties": {
-        "storeId": { "type": "string" },
-        "memberUids": { "type": "array", "items": { "type": "string" } },
-        "enabled": { "type": "boolean" },
-        "minLayawayDepositPercent": { "type": "number" },
-        "pagoMovilBank": { "type": "string" },
-        "pagoMovilPhone": { "type": "string" },
-        "pagoMovilTaxId": { "type": "string" },
-        "pagoMovilHolder": { "type": "string" },
-        "transferBank": { "type": "string" },
-        "transferAccountNumber": { "type": "string" },
-        "transferAccountType": { "type": "string" },
-        "transferTaxId": { "type": "string" },
-        "transferHolder": { "type": "string" },
-        "adminChatIds": { "type": "array", "items": { "type": "string" } },
-        "botUsername": { "type": "string" },
-        "hasBotToken": { "type": "boolean" },
-        "assistantEnabled": { "type": "boolean" },
-        "businessSector": { "type": "string" },
-        "businessHours": { "type": "string" },
-        "returnPolicy": { "type": "string" },
-        "advisorContact": { "type": "string" },
-        "pickupInfo": { "type": "string" }
-      },
-      "required": ["storeId", "memberUids", "enabled", "minLayawayDepositPercent", "adminChatIds"]
-    },
-    "TelegramBotSecret": {
-      "title": "TelegramBotSecret",
-      "description": "Strictly Owner-only per-store Telegram Bot token read by the multi-store Node.js bot server via Admin SDK.",
-      "type": "object",
-      "properties": {
-        "storeId": { "type": "string" },
-        "memberUids": { "type": "array", "items": { "type": "string" } },
-        "botToken": { "type": "string" },
-        "botUsername": { "type": "string" }
-      },
-      "required": ["storeId", "memberUids", "botToken"]
-    },
-    "TelegramOrder": {
-      "title": "TelegramOrder",
-      "description": "Incoming Telegram purchase or layaway order with reserved stock and payment proof pending review.",
-      "type": "object",
-      "properties": {
-        "storeId": { "type": "string" },
-        "folioNumber": { "type": "string" },
-        "orderType": { "type": "string" },
-        "status": { "type": "string" },
-        "telegramChatId": { "type": "string" },
-        "customerName": { "type": "string" },
-        "totalAmountUsd": { "type": "number" },
-        "depositAmountUsd": { "type": "number" },
-        "remainingBalanceUsd": { "type": "number" },
-        "paymentMethod": { "type": "string" },
-        "paymentReference": { "type": "string" },
-        "payerPhone": { "type": "string" },
-        "proofImageUrl": { "type": "string" },
-        "proofTelegramFileId": { "type": "string" },
-        "stockReserved": { "type": "boolean" },
-        "buyerNotified": { "type": "boolean" }
-      },
-      "required": ["storeId", "folioNumber", "orderType", "status", "telegramChatId", "customerName", "totalAmountUsd", "depositAmountUsd", "remainingBalanceUsd", "paymentMethod", "paymentReference", "payerPhone", "stockReserved", "buyerNotified"]
     }
   },
   "firestore": {
@@ -457,18 +391,6 @@
     "/stores/{storeId}/coupons/{couponId}": {
       "schema": { "$ref": "#/entities/Coupon" },
       "description": "Owner-managed discount coupons redeemable by cashiers at checkout."
-    },
-    "/stores/{storeId}/telegram_config/{docId}": {
-      "schema": { "$ref": "#/entities/TelegramConfig" },
-      "description": "Per-store Telegram Bot payment details, minimum layaway deposit %, and authorized admin chat IDs."
-    },
-    "/stores/{storeId}/telegram_secrets/{docId}": {
-      "schema": { "$ref": "#/entities/TelegramBotSecret" },
-      "description": "Strictly Owner-only per-store Telegram Bot API token."
-    },
-    "/stores/{storeId}/telegram_orders/{orderId}": {
-      "schema": { "$ref": "#/entities/TelegramOrder" },
-      "description": "Incoming Telegram purchase and layaway orders awaiting payment verification."
     }
   }
 }

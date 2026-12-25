@@ -275,7 +275,6 @@ service cloud.firestore {
         (!('dueDateMillis' in data) || (data.dueDateMillis is int && data.dueDateMillis > 0)) &&
         data.status in ['OPEN', 'COMPLETED', 'CANCELLED'] &&
         (!('linkedSaleId' in data) || (data.linkedSaleId is string && data.linkedSaleId.size() <= 128)) &&
-        (!('linkedTelegramOrderId' in data) || isValidId(data.linkedTelegramOrderId)) &&
         data.items is list && data.items.size() >= 1 && data.items.size() <= 100 &&
         data.items[0] is map &&
         data.payments is list && data.payments.size() <= 50 &&
@@ -326,86 +325,6 @@ service cloud.firestore {
         data.discountPercent > 0 &&
         data.discountPercent <= couponBeforeData.discountPercent + 0.01 &&
         couponAfterData.usedCount == couponBeforeData.usedCount + 1;
-    }
-
-    function isValidTelegramConfig(data) {
-      return isValidId(data.storeId) &&
-        isBoundedStringList(data.memberUids, 25) &&
-        data.enabled is bool &&
-        data.minLayawayDepositPercent is number &&
-        data.minLayawayDepositPercent >= 1 &&
-        data.minLayawayDepositPercent <= 99 &&
-        (!('pagoMovilBank' in data) || (data.pagoMovilBank is string && data.pagoMovilBank.size() <= 80)) &&
-        (!('pagoMovilPhone' in data) || (data.pagoMovilPhone is string && data.pagoMovilPhone.size() <= 40)) &&
-        (!('pagoMovilTaxId' in data) || (data.pagoMovilTaxId is string && data.pagoMovilTaxId.size() <= 40)) &&
-        (!('pagoMovilHolder' in data) || (data.pagoMovilHolder is string && data.pagoMovilHolder.size() <= 120)) &&
-        (!('transferBank' in data) || (data.transferBank is string && data.transferBank.size() <= 80)) &&
-        (!('transferAccountNumber' in data) || (data.transferAccountNumber is string && data.transferAccountNumber.size() <= 60)) &&
-        (!('transferAccountType' in data) || (data.transferAccountType is string && data.transferAccountType.size() <= 40)) &&
-        (!('transferTaxId' in data) || (data.transferTaxId is string && data.transferTaxId.size() <= 40)) &&
-        (!('transferHolder' in data) || (data.transferHolder is string && data.transferHolder.size() <= 120)) &&
-        data.adminChatIds is list && data.adminChatIds.size() <= 20 &&
-        (data.adminChatIds.size() == 0 || (data.adminChatIds[0] is string && data.adminChatIds[0].size() <= 128)) &&
-        (!('botUsername' in data) || (data.botUsername is string && data.botUsername.size() <= 80)) &&
-        (!('hasBotToken' in data) || data.hasBotToken is bool) &&
-        (!('assistantEnabled' in data) || data.assistantEnabled is bool) &&
-        (!('businessSector' in data) || (data.businessSector is string && data.businessSector.size() <= 100)) &&
-        (!('businessHours' in data) || (data.businessHours is string && data.businessHours.size() <= 200)) &&
-        (!('returnPolicy' in data) || (data.returnPolicy is string && data.returnPolicy.size() <= 400)) &&
-        (!('advisorContact' in data) || (data.advisorContact is string && data.advisorContact.size() <= 160)) &&
-        (!('pickupInfo' in data) || (data.pickupInfo is string && data.pickupInfo.size() <= 240)) &&
-        isValidTimestamp(data.createdAt) &&
-        isValidTimestamp(data.updatedAt);
-    }
-
-    function isValidTelegramBotSecret(data) {
-      return isValidId(data.storeId) &&
-        isBoundedStringList(data.memberUids, 25) &&
-        data.botToken is string &&
-        data.botToken.matches('^[0-9]{6,15}:[A-Za-z0-9_-]{30,80}$') &&
-        (!('botUsername' in data) || (data.botUsername is string && data.botUsername.size() <= 80)) &&
-        isValidTimestamp(data.createdAt) &&
-        isValidTimestamp(data.updatedAt);
-    }
-
-    function isValidTelegramOrder(data) {
-      return isValidId(data.storeId) &&
-        isBoundedStringList(data.memberUids, 25) &&
-        data.folioNumber is string && data.folioNumber.size() >= 1 && data.folioNumber.size() <= 40 &&
-        data.orderType in ['FULL_SALE', 'LAYAWAY'] &&
-        data.status in ['PENDING_PAYMENT', 'APPROVED', 'REJECTED'] &&
-        data.telegramChatId is string && data.telegramChatId.size() >= 1 && data.telegramChatId.size() <= 32 &&
-        (!('telegramUserId' in data) || (data.telegramUserId is string && data.telegramUserId.size() <= 32)) &&
-        (!('telegramUsername' in data) || (data.telegramUsername is string && data.telegramUsername.size() <= 80)) &&
-        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
-        (!('customerPhone' in data) || (data.customerPhone is string && data.customerPhone.size() <= 40)) &&
-        (!('customerTaxId' in data) || (data.customerTaxId is string && data.customerTaxId.size() <= 40)) &&
-        data.currency in ['USD', 'BS'] &&
-        data.exchangeRateUsed is number && data.exchangeRateUsed > 0 &&
-        data.subtotalExclTax is number && data.subtotalExclTax >= 0 &&
-        data.taxRatePercent is number && data.taxRatePercent >= 0 && data.taxRatePercent <= 100 &&
-        data.taxAmount is number && data.taxAmount >= 0 &&
-        data.discountAmount is number && data.discountAmount >= 0 &&
-        data.totalAmountUsd is number && data.totalAmountUsd >= 0 &&
-        (!('totalCostUsd' in data) || (data.totalCostUsd is number && data.totalCostUsd >= 0)) &&
-        data.depositAmountUsd is number && data.depositAmountUsd >= 0 && data.depositAmountUsd <= data.totalAmountUsd + 0.05 &&
-        data.remainingBalanceUsd is number && data.remainingBalanceUsd >= 0 &&
-        data.paymentMethod in ['PAGO_MOVIL', 'TRANSFER'] &&
-        data.paymentReference is string && data.paymentReference.size() >= 1 && data.paymentReference.size() <= 120 &&
-        data.payerPhone is string && data.payerPhone.size() >= 1 && data.payerPhone.size() <= 40 &&
-        (!('proofImageUrl' in data) || (data.proofImageUrl is string && data.proofImageUrl.size() <= 2000 && data.proofImageUrl.matches('^https://.*'))) &&
-        (!('proofTelegramFileId' in data) || (data.proofTelegramFileId is string && data.proofTelegramFileId.size() <= 256)) &&
-        data.items is list && data.items.size() >= 1 && data.items.size() <= 50 &&
-        data.items[0] is map &&
-        data.stockReserved is bool &&
-        data.buyerNotified is bool &&
-        (!('reviewedByUid' in data) || (data.reviewedByUid is string && data.reviewedByUid.size() <= 128)) &&
-        (!('reviewedByName' in data) || (data.reviewedByName is string && data.reviewedByName.size() <= 100)) &&
-        (!('rejectionReason' in data) || (data.rejectionReason is string && data.rejectionReason.size() <= 300)) &&
-        (!('linkedSaleId' in data) || (data.linkedSaleId is string && data.linkedSaleId.size() <= 128)) &&
-        (!('linkedLayawayId' in data) || (data.linkedLayawayId is string && data.linkedLayawayId.size() <= 128)) &&
-        isValidTimestamp(data.createdAt) &&
-        isValidTimestamp(data.updatedAt);
     }
 
     // --- 1. USERS (Private PII Isolated) ---
@@ -762,18 +681,7 @@ service cloud.firestore {
         allow create: if isSignedIn() &&
           isValidId(storeId) &&
           isValidId(layawayId) &&
-          (
-            isStoreAdminOrOwner(storeId) ||
-            (
-              isStoreMember(storeId) &&
-              'linkedTelegramOrderId' in incoming() &&
-              isValidId(incoming().linkedTelegramOrderId) &&
-              exists(/databases/$(database)/documents/stores/$(storeId)/telegram_orders/$(incoming().linkedTelegramOrderId)) &&
-              existsAfter(/databases/$(database)/documents/stores/$(storeId)/telegram_orders/$(incoming().linkedTelegramOrderId)) &&
-              get(/databases/$(database)/documents/stores/$(storeId)/telegram_orders/$(incoming().linkedTelegramOrderId)).data.status == 'PENDING_PAYMENT' &&
-              getAfter(/databases/$(database)/documents/stores/$(storeId)/telegram_orders/$(incoming().linkedTelegramOrderId)).data.status == 'APPROVED'
-            )
-          ) &&
+          isStoreAdminOrOwner(storeId) &&
           isValidLayaway(incoming()) &&
           incoming().storeId == storeId &&
           incoming().createdByUid == request.auth.uid &&
@@ -792,7 +700,7 @@ service cloud.firestore {
             'subtotalExclTax', 'taxRatePercent', 'taxAmount',
             'discountType', 'discountPercent', 'discountAmount', 'couponId', 'couponCode',
             'totalAmountUsd', 'paidAmountUsd', 'remainingBalanceUsd', 'totalCostUsd',
-            'dueDateMillis', 'status', 'linkedSaleId', 'linkedTelegramOrderId', 'items', 'payments',
+            'dueDateMillis', 'status', 'linkedSaleId', 'items', 'payments',
             'createdAt', 'updatedAt'
           ]);
 
@@ -923,137 +831,6 @@ service cloud.firestore {
           isStoreOwner(storeId);
       }
 
-      // --- 3h. TELEGRAM BOT CONFIGURATION (OWNER/ADMIN MANAGE, ALL MEMBERS READ) ---
-      match /telegram_config/{docId} {
-        allow get: if isSignedIn() && isValidId(storeId) && docId == 'settings' &&
-          isStoreMember(storeId) &&
-          (resource == null || request.auth.uid in existing().memberUids);
-        allow list: if isSignedIn() &&
-          request.auth.uid in existing().memberUids &&
-          isStoreMember(storeId);
-
-        allow create: if isSignedIn() &&
-          isValidId(storeId) &&
-          docId == 'settings' &&
-          isStoreAdminOrOwner(storeId) &&
-          isValidTelegramConfig(incoming()) &&
-          incoming().storeId == storeId &&
-          request.auth.uid in incoming().memberUids &&
-          incoming().keys().hasAll([
-            'storeId', 'memberUids', 'enabled', 'minLayawayDepositPercent',
-            'adminChatIds', 'createdAt', 'updatedAt'
-          ]) &&
-          incoming().keys().hasOnly([
-            'storeId', 'memberUids', 'enabled', 'minLayawayDepositPercent',
-            'pagoMovilBank', 'pagoMovilPhone', 'pagoMovilTaxId', 'pagoMovilHolder',
-            'transferBank', 'transferAccountNumber', 'transferAccountType', 'transferTaxId', 'transferHolder',
-            'adminChatIds', 'botUsername', 'hasBotToken',
-            'assistantEnabled', 'businessSector', 'businessHours', 'returnPolicy', 'advisorContact', 'pickupInfo',
-            'createdAt', 'updatedAt'
-          ]);
-
-        allow update: if isSignedIn() &&
-          isValidId(storeId) &&
-          docId == 'settings' &&
-          isValidTelegramConfig(incoming()) &&
-          incoming().storeId == existing().storeId &&
-          incoming().createdAt == existing().createdAt && (
-            (isStoreAdminOrOwner(storeId) &&
-             incoming().diff(existing()).affectedKeys().hasOnly([
-               'memberUids', 'enabled', 'minLayawayDepositPercent',
-               'pagoMovilBank', 'pagoMovilPhone', 'pagoMovilTaxId', 'pagoMovilHolder',
-               'transferBank', 'transferAccountNumber', 'transferAccountType', 'transferTaxId', 'transferHolder',
-               'adminChatIds', 'botUsername', 'hasBotToken',
-               'assistantEnabled', 'businessSector', 'businessHours', 'returnPolicy', 'advisorContact', 'pickupInfo',
-               'updatedAt'
-             ])) ||
-            (isStoreMember(storeId) &&
-             incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt']))
-          );
-
-        allow delete: if isSignedIn() && isValidId(storeId) && docId == 'settings' &&
-          isStoreOwner(storeId);
-      }
-
-      // --- 3h-2. TELEGRAM BOT SECRET TOKEN (STRICTLY OWNER-ONLY — BLOCKED FROM ADMINS/CASHIERS/OUTSIDERS) ---
-      match /telegram_secrets/{docId} {
-        allow get: if isSignedIn() && isValidId(storeId) && docId == 'bot' &&
-          isStoreOwner(storeId);
-        allow list: if isSignedIn() && isValidId(storeId) &&
-          isStoreOwner(storeId);
-
-        allow create: if isSignedIn() &&
-          isValidId(storeId) &&
-          docId == 'bot' &&
-          isStoreOwner(storeId) &&
-          isValidTelegramBotSecret(incoming()) &&
-          incoming().storeId == storeId &&
-          request.auth.uid in incoming().memberUids &&
-          incoming().keys().hasAll([
-            'storeId', 'memberUids', 'botToken', 'createdAt', 'updatedAt'
-          ]) &&
-          incoming().keys().hasOnly([
-            'storeId', 'memberUids', 'botToken', 'botUsername', 'createdAt', 'updatedAt'
-          ]);
-
-        allow update: if isSignedIn() &&
-          isValidId(storeId) &&
-          docId == 'bot' &&
-          isStoreOwner(storeId) &&
-          isValidTelegramBotSecret(incoming()) &&
-          incoming().storeId == existing().storeId &&
-          incoming().createdAt == existing().createdAt &&
-          incoming().diff(existing()).affectedKeys().hasOnly([
-            'memberUids', 'botToken', 'botUsername', 'updatedAt'
-          ]);
-
-        allow delete: if isSignedIn() && isValidId(storeId) && docId == 'bot' &&
-          isStoreOwner(storeId);
-      }
-
-      // --- 3i. TELEGRAM BOT ORDERS (BOT USES ADMIN SDK; ALL ACTIVE MEMBERS REVIEW/APPROVE/REJECT) ---
-      match /telegram_orders/{orderId} {
-        allow get: if isSignedIn() && isValidId(storeId) && isValidId(orderId) &&
-          request.auth.uid in existing().memberUids &&
-          isStoreMember(storeId);
-        allow list: if isSignedIn() &&
-          request.auth.uid in existing().memberUids &&
-          isStoreMember(storeId);
-
-        allow create: if isSignedIn() &&
-          isValidId(storeId) &&
-          isValidId(orderId) &&
-          isStoreMember(storeId) &&
-          isValidTelegramOrder(incoming()) &&
-          incoming().storeId == storeId &&
-          incoming().status == 'PENDING_PAYMENT' &&
-          request.auth.uid in incoming().memberUids;
-
-        allow update: if isSignedIn() &&
-          isValidId(storeId) &&
-          isValidId(orderId) &&
-          isStoreMember(storeId) &&
-          isValidTelegramOrder(incoming()) &&
-          incoming().storeId == existing().storeId &&
-          incoming().folioNumber == existing().folioNumber &&
-          incoming().orderType == existing().orderType &&
-          incoming().telegramChatId == existing().telegramChatId &&
-          incoming().totalAmountUsd == existing().totalAmountUsd &&
-          incoming().depositAmountUsd == existing().depositAmountUsd &&
-          incoming().createdAt == existing().createdAt && (
-            (existing().status == 'PENDING_PAYMENT' &&
-             incoming().status in ['APPROVED', 'REJECTED'] &&
-             incoming().diff(existing()).affectedKeys().hasOnly([
-               'status', 'stockReserved', 'reviewedByUid', 'reviewedByName',
-               'rejectionReason', 'linkedSaleId', 'linkedLayawayId', 'buyerNotified', 'updatedAt'
-             ])) ||
-            (incoming().status == existing().status &&
-             incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'buyerNotified', 'updatedAt']))
-          );
-
-        allow delete: if isSignedIn() && isValidId(storeId) && isValidId(orderId) &&
-          isStoreOwner(storeId);
-      }
     }
   }
 }

@@ -656,7 +656,6 @@ data class Layaway(
     val dueDateMillis: Long? = null,
     val status: String = LayawayStatus.OPEN.name,
     val linkedSaleId: String? = null,
-    val linkedTelegramOrderId: String? = null,
     val items: List<SaleItem> = emptyList(),
     val payments: List<LayawayPayment> = emptyList(),
     @ServerTimestamp val createdAt: Timestamp? = null,
@@ -688,7 +687,6 @@ data class Layaway(
         dueDateMillis?.let { put("dueDateMillis", it) }
         put("status", LayawayStatus.OPEN.name)
         linkedSaleId?.takeIf { it.isNotBlank() }?.let { put("linkedSaleId", it.take(128)) }
-        linkedTelegramOrderId?.takeIf { it.isNotBlank() }?.let { put("linkedTelegramOrderId", it.take(128)) }
         put("items", items.take(100).map { it.toMap() })
         put("payments", payments.take(50).map { it.toMap() })
         put("createdAt", FieldValue.serverTimestamp())

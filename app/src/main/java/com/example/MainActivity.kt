@@ -108,7 +108,6 @@ import com.example.ui.screens.SalesHistoryScreen
 import com.example.ui.screens.ScannerPurpose
 import com.example.ui.screens.ScannerScreen
 import com.example.ui.screens.SettingsScreen
-import com.example.ui.screens.TelegramBotScreen
 import com.example.ui.theme.CobaltPrimary
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.KobaltPOSTheme
@@ -150,7 +149,6 @@ import kotlinx.serialization.Serializable
 @Serializable object NotificationsRoute
 @Serializable object AdminConsoleRoute
 @Serializable object CustomersRoute
-@Serializable object TelegramBotRoute
 @Serializable object AboutRoute
 
 class MainActivity : ComponentActivity() {
@@ -604,9 +602,6 @@ private fun AuthenticatedKobaltApp(
                                 onOpenAbout = { navController.navigate(AboutRoute) },
                                 customersCount = posState.customers.size,
                                 onOpenCustomers = { navController.navigate(CustomersRoute) },
-                                telegramPendingCount = posState.pendingTelegramOrdersCount,
-                                telegramEnabled = posState.telegramConfig?.enabled == true,
-                                onOpenTelegramBot = { navController.navigate(TelegramBotRoute) },
                                 onThemeChange = { sessionVm.setThemePreference(it) },
                                 onLowStockAlertsChange = { sessionVm.setLowStockAlertsEnabled(it) },
                                 onUpdateStoreConfig = { name, cur, rate, tax, minStock, autoBackup ->
@@ -1133,8 +1128,6 @@ private fun AuthenticatedKobaltApp(
                                     StoreResetCategory.COUPONS to posState.coupons.size,
                                     StoreResetCategory.NOTIFICATIONS to posState.notifications.size,
                                 ),
-                                telegramPendingCount = posState.pendingTelegramOrdersCount,
-                                onOpenTelegramBot = { navController.navigate(TelegramBotRoute) },
                                 onExportEncryptedBackup = {
                                     posVm.createEncryptedBackup(activeStore) { file ->
                                         if (file != null) {
@@ -1155,59 +1148,6 @@ private fun AuthenticatedKobaltApp(
                                         onError = onError,
                                         onSuccess = { onSuccess() },
                                     )
-                                },
-                            )
-                        }
-
-                        composable<TelegramBotRoute> {
-                            val tgScope = rememberCoroutineScope()
-                            val isStoreOwner = activeStore.ownerUid == sessionState.user?.uid
-                            val reviewerDisplayName = sessionState.user?.displayName
-                                ?: sessionState.user?.email?.substringBefore("@")
-                                ?: sessionState.currentRole.label
-                            TelegramBotScreen(
-                                store = activeStore,
-                                config = posState.telegramConfig,
-                                botSecret = posState.telegramBotSecret,
-                                orders = posState.telegramOrders,
-                                isOwner = isStoreOwner,
-                                canEditConfig = sessionState.currentRole == MemberRole.OWNER ||
-                                    sessionState.currentRole == MemberRole.ADMIN,
-                                isBusy = posState.isBusy,
-                                onBack = { navController.popBackStack() },
-                                onSaveConfig = { cfg ->
-                                    posVm.saveTelegramConfig(activeStore, cfg)
-                                },
-                                onSaveBotToken = { token, onError, onSaved ->
-                                    posVm.saveTelegramBotToken(
-                                        store = activeStore,
-                                        rawToken = token,
-                                        onError = onError,
-                                        onSaved = { onSaved() },
-                                    )
-                                },
-                                onDeleteBotToken = {
-                                    posVm.deleteTelegramBotToken(activeStore)
-                                },
-                                onApproveOrder = { order, onDone ->
-                                    posVm.approveTelegramOrder(
-                                        store = activeStore,
-                                        order = order,
-                                        reviewerName = reviewerDisplayName,
-                                        onDone = onDone,
-                                    )
-                                },
-                                onRejectOrder = { order, reason, onDone ->
-                                    posVm.rejectTelegramOrder(
-                                        store = activeStore,
-                                        order = order,
-                                        reviewerName = reviewerDisplayName,
-                                        reason = reason,
-                                        onDone = onDone,
-                                    )
-                                },
-                                onFeedback = { msg ->
-                                    tgScope.launch { snackbarHostState.showSnackbar(msg) }
                                 },
                             )
                         }

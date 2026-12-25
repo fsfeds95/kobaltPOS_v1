@@ -24,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.GroupAdd
 import androidx.compose.material.icons.filled.PersonRemove
 import androidx.compose.material.icons.filled.RestartAlt
@@ -107,8 +106,6 @@ fun AdminConsoleScreen(
     onToggleCouponActive: (Coupon, Boolean) -> Unit = { _, _ -> },
     onDeleteCoupon: (Coupon) -> Unit = {},
     resetCounts: Map<StoreResetCategory, Int> = emptyMap(),
-    telegramPendingCount: Int = 0,
-    onOpenTelegramBot: () -> Unit = {},
     onExportEncryptedBackup: () -> Unit = {},
     onResetStoreData: (
         categories: Set<StoreResetCategory>,
@@ -293,42 +290,6 @@ fun AdminConsoleScreen(
                             }
                         }
                     }
-                }
-            }
-        }
-
-        if (isOwner || canEditPermissions) {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 6.dp),
-                color = Color.Transparent,
-            ) {
-                OutlinedButton(
-                    onClick = onOpenTelegramBot,
-                    border = BorderStroke(1.dp, kobaltColors.cyanHighlight.copy(alpha = 0.5f)),
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .testTag("admin_open_telegram_bot_button"),
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.Send,
-                        contentDescription = null,
-                        tint = kobaltColors.cyanHighlight,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = if (telegramPendingCount > 0) {
-                            "Bot Telegram y Token ($telegramPendingCount pend.)"
-                        } else {
-                            "Bot Telegram y Token"
-                        },
-                        color = kobaltColors.cyanHighlight,
-                    )
                 }
             }
         }

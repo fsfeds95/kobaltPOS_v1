@@ -25,7 +25,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.AddBusiness
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.ContentCopy
@@ -118,9 +117,6 @@ fun SettingsScreen(
     onOpenAbout: () -> Unit,
     customersCount: Int = 0,
     onOpenCustomers: () -> Unit = {},
-    telegramPendingCount: Int = 0,
-    telegramEnabled: Boolean = false,
-    onOpenTelegramBot: () -> Unit = {},
     onThemeChange: (ThemePreference) -> Unit,
     onLowStockAlertsChange: (Boolean) -> Unit,
     onUpdateStoreConfig: (
@@ -481,63 +477,6 @@ fun SettingsScreen(
                             Text(
                                 text = if (customersCount == 1) "1 cliente registrado • Editar y ver historial"
                                 else "$customersCount clientes registrados • Editar y ver historial",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-                    }
-                }
-            }
-
-            // Bot Telegram panel
-            item {
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(onClick = onOpenTelegramBot)
-                        .testTag("settings_telegram_bot_card"),
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                    border = BorderStroke(
-                        1.dp,
-                        if (telegramPendingCount > 0) kobaltColors.cyanHighlight.copy(alpha = 0.55f) else kobaltColors.subtleBorder,
-                    ),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.Send,
-                            contentDescription = "Bot Telegram",
-                            tint = kobaltColors.cyanHighlight,
-                        )
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("Bot Telegram", style = MaterialTheme.typography.titleSmall)
-                                if (telegramPendingCount > 0) {
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Surface(
-                                        shape = RoundedCornerShape(999.dp),
-                                        color = kobaltColors.cyanHighlight.copy(alpha = 0.2f),
-                                    ) {
-                                        Text(
-                                            text = "$telegramPendingCount pend.",
-                                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                            color = kobaltColors.cyanHighlight,
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                                        )
-                                    }
-                                }
-                            }
-                            Text(
-                                text = when {
-                                    telegramPendingCount > 0 -> "Pagos y apartados por revisar • Pago Móvil / Transf."
-                                    telegramEnabled -> "Activo • Catálogo, pedidos y alertas a admins"
-                                    else -> "Configurar catálogo, Pago Móvil, Transferencias y admins"
-                                },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

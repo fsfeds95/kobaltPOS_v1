@@ -30,13 +30,8 @@ import com.example.data.model.ProductVariant
 import com.example.data.model.Sale
 import com.example.data.model.SaleStatusType
 import com.example.data.model.Store
-import com.example.data.model.TelegramBotSecret
-import com.example.data.model.TelegramConfig
-import com.example.data.model.TelegramOrder
-import com.example.data.model.TelegramOrderStatus
 import com.example.data.repository.InventoryRepository
 import com.example.data.repository.PosRepository
-import com.example.data.repository.TelegramRepository
 import com.example.ui.components.SyncVisualState
 import com.example.ui.components.formatDualMoney
 import com.example.util.CartPricingSummary
@@ -76,9 +71,6 @@ data class PosUiState(
     val layaways: List<Layaway> = emptyList(),
     val coupons: List<Coupon> = emptyList(),
     val notifications: List<AppNotification> = emptyList(),
-    val telegramConfig: TelegramConfig? = null,
-    val telegramBotSecret: TelegramBotSecret? = null,
-    val telegramOrders: List<TelegramOrder> = emptyList(),
     val backups: List<EncryptedBackupEntity> = emptyList(),
     val cartItems: List<CartItem> = emptyList(),
     val selectedCustomer: Customer? = null,
@@ -101,7 +93,6 @@ data class PosUiState(
     val cartCount: Int get() = cartItems.sumOf { it.quantity }
     val unreadNotificationsCount: Int get() = notifications.count { !it.read }
     val openLayawaysCount: Int get() = layaways.count { it.status == LayawayStatus.OPEN.name }
-    val pendingTelegramOrdersCount: Int get() = telegramOrders.count { it.status == TelegramOrderStatus.PENDING_PAYMENT.name }
     val hasPendingPhotoUploads: Boolean
         get() = photoSyncStates.values.flatten().any {
             it.status == PhotoSyncStatus.PENDING.name || it.status == PhotoSyncStatus.UPLOADING.name
@@ -165,7 +156,6 @@ class PosInventoryViewModel(
     )
     private val inventoryRepository = InventoryRepository(db, application)
     private val posRepository = PosRepository(db, application)
-    private val telegramRepository = TelegramRepository(db, application)
     private val prefsManager = PreferencesManager(application)
 
     private val _cartItems = MutableStateFlow<List<CartItem>>(emptyList())
@@ -267,26 +257,6 @@ class PosInventoryViewModel(
         else posRepository.observeCoupons(storeId, userId).catch { emit(emptyList()) }
     }
 
-    private val telegramConfigFlow = storeIdFlow.flatMapLatest { storeId ->
-        if (storeId.isNullOrBlank() || userId.isBlank()) flowOf(null)
-        else telegramRepository.observeTelegramConfig(storeId, userId).catch { emit(null) }
-    }
-
-    private val telegramOrdersFlow = storeIdFlow.flatMapLatest { storeId ->
-        if (storeId.isNullOrBlank() || userId.isBlank()) flowOf(emptyList())
-        else telegramRepository.observeTelegramOrders(storeId, userId).catch { emit(emptyList()) }
-    }
-
-    private val telegramBotSecretFlow = activeStoreFlow.flatMapLatest { store ->
-        if (store == null || userId.isBlank() || store.ownerUid != userId) flowOf(null)
-        else telegramRepository.observeTelegramBotSecret(store.id, userId).catch { emit(null) }
-    }
-
-    private val telegramBundleFlow = combine(
-        telegramConfigFlow,
-        telegramOrdersFlow,
-        telegramBotSecretFlow,
-    ) { cfg, orders, secret -> Triple(cfg, orders, secret) }
 
     private data class CouponUiBundle(
         val coupons: List<Coupon>,
@@ -319,9 +289,8 @@ class PosInventoryViewModel(
         combine(layawaysFlow, notificationsFlow, backupsFlow) { l, n, b -> Triple(l, n, b) },
         mediaPendingFlow,
         couponBundleFlow,
-        telegramBundleFlow,
-    ) { lnb, mediaPending, couponBundle, telegramBundle ->
-        listOf(lnb.first, lnb.second, lnb.third, mediaPending, couponBundle, telegramBundle)
+    ) { lnb, mediaPending, couponBundle ->
+        listOf(lnb.first, lnb.second, lnb.third, mediaPending, couponBundle)
     }
 
     val uiState: StateFlow<PosUiState> = combine(
@@ -359,8 +328,6 @@ class PosInventoryViewModel(
         val pendingPhotos = mediaPending.first.groupBy { it.productId }
         val pendingVideos = mediaPending.second.groupBy { it.productId }
         val couponBundle = meta[4] as CouponUiBundle
-        @Suppress("UNCHECKED_CAST")
-        val telegramBundle = meta[5] as Triple<TelegramConfig?, List<TelegramOrder>, TelegramBotSecret?>
         @Suppress("UNCHECKED_CAST")
         val cart = arr[4] as List<CartItem>
         val customer = arr[5] as Customer?
@@ -409,9 +376,6 @@ class PosInventoryViewModel(
             layaways = layaways,
             coupons = couponBundle.coupons,
             notifications = notifications,
-            telegramConfig = telegramBundle.first,
-            telegramBotSecret = telegramBundle.third,
-            telegramOrders = telegramBundle.second,
             backups = backups,
             cartItems = cart,
             selectedCustomer = customer,
@@ -1317,116 +1281,6 @@ class PosInventoryViewModel(
                 }
                 .onFailure { err ->
                     _error.value = err.localizedMessage ?: "No se pudo eliminar el cupón"
-                }
-            _isBusy.value = false
-        }
-    }
-
-    fun saveTelegramConfig(store: Store, config: TelegramConfig, onSaved: () -> Unit = {}) {
-        viewModelScope.launch {
-            _isBusy.value = true
-            runCatching { telegramRepository.saveTelegramConfig(store, config) }
-                .onSuccess {
-                    _feedback.value = "Configuración de Bot Telegram guardada"
-                    onSaved()
-                }
-                .onFailure { err ->
-                    _error.value = err.localizedMessage ?: "No se pudo guardar la configuración de Telegram"
-                }
-            _isBusy.value = false
-        }
-    }
-
-    fun saveTelegramBotToken(
-        store: Store,
-        rawToken: String,
-        onError: (String) -> Unit = {},
-        onSaved: (String) -> Unit = {},
-    ) {
-        viewModelScope.launch {
-            _isBusy.value = true
-            val verifyResult = telegramRepository.verifyTelegramBotToken(rawToken)
-            verifyResult
-                .onSuccess { username ->
-                    runCatching {
-                        telegramRepository.saveTelegramBotSecret(store, rawToken, username)
-                    }.onSuccess {
-                        _feedback.value = if (username.isNotBlank()) {
-                            "Bot @$username conectado y guardado para ${store.name}"
-                        } else {
-                            "Token de Bot Telegram guardado para ${store.name}"
-                        }
-                        onSaved(username)
-                    }.onFailure { err ->
-                        val msg = err.localizedMessage ?: "No se pudo guardar el token"
-                        _error.value = msg
-                        onError(msg)
-                    }
-                }
-                .onFailure { err ->
-                    val msg = err.localizedMessage ?: "Token inválido"
-                    _error.value = msg
-                    onError(msg)
-                }
-            _isBusy.value = false
-        }
-    }
-
-    fun deleteTelegramBotToken(store: Store, onDone: () -> Unit = {}) {
-        viewModelScope.launch {
-            _isBusy.value = true
-            runCatching { telegramRepository.deleteTelegramBotSecret(store) }
-                .onSuccess {
-                    _feedback.value = "Token de Bot Telegram eliminado y bot pausado"
-                    onDone()
-                }
-                .onFailure { err ->
-                    _error.value = err.localizedMessage ?: "No se pudo eliminar el token"
-                }
-            _isBusy.value = false
-        }
-    }
-
-    fun approveTelegramOrder(
-        store: Store,
-        order: TelegramOrder,
-        reviewerName: String,
-        onDone: () -> Unit = {},
-    ) {
-        viewModelScope.launch {
-            _isBusy.value = true
-            runCatching { telegramRepository.approveTelegramOrder(store, order, reviewerName) }
-                .onSuccess {
-                    _feedback.value = if (order.isLayaway) {
-                        "Apartado ${order.folioNumber} aprobado y registrado"
-                    } else {
-                        "Venta ${order.folioNumber} aprobada y registrada"
-                    }
-                    onDone()
-                }
-                .onFailure { err ->
-                    _error.value = err.localizedMessage ?: "No se pudo aprobar el pedido de Telegram"
-                }
-            _isBusy.value = false
-        }
-    }
-
-    fun rejectTelegramOrder(
-        store: Store,
-        order: TelegramOrder,
-        reviewerName: String,
-        reason: String,
-        onDone: () -> Unit = {},
-    ) {
-        viewModelScope.launch {
-            _isBusy.value = true
-            runCatching { telegramRepository.rejectTelegramOrder(store, order, reviewerName, reason) }
-                .onSuccess {
-                    _feedback.value = "Pedido ${order.folioNumber} rechazado y stock devuelto"
-                    onDone()
-                }
-                .onFailure { err ->
-                    _error.value = err.localizedMessage ?: "No se pudo rechazar el pedido de Telegram"
                 }
             _isBusy.value = false
         }
