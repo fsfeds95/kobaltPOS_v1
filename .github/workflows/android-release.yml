@@ -97,16 +97,29 @@ jobs:
           set -euo pipefail
 
           # Ensure debug.keystore is available for assembleDebug
+          DEBUG_KEYSTORE_GENERATED="false"
           if [ ! -f debug.keystore ]; then
             if [ -n "${DEBUG_KEYSTORE_BASE64}" ]; then
               printf '%s' "${DEBUG_KEYSTORE_BASE64}" | tr -d '[:space:]' | base64 -d > debug.keystore
+              echo "Usando debug.keystore decodificado desde el secret DEBUG_KEYSTORE_BASE64."
             elif [ -f debug.keystore.base64 ]; then
               tr -d '[:space:]' < debug.keystore.base64 | base64 -d > debug.keystore
+              echo "Usando debug.keystore decodificado desde debug.keystore.base64."
             else
-              echo "::error::No se encontró debug.keystore, debug.keystore.base64 ni el secret DEBUG_KEYSTORE_BASE64."
-              exit 1
+              keytool -genkeypair -v \
+                -keystore debug.keystore \
+                -storepass android \
+                -alias androiddebugkey \
+                -keypass android \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -dname "CN=Android Debug,O=Android,C=US" >/dev/null
+              DEBUG_KEYSTORE_GENERATED="true"
+              echo "::warning::No se encontró debug.keystore.base64 ni el secret DEBUG_KEYSTORE_BASE64; se generó un debug.keystore temporal. Para mantener la huella SHA-1 de Google Sign-In/Firebase en el APK debug, agrega el secret DEBUG_KEYSTORE_BASE64 en GitHub."
             fi
           fi
+          echo "debug_keystore_generated=${DEBUG_KEYSTORE_GENERATED}" >> "$GITHUB_OUTPUT"
 
           # Optional fallback if app/google-services.json is not committed
           if [ ! -f app/google-services.json ] && [ -n "${GOOGLE_SERVICES_JSON_BASE64}" ]; then
@@ -161,6 +174,7 @@ jobs:
           VERSION_NAME_RAW: ${{ steps.version.outputs.version_name_raw }}
           VERSION_CODE: ${{ steps.version.outputs.version_code }}
           RELEASE_READY: ${{ steps.prep_secrets.outputs.release_ready }}
+          DEBUG_KEYSTORE_GENERATED: ${{ steps.prep_secrets.outputs.debug_keystore_generated }}
         run: |
           set -euo pipefail
           DIST_DIR="${RUNNER_TEMP}/release_assets"
@@ -215,6 +229,13 @@ jobs:
           EOF
           fi
 
+          if [ "${DEBUG_KEYSTORE_GENERATED:-false}" = "true" ]; then
+            cat >> "$NOTES_FILE" <<EOF
+
+          > ⚠️ **Nota sobre firma \`debug\`**: este APK \`debug\` se firmó con un *keystore* temporal generado en CI. Para que Google Sign-In y Firebase reconozcan la huella SHA-1 registrada, agrega tu \`debug.keystore\` codificado en Base64 como secret \`DEBUG_KEYSTORE_BASE64\` en GitHub.
+          EOF
+          fi
+
           cat >> "$NOTES_FILE" <<EOF
           - \`SHA256SUMS.txt\` — Sumas de verificación SHA-256 de los binarios.
 
@@ -249,5 +270,10 @@ jobs:
 
       - name: Clean up temporary secrets and keystores
         if: always()
+        env:
+          DEBUG_KEYSTORE_GENERATED: ${{ steps.prep_secrets.outputs.debug_keystore_generated }}
         run: |
           rm -f "${RUNNER_TEMP}/upload-keystore.jks" .env
+          if [ "${DEBUG_KEYSTORE_GENERATED:-false}" = "true" ]; then
+            rm -f debug.keystore
+          fi
