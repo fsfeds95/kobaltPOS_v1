@@ -18,8 +18,8 @@ android {
     applicationId = "com.aistudio.kobaltpos.k8m2xq"
     minSdk = 24
     targetSdk = 36
-    versionCode = 61
-    versionName = "V 0.4.33"
+    versionCode = 62
+    versionName = "V 0.4.34"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
