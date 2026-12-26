@@ -17,3 +17,9 @@ local.properties
 .env
 debug.keystore
 *-debug.log
+*.apk
+*.aab
+releases/
+my-upload-key.jks
+*.jks
+

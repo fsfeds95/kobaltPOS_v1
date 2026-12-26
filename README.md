@@ -10,7 +10,7 @@
   <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" />
   <img alt="Android" src="https://img.shields.io/badge/Android-minSdk%2024%20%7C%20targetSdk%2036-3DDC84?logo=android&logoColor=white" />
   <img alt="Firebase" src="https://img.shields.io/badge/Firebase-Auth%20%26%20Firestore-FFCA28?logo=firebase&logoColor=black" />
-  <img alt="Versión" src="https://img.shields.io/badge/Versi%C3%B3n-V%200.4.28-003B95" />
+  <img alt="Versión" src="https://img.shields.io/badge/Releases-Por%20versi%C3%B3n%20SemVer-003B95" />
 </p>
 
 ---
@@ -459,6 +459,48 @@ firebase emulators:exec --project demo-no-project --only firestore "FIRESTORE_EM
   ./gradlew autoIncrementVersion -PbumpMinor=true
   ./gradlew autoIncrementVersion -PbumpMajor=true
   ```
+
+---
+
+## GitHub Releases y generación de APKs
+
+El proyecto incluye un workflow automático en `.github/workflows/android-release.yml` y un script local en `scripts/package-local-apk.sh` para publicar **ambos APKs (`debug` y `release`) por cada versión sin eliminar ni sobrescribir versiones anteriores**:
+
+### Publicación automática en GitHub Actions
+- **Disparador**: cada `push` a `main` (o ejecución manual desde **Actions → Android Release APKs**).
+- **Tags inmutables**: lee `versionName` y `versionCode` desde `app/build.gradle.kts` (ej. `V 0.4.29`, build `57`) y crea el tag `v0.4.29`. Si ese Release o tag **ya existe**, la ejecución se omite para conservar intacto todo el historial anterior.
+- **Archivos adjuntos en cada Release**:
+  - `kobaltPOS-vX.Y.Z-buildN-debug.apk`
+  - `kobaltPOS-vX.Y.Z-buildN-release.apk` (cuando los Secrets de firma de producción están configurados)
+  - `SHA256SUMS.txt` (sumas de verificación SHA-256)
+- **Repositorio liviano**: `.gitignore` excluye `*.apk`, `*.aab`, `releases/` y `*.jks` para no subir binarios ni llaves privadas a Git.
+
+### Secrets recomendados en GitHub
+Configúralos en **Settings → Secrets and variables → Actions**:
+
+| Secret | Propósito |
+| :--- | :--- |
+| `RELEASE_KEYSTORE_BASE64` | Tu archivo `.jks` de producción (alias `upload`) codificado en Base64. |
+| `RELEASE_STORE_PASSWORD` | Contraseña del almacén de llaves (`storePassword`). |
+| `RELEASE_KEY_PASSWORD` | Contraseña de la llave (`keyPassword`). |
+| `IMGBB_API_KEY` | Clave de ImgBB para subida de fotos en la nube. |
+| `CLOUDINARY_CLOUD_NAME` | Nombre del cloud de Cloudinary para videos cortos `.webm`. |
+| `CLOUDINARY_UPLOAD_PRESET` | Upload preset *unsigned* de Cloudinary. |
+| `GOOGLE_SERVICES_JSON_BASE64` | *(Opcional)* Respaldo si decides quitar `app/google-services.json` del repositorio. |
+| `DEBUG_KEYSTORE_BASE64` | *(Opcional)* Respaldo si decides quitar `debug.keystore.base64` del repositorio. |
+
+### Empaquetado local por versión
+Para generar y conservar copias locales por versión en `releases/vX.Y.Z/` (ignorada por Git):
+```bash
+./scripts/package-local-apk.sh
+```
+Si además deseas incluir el APK `release` firmado localmente:
+```bash
+KEYSTORE_PATH=/ruta/a/my-upload-key.jks \
+STORE_PASSWORD=tu_store_password \
+KEY_PASSWORD=tu_key_password \
+./scripts/package-local-apk.sh
+```
 
 ---
 

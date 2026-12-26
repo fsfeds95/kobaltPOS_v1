@@ -1,0 +1,253 @@
+name: Android Release APKs
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    env:
+      GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract version metadata from Gradle
+        id: version
+        run: |
+          set -euo pipefail
+          BUILD_FILE="app/build.gradle.kts"
+          VERSION_CODE=$(sed -nE 's/^[[:space:]]*versionCode[[:space:]]*=[[:space:]]*([0-9]+).*/\1/p' "$BUILD_FILE" | head -n 1)
+          VERSION_NAME_RAW=$(sed -nE 's/^[[:space:]]*versionName[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "$BUILD_FILE" | head -n 1)
+
+          if [ -z "$VERSION_CODE" ] || [ -z "$VERSION_NAME_RAW" ]; then
+            echo "::error::No se pudo leer versionCode o versionName desde $BUILD_FILE"
+            exit 1
+          fi
+
+          SEMVER=$(echo "$VERSION_NAME_RAW" | sed -nE 's/.*([0-9]+\.[0-9]+\.[0-9]+).*/\1/p' | head -n 1)
+          if [ -z "$SEMVER" ]; then
+            SEMVER=$(echo "$VERSION_NAME_RAW" | tr -cd 'A-Za-z0-9._-')
+          fi
+
+          TAG="v${SEMVER}"
+          SLUG="kobaltPOS-${TAG}-build${VERSION_CODE}"
+
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          echo "version_name_raw=${VERSION_NAME_RAW}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "slug=${SLUG}" >> "$GITHUB_OUTPUT"
+          echo "Detected version: ${VERSION_NAME_RAW} (build ${VERSION_CODE}) -> tag ${TAG}"
+
+      - name: Check if release or tag already exists (preserve previous releases)
+        id: check_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          RELEASE_EXISTS="false"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            RELEASE_EXISTS="true"
+            echo "El Release ${TAG} ya existe en GitHub. Se conserva intacto y se omite la publicación."
+          elif git ls-remote --tags origin "refs/tags/${TAG}" | grep -q .; then
+            RELEASE_EXISTS="true"
+            echo "El tag ${TAG} ya existe en el repositorio remoto. Se conserva intacto y se omite la publicación."
+          fi
+          echo "exists=${RELEASE_EXISTS}" >> "$GITHUB_OUTPUT"
+
+      - name: Skip notice when version is already released
+        if: steps.check_release.outputs.exists == 'true'
+        run: |
+          echo "::notice::Versión ${{ steps.version.outputs.tag }} ya publicada. No se modificó ni eliminó ningún Release anterior."
+
+      - name: Set up JDK 17
+        if: steps.check_release.outputs.exists != 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Prepare signing keystores and environment config
+        if: steps.check_release.outputs.exists != 'true'
+        id: prep_secrets
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_UPLOAD_PRESET: ${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
+        run: |
+          set -euo pipefail
+
+          # Ensure debug.keystore is available for assembleDebug
+          if [ ! -f debug.keystore ]; then
+            if [ -n "${DEBUG_KEYSTORE_BASE64}" ]; then
+              printf '%s' "${DEBUG_KEYSTORE_BASE64}" | tr -d '[:space:]' | base64 -d > debug.keystore
+            elif [ -f debug.keystore.base64 ]; then
+              tr -d '[:space:]' < debug.keystore.base64 | base64 -d > debug.keystore
+            else
+              echo "::error::No se encontró debug.keystore, debug.keystore.base64 ni el secret DEBUG_KEYSTORE_BASE64."
+              exit 1
+            fi
+          fi
+
+          # Optional fallback if app/google-services.json is not committed
+          if [ ! -f app/google-services.json ] && [ -n "${GOOGLE_SERVICES_JSON_BASE64}" ]; then
+            printf '%s' "${GOOGLE_SERVICES_JSON_BASE64}" | tr -d '[:space:]' | base64 -d > app/google-services.json
+          fi
+
+          # Build temporary .env from Secrets without printing secret values
+          touch .env
+          if [ -n "${IMGBB_API_KEY}" ]; then
+            printf 'IMGBB_API_KEY=%s\n' "${IMGBB_API_KEY}" >> .env
+          fi
+          if [ -n "${CLOUDINARY_CLOUD_NAME}" ]; then
+            printf 'CLOUDINARY_CLOUD_NAME=%s\n' "${CLOUDINARY_CLOUD_NAME}" >> .env
+          fi
+          if [ -n "${CLOUDINARY_UPLOAD_PRESET}" ]; then
+            printf 'CLOUDINARY_UPLOAD_PRESET=%s\n' "${CLOUDINARY_UPLOAD_PRESET}" >> .env
+          fi
+
+          # Check release signing availability
+          if [ -n "${RELEASE_KEYSTORE_BASE64}" ] && [ -n "${RELEASE_STORE_PASSWORD}" ] && [ -n "${RELEASE_KEY_PASSWORD}" ]; then
+            RELEASE_KS_PATH="${RUNNER_TEMP}/upload-keystore.jks"
+            printf '%s' "${RELEASE_KEYSTORE_BASE64}" | tr -d '[:space:]' | base64 -d > "${RELEASE_KS_PATH}"
+            echo "release_ready=true" >> "$GITHUB_OUTPUT"
+            echo "release_keystore_path=${RELEASE_KS_PATH}" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Faltan RELEASE_KEYSTORE_BASE64, RELEASE_STORE_PASSWORD o RELEASE_KEY_PASSWORD. Se publicará únicamente el APK debug para esta versión."
+          fi
+
+      - name: Build Debug APK
+        if: steps.check_release.outputs.exists != 'true'
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Build Release APK
+        if: steps.check_release.outputs.exists != 'true' && steps.prep_secrets.outputs.release_ready == 'true'
+        env:
+          KEYSTORE_PATH: ${{ steps.prep_secrets.outputs.release_keystore_path }}
+          STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Package APKs and generate SHA-256 checksums
+        if: steps.check_release.outputs.exists != 'true'
+        id: package
+        env:
+          SLUG: ${{ steps.version.outputs.slug }}
+          VERSION_NAME_RAW: ${{ steps.version.outputs.version_name_raw }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          RELEASE_READY: ${{ steps.prep_secrets.outputs.release_ready }}
+        run: |
+          set -euo pipefail
+          DIST_DIR="${RUNNER_TEMP}/release_assets"
+          rm -rf "$DIST_DIR"
+          mkdir -p "$DIST_DIR"
+
+          DEBUG_SRC="app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$DEBUG_SRC" ]; then
+            echo "::error::No se encontró el APK debug en $DEBUG_SRC"
+            exit 1
+          fi
+          META_FILE="app/build/outputs/apk/debug/output-metadata.json"
+          if [ -f "$META_FILE" ]; then
+            BUILT_CODE=$(sed -nE 's/^[[:space:]]*"versionCode":[[:space:]]*([0-9]+).*/\1/p' "$META_FILE" | head -n 1)
+            BUILT_NAME=$(sed -nE 's/^[[:space:]]*"versionName":[[:space:]]*"([^"]+)".*/\1/p' "$META_FILE" | head -n 1)
+            echo "APK metadata: ${BUILT_NAME} (build ${BUILT_CODE}); Gradle target: ${VERSION_NAME_RAW} (build ${VERSION_CODE})"
+            if [ -n "$BUILT_CODE" ] && [ -n "$BUILT_NAME" ] && { [ "$BUILT_CODE" != "$VERSION_CODE" ] || [ "$BUILT_NAME" != "$VERSION_NAME_RAW" ]; }; then
+              echo "::warning::La metadata del APK (${BUILT_NAME} / ${BUILT_CODE}) difiere de app/build.gradle.kts (${VERSION_NAME_RAW} / ${VERSION_CODE})."
+            fi
+          fi
+          cp "$DEBUG_SRC" "${DIST_DIR}/${SLUG}-debug.apk"
+
+          RELEASE_NOTE_STATUS="⚠️ APK \`release\` omitido: configura los Secrets \`RELEASE_KEYSTORE_BASE64\`, \`RELEASE_STORE_PASSWORD\` y \`RELEASE_KEY_PASSWORD\` en GitHub para firmarlo automáticamente."
+          if [ "$RELEASE_READY" = "true" ]; then
+            RELEASE_SRC="app/build/outputs/apk/release/app-release.apk"
+            if [ ! -f "$RELEASE_SRC" ]; then
+              echo "::error::No se encontró el APK release en $RELEASE_SRC"
+              exit 1
+            fi
+            cp "$RELEASE_SRC" "${DIST_DIR}/${SLUG}-release.apk"
+            RELEASE_NOTE_STATUS="✅ Incluye APK \`release\` firmado y APK \`debug\`."
+          fi
+
+          (
+            cd "$DIST_DIR"
+            sha256sum *.apk > SHA256SUMS.txt
+          )
+
+          NOTES_FILE="${RUNNER_TEMP}/release_notes.md"
+          cat > "$NOTES_FILE" <<EOF
+          ## kobaltPOS ${VERSION_NAME_RAW} (build ${VERSION_CODE})
+
+          ${RELEASE_NOTE_STATUS}
+
+          ### Archivos adjuntos
+          - \`${SLUG}-debug.apk\` — Compilación de depuración lista para instalar y probar.
+          EOF
+
+          if [ "$RELEASE_READY" = "true" ]; then
+            cat >> "$NOTES_FILE" <<EOF
+          - \`${SLUG}-release.apk\` — Compilación de producción firmada.
+          EOF
+          fi
+
+          cat >> "$NOTES_FILE" <<EOF
+          - \`SHA256SUMS.txt\` — Sumas de verificación SHA-256 de los binarios.
+
+          ---
+          EOF
+
+          echo "dist_dir=${DIST_DIR}" >> "$GITHUB_OUTPUT"
+          echo "notes_file=${NOTES_FILE}" >> "$GITHUB_OUTPUT"
+
+      - name: Create immutable GitHub Release
+        if: steps.check_release.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION_NAME_RAW: ${{ steps.version.outputs.version_name_raw }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          DIST_DIR: ${{ steps.package.outputs.dist_dir }}
+          NOTES_FILE: ${{ steps.package.outputs.notes_file }}
+        run: |
+          set -euo pipefail
+          # Double-check release does not exist right before publishing
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::notice::El Release ${TAG} ya fue creado por otra ejecución; no se sobrescribe."
+            exit 0
+          fi
+
+          gh release create "$TAG" "${DIST_DIR}"/* \
+            --target "$GITHUB_SHA" \
+            --title "kobaltPOS ${VERSION_NAME_RAW} (build ${VERSION_CODE})" \
+            --notes-file "$NOTES_FILE" \
+            --generate-notes
+
+      - name: Clean up temporary secrets and keystores
+        if: always()
+        run: |
+          rm -f "${RUNNER_TEMP}/upload-keystore.jks" .env
