@@ -486,8 +486,8 @@ Configúralos en **Settings → Secrets and variables → Actions**:
 | `IMGBB_API_KEY` | Clave de ImgBB para subida de fotos en la nube. |
 | `CLOUDINARY_CLOUD_NAME` | Nombre del cloud de Cloudinary para videos cortos `.webm`. |
 | `CLOUDINARY_UPLOAD_PRESET` | Upload preset *unsigned* de Cloudinary. |
-| `GOOGLE_SERVICES_JSON_BASE64` | *(Opcional)* Respaldo si decides quitar `app/google-services.json` del repositorio. |
-| `DEBUG_KEYSTORE_BASE64` | *(Opcional)* Respaldo si decides quitar `debug.keystore.base64` del repositorio. |
+| `GOOGLE_SERVICES_JSON_BASE64` | **Obligatorio** si `app/google-services.json` no está en el repo (genera `default_web_client_id` y la configuración de Firebase). |
+| `DEBUG_KEYSTORE_BASE64` | *(Recomendado)* Tu `debug.keystore` en Base64 para conservar la huella SHA-1 de Google Sign-In/Firebase en los APKs `debug`. |
 
 ### Empaquetado local por versión
 Para generar y conservar copias locales por versión en `releases/vX.Y.Z/` (ignorada por Git):

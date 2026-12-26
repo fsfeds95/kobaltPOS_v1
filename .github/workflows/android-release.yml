@@ -121,10 +121,19 @@ jobs:
           fi
           echo "debug_keystore_generated=${DEBUG_KEYSTORE_GENERATED}" >> "$GITHUB_OUTPUT"
 
-          # Optional fallback if app/google-services.json is not committed
-          if [ ! -f app/google-services.json ] && [ -n "${GOOGLE_SERVICES_JSON_BASE64}" ]; then
-            printf '%s' "${GOOGLE_SERVICES_JSON_BASE64}" | tr -d '[:space:]' | base64 -d > app/google-services.json
+          # Ensure app/google-services.json is available (required for Firebase and default_web_client_id)
+          GOOGLE_SERVICES_FROM_SECRET="false"
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "${GOOGLE_SERVICES_JSON_BASE64}" ]; then
+              printf '%s' "${GOOGLE_SERVICES_JSON_BASE64}" | tr -d '[:space:]' | base64 -d > app/google-services.json
+              GOOGLE_SERVICES_FROM_SECRET="true"
+              echo "Usando app/google-services.json decodificado desde el secret GOOGLE_SERVICES_JSON_BASE64."
+            else
+              echo "::error::Falta app/google-services.json. Sube el contenido de app/google-services.json codificado en Base64 como secret GOOGLE_SERVICES_JSON_BASE64 en GitHub (Settings -> Secrets and variables -> Actions)."
+              exit 1
+            fi
           fi
+          echo "google_services_from_secret=${GOOGLE_SERVICES_FROM_SECRET}" >> "$GITHUB_OUTPUT"
 
           # Build temporary .env from Secrets without printing secret values
           touch .env
@@ -272,8 +281,12 @@ jobs:
         if: always()
         env:
           DEBUG_KEYSTORE_GENERATED: ${{ steps.prep_secrets.outputs.debug_keystore_generated }}
+          GOOGLE_SERVICES_FROM_SECRET: ${{ steps.prep_secrets.outputs.google_services_from_secret }}
         run: |
           rm -f "${RUNNER_TEMP}/upload-keystore.jks" .env
           if [ "${DEBUG_KEYSTORE_GENERATED:-false}" = "true" ]; then
             rm -f debug.keystore
+          fi
+          if [ "${GOOGLE_SERVICES_FROM_SECRET:-false}" = "true" ]; then
+            rm -f app/google-services.json
           fi
