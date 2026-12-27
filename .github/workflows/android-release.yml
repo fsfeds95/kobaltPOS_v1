@@ -122,14 +122,21 @@ jobs:
           echo "debug_keystore_generated=${DEBUG_KEYSTORE_GENERATED}" >> "$GITHUB_OUTPUT"
 
           # Ensure app/google-services.json is available (required for Firebase and default_web_client_id)
+          # Accepts either Base64-encoded content OR raw JSON pasted directly into the secret.
           GOOGLE_SERVICES_FROM_SECRET="false"
           if [ ! -f app/google-services.json ]; then
             if [ -n "${GOOGLE_SERVICES_JSON_BASE64}" ]; then
-              printf '%s' "${GOOGLE_SERVICES_JSON_BASE64}" | tr -d '[:space:]' | base64 -d > app/google-services.json
+              FIRST_CHAR="$(printf '%s' "${GOOGLE_SERVICES_JSON_BASE64}" | tr -d '[:space:]' | cut -c1)"
+              if [ "${FIRST_CHAR}" = "{" ]; then
+                printf '%s' "${GOOGLE_SERVICES_JSON_BASE64}" > app/google-services.json
+                echo "Usando app/google-services.json (JSON directo) desde el secret GOOGLE_SERVICES_JSON_BASE64."
+              else
+                printf '%s' "${GOOGLE_SERVICES_JSON_BASE64}" | tr -d '[:space:]' | base64 -d > app/google-services.json
+                echo "Usando app/google-services.json (Base64 decodificado) desde el secret GOOGLE_SERVICES_JSON_BASE64."
+              fi
               GOOGLE_SERVICES_FROM_SECRET="true"
-              echo "Usando app/google-services.json decodificado desde el secret GOOGLE_SERVICES_JSON_BASE64."
             else
-              echo "::error::Falta app/google-services.json. Sube el contenido de app/google-services.json codificado en Base64 como secret GOOGLE_SERVICES_JSON_BASE64 en GitHub (Settings -> Secrets and variables -> Actions)."
+              echo "::error::Falta app/google-services.json. Pega el contenido de app/google-services.json (JSON directo o en Base64) en el secret GOOGLE_SERVICES_JSON_BASE64 en GitHub (Settings -> Secrets and variables -> Actions)."
               exit 1
             fi
           fi
