@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,11 +19,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Inventory2
+import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
@@ -86,6 +93,7 @@ fun InventoryScreen(
     val kobaltColors = LocalKobaltColors.current
     var query by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf("Todos") }
+    var isGridView by remember { mutableStateOf(false) }
 
     val categories = remember(availableCategories) {
         listOf("Todos", "En oferta", "Stock bajo") + availableCategories
@@ -121,13 +129,26 @@ fun InventoryScreen(
                 onNotificationsClick = onNavigateNotifications,
                 titleOverride = "Inventario",
                 trailingAction = {
-                    IconButton(
-                        onClick = onNavigateScanner,
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .testTag("inventory_scan_button"),
-                    ) {
-                        Icon(Icons.Default.QrCodeScanner, contentDescription = "Escanear producto")
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(
+                            onClick = { isGridView = !isGridView },
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .testTag("inventory_view_toggle_button"),
+                        ) {
+                            Icon(
+                                imageVector = if (isGridView) Icons.AutoMirrored.Filled.ViewList else Icons.Default.GridView,
+                                contentDescription = if (isGridView) "Vista de lista" else "Vista de cuadrícula",
+                            )
+                        }
+                        IconButton(
+                            onClick = onNavigateScanner,
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .testTag("inventory_scan_button"),
+                        ) {
+                            Icon(Icons.Default.QrCodeScanner, contentDescription = "Escanear producto")
+                        }
                     }
                 },
             )
@@ -163,22 +184,49 @@ fun InventoryScreen(
                 }
             }
 
-            LazyColumn(
-                modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 88.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                if (filtered.isEmpty()) {
-                    item {
-                        EmptyStateCard(
-                            icon = { Icon(Icons.Default.Inventory2, null, tint = MaterialTheme.colorScheme.primary) },
-                            title = "No hay productos en esta vista",
-                            subtitle = "Escanea un código de barras o agrega un nuevo artículo al catálogo.",
-                            actionLabel = if (permissions.canCreateProducts) "Nuevo producto" else null,
-                            onAction = if (permissions.canCreateProducts) onNavigateNewProduct else null,
+            if (filtered.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                ) {
+                    EmptyStateCard(
+                        icon = { Icon(Icons.Default.Inventory2, null, tint = MaterialTheme.colorScheme.primary) },
+                        title = "No hay productos en esta vista",
+                        subtitle = "Escanea un código de barras o agrega un nuevo artículo al catálogo.",
+                        actionLabel = if (permissions.canCreateProducts) "Nuevo producto" else null,
+                        onAction = if (permissions.canCreateProducts) onNavigateNewProduct else null,
+                    )
+                }
+            } else if (isGridView) {
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(minSize = 156.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("inventory_grid"),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 88.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    gridItems(filtered, key = { it.id }) { product ->
+                        InventoryGridCard(
+                            product = product,
+                            store = store,
+                            isSyncPending = isPhotoSyncPending(product.id),
+                            hasSyncError = photoSyncError(product.id) != null,
+                            onClick = { onSelectProduct(product) },
                         )
                     }
-                } else {
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("inventory_list"),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 88.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
                     items(filtered, key = { it.id }) { product ->
                         val stock = product.computedTotalStock
                         val (stockColor, stockLabel) = when {
@@ -322,3 +370,149 @@ fun InventoryScreen(
         }
     }
 }
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun InventoryGridCard(
+    product: Product,
+    store: Store,
+    isSyncPending: Boolean,
+    hasSyncError: Boolean,
+    onClick: () -> Unit,
+) {
+    val kobaltColors = LocalKobaltColors.current
+    val stock = product.computedTotalStock
+    val (stockColor, stockLabel) = when {
+        stock <= 0 -> MaterialTheme.colorScheme.error to "Agotado"
+        stock <= product.lowStockThreshold -> kobaltColors.warning to "Bajo ($stock)"
+        else -> kobaltColors.success to "$stock uds"
+    }
+    val offerBadge = formatProductOfferBadge(product, store)
+    val mediaCount = product.resolvedPhotoUris().size + product.resolvedVideos().size
+    val uniqueColors = remember(product.variants) {
+        if (product.hasVariants) uniqueVariantColors(product.variants) else emptyList()
+    }
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .testTag("inventory_grid_item_${product.id}"),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        border = BorderStroke(1.dp, kobaltColors.subtleBorder),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f),
+            ) {
+                KobaltProductImage(
+                    photoUri = product.resolvedCoverPhotoUri(),
+                    contentDescription = product.name,
+                    modifier = Modifier.fillMaxSize(),
+                    cornerRadius = 16.dp,
+                    placeholderIconSize = 36.dp,
+                    isSyncPending = isSyncPending,
+                    hasSyncError = hasSyncError,
+                )
+                if (offerBadge != null) {
+                    OfferDiscountBadge(
+                        label = offerBadge,
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .padding(8.dp)
+                            .testTag("inventory_grid_discount_badge_${product.id}"),
+                    )
+                }
+                if (mediaCount > 1) {
+                    Surface(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(8.dp),
+                        shape = RoundedCornerShape(999.dp),
+                        color = Color.Black.copy(alpha = 0.65f),
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(3.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.PhotoLibrary,
+                                contentDescription = "Galería",
+                                tint = Color.White,
+                                modifier = Modifier.size(11.dp),
+                            )
+                            Text(
+                                text = mediaCount.toString(),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = Color.White,
+                            )
+                        }
+                    }
+                }
+                Surface(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(8.dp),
+                    shape = RoundedCornerShape(999.dp),
+                    color = Color.Black.copy(alpha = 0.68f),
+                ) {
+                    Text(
+                        text = stockLabel,
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                        color = stockColor,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                    )
+                }
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    text = product.name,
+                    style = MaterialTheme.typography.titleSmall.copy(fontFamily = ManropeFontFamily),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = product.category,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (uniqueColors.isNotEmpty()) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.testTag("inventory_grid_colors_${product.id}"),
+                    ) {
+                        uniqueColors.take(6).forEach { colorPreset ->
+                            BicolorColorSwatch(
+                                primaryHex = colorPreset.primaryHex,
+                                secondaryHex = colorPreset.secondaryHex,
+                                size = 14.dp,
+                            )
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(2.dp))
+                DualDiscountPriceBlock(
+                    originalUsd = product.basePriceExclTax,
+                    effectiveUsd = product.effectiveUnitPriceExclTax(),
+                    hasDiscount = product.hasActiveDiscount(),
+                    store = store,
+                    horizontalAlignment = Alignment.Start,
+                )
+            }
+        }
+    }
+}
+

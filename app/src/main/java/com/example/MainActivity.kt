@@ -942,6 +942,8 @@ private fun AuthenticatedKobaltApp(
                                     store = activeStore,
                                     sale = sale,
                                     isBusy = posState.isBusy,
+                                    products = posState.products,
+                                    canManageExchange = isOwnerOrAdmin,
                                     onBack = { navController.popBackStack() },
                                     onExportPdf = { s ->
                                         posVm.exportReceiptPdf(activeStore, s) {
@@ -971,6 +973,15 @@ private fun AuthenticatedKobaltApp(
                                         posVm.voidSale(activeStore, s) {
                                             navController.popBackStack()
                                         }
+                                    },
+                                    onExchangeItemVariant = { s, itemIndex, targetVariant, qty ->
+                                        posVm.exchangeSaleItemVariant(
+                                            store = activeStore,
+                                            sale = s,
+                                            itemIndex = itemIndex,
+                                            targetVariant = targetVariant,
+                                            exchangeQty = qty,
+                                        )
                                     },
                                 )
                             }

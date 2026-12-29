@@ -790,6 +790,81 @@ class PosRepository(
         }
     }
 
+    suspend fun exchangeSaleItemVariant(
+        store: Store,
+        saleId: String,
+        itemIndex: Int,
+        productId: String,
+        sourceVariantId: String,
+        targetVariantId: String,
+        exchangeQty: Int,
+    ): Result<Unit> {
+        val path = "stores/${store.id}/sales/$saleId"
+        return try {
+            val uid = requireUserId()
+            val memberUids = (store.memberUids + uid).distinct().take(25)
+            val storeRef = db.collection("stores").document(store.id)
+            val saleRef = storeRef.collection("sales").document(saleId)
+            val productRef = storeRef.collection("products").document(productId)
+
+            db.runTransaction { tx ->
+                val saleSnap = tx.get(saleRef)
+                val productSnap = tx.get(productRef)
+
+                val sale = saleSnap.toObject(Sale::class.java)
+                    ?: throw IllegalStateException("No se encontró la venta")
+                if (sale.status != SaleStatusType.COMPLETED.name) {
+                    throw IllegalStateException("Solo se pueden hacer cambios en ventas completadas")
+                }
+
+                val product = productSnap.toObject(Product::class.java)
+                    ?: throw IllegalStateException("El producto ya no existe en el catálogo")
+
+                val targetVariant = product.variants.firstOrNull { it.variantId == targetVariantId }
+                    ?: throw IllegalStateException("La variante seleccionada no existe")
+
+                val updatedVariants = com.example.util.SaleExchangeLogic.applyVariantExchangeToProduct(
+                    product = product,
+                    sourceVariantId = sourceVariantId,
+                    targetVariantId = targetVariantId,
+                    exchangeQty = exchangeQty,
+                ).getOrThrow()
+
+                val updatedItems = com.example.util.SaleExchangeLogic.applyVariantExchangeToItems(
+                    items = sale.items,
+                    itemIndex = itemIndex,
+                    targetVariant = targetVariant,
+                    exchangeQty = exchangeQty,
+                ).getOrThrow()
+
+                tx.update(
+                    saleRef,
+                    mapOf(
+                        "items" to updatedItems.map { it.toMap() },
+                        "updatedAt" to FieldValue.serverTimestamp(),
+                    )
+                )
+                tx.update(
+                    productRef,
+                    mapOf(
+                        "memberUids" to memberUids,
+                        "variants" to updatedVariants.map { it.toMap() },
+                        "totalStock" to updatedVariants.sumOf { it.stock },
+                        "updatedAt" to FieldValue.serverTimestamp(),
+                    )
+                )
+                null
+            }.await()
+
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, path)
+            Result.failure(e)
+        }
+    }
+
     data class LayawayPaymentResult(
         val layaway: Layaway,
         val completedSale: Sale?,

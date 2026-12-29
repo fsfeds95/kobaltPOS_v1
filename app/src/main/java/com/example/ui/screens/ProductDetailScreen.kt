@@ -1,10 +1,15 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -51,6 +56,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -58,9 +64,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -93,6 +105,7 @@ private sealed class GalleryMediaItem {
     data class Video(val video: ProductVideo) : GalleryMediaItem()
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ProductDetailScreen(
     store: Store,
@@ -115,6 +128,15 @@ fun ProductDetailScreen(
     val coroutineScope = rememberCoroutineScope()
     var showDeleteConfirm by remember { mutableStateOf(false) }
     var fullscreenGalleryPage by remember { mutableStateOf<Int?>(null) }
+    var zoomedPhotoUri by remember { mutableStateOf<String?>(null) }
+    var selectedQuickVariantId by remember(product.id, product.variants) {
+        val defaultVariant = product.variants.firstOrNull { it.stock > 0 } ?: product.variants.firstOrNull()
+        mutableStateOf(defaultVariant?.variantId)
+    }
+    val selectedQuickVariant = remember(product.variants, selectedQuickVariantId) {
+        product.variants.firstOrNull { it.variantId == selectedQuickVariantId }
+            ?: product.variants.firstOrNull()
+    }
 
     val galleryUris = remember(product.id, product.photoUri, product.photoUris) {
         product.resolvedPhotoUris()
@@ -263,21 +285,27 @@ fun ProductDetailScreen(
                                                 )
                                             }
                                         }
-                                        Surface(
+                                        IconButton(
+                                            onClick = { zoomedPhotoUri = photo },
                                             modifier = Modifier
                                                 .align(Alignment.BottomStart)
-                                                .padding(10.dp),
-                                            shape = RoundedCornerShape(999.dp),
-                                            color = Color.Black.copy(alpha = 0.58f),
+                                                .padding(4.dp)
+                                                .minimumInteractiveComponentSize()
+                                                .testTag("product_detail_zoom_button"),
                                         ) {
-                                            Icon(
-                                                imageVector = Icons.Default.ZoomIn,
-                                                contentDescription = "Ampliar foto",
-                                                tint = Color.White,
-                                                modifier = Modifier
-                                                    .padding(6.dp)
-                                                    .size(16.dp),
-                                            )
+                                            Surface(
+                                                shape = RoundedCornerShape(999.dp),
+                                                color = Color.Black.copy(alpha = 0.62f),
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Default.ZoomIn,
+                                                    contentDescription = "Zoom de foto",
+                                                    tint = Color.White,
+                                                    modifier = Modifier
+                                                        .padding(7.dp)
+                                                        .size(18.dp),
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -630,6 +658,16 @@ fun ProductDetailScreen(
                 }
             }
 
+            if (product.hasVariants && product.variants.isNotEmpty() && selectedQuickVariant != null) {
+                QuickVariantSelectorCard(
+                    store = store,
+                    product = product,
+                    selectedVariant = selectedQuickVariant,
+                    onSelectVariant = { selectedQuickVariantId = it.variantId },
+                    onAddSelectedToCart = { onAddToCart(selectedQuickVariant) },
+                )
+            }
+
             Text(
                 text = "Ajuste rápido de stock (${product.computedTotalStock} uds totales)",
                 style = MaterialTheme.typography.titleMedium.copy(fontFamily = ManropeFontFamily),
@@ -806,4 +844,348 @@ fun ProductDetailScreen(
             )
         }
     }
+
+    zoomedPhotoUri?.let { uri ->
+        ZoomablePhotoDialog(
+            photoUri = uri,
+            productName = product.name,
+            onDismiss = { zoomedPhotoUri = null },
+        )
+    }
 }
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuickVariantSelectorCard(
+    store: Store,
+    product: Product,
+    selectedVariant: ProductVariant,
+    onSelectVariant: (ProductVariant) -> Unit,
+    onAddSelectedToCart: () -> Unit,
+) {
+    val kobaltColors = LocalKobaltColors.current
+    val distinctColors = remember(product.variants) {
+        product.variants.distinctBy { "${it.colorName}|${it.primaryColorHex}|${it.secondaryColorHex.orEmpty()}" }
+    }
+    val matchingSizes = remember(product.variants, selectedVariant) {
+        product.variants.filter {
+            it.colorName == selectedVariant.colorName &&
+                it.primaryColorHex == selectedVariant.primaryColorHex &&
+                it.secondaryColorHex == selectedVariant.secondaryColorHex
+        }
+    }
+    val taxMultiplier = if (product.taxExempt) 1.0 else (1.0 + store.taxRatePercent / 100.0)
+    val baseUnitPrice = selectedVariant.priceExclTaxOverride ?: product.basePriceExclTax
+    val effectiveUnitPrice = product.effectiveUnitPriceExclTax(baseUnitPrice)
+    val hasDiscount = product.hasActiveDiscount(baseUnitPrice)
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("product_detail_quick_variant_card"),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        border = BorderStroke(1.dp, kobaltColors.subtleBorder),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = "Selector rápido",
+                    style = MaterialTheme.typography.titleMedium.copy(fontFamily = ManropeFontFamily),
+                )
+                Surface(
+                    shape = RoundedCornerShape(999.dp),
+                    color = when {
+                        selectedVariant.stock <= 0 -> MaterialTheme.colorScheme.errorContainer
+                        selectedVariant.stock <= product.lowStockThreshold -> kobaltColors.warning.copy(alpha = 0.16f)
+                        else -> kobaltColors.success.copy(alpha = 0.16f)
+                    },
+                ) {
+                    Text(
+                        text = if (selectedVariant.stock <= 0) "Agotada" else "${selectedVariant.stock} disponibles",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                        color = when {
+                            selectedVariant.stock <= 0 -> MaterialTheme.colorScheme.onErrorContainer
+                            selectedVariant.stock <= product.lowStockThreshold -> kobaltColors.warning
+                            else -> kobaltColors.success
+                        },
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                    )
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = "Color: ${selectedVariant.colorName}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    distinctColors.forEach { colorSample ->
+                        val isSelectedColor =
+                            colorSample.colorName == selectedVariant.colorName &&
+                                colorSample.primaryColorHex == selectedVariant.primaryColorHex &&
+                                colorSample.secondaryColorHex == selectedVariant.secondaryColorHex
+                        Surface(
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .clickable {
+                                    val matchingSameSize = product.variants.firstOrNull {
+                                        it.colorName == colorSample.colorName &&
+                                            it.primaryColorHex == colorSample.primaryColorHex &&
+                                            it.secondaryColorHex == colorSample.secondaryColorHex &&
+                                            it.size == selectedVariant.size
+                                    }
+                                    val bestCandidate = matchingSameSize
+                                        ?: product.variants.firstOrNull {
+                                            it.colorName == colorSample.colorName &&
+                                                it.primaryColorHex == colorSample.primaryColorHex &&
+                                                it.secondaryColorHex == colorSample.secondaryColorHex &&
+                                                it.stock > 0
+                                        }
+                                        ?: colorSample
+                                    onSelectVariant(bestCandidate)
+                                }
+                                .testTag("quick_color_${colorSample.variantId}"),
+                            shape = RoundedCornerShape(999.dp),
+                            color = if (isSelectedColor) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+                            else MaterialTheme.colorScheme.surfaceContainerHigh,
+                            border = BorderStroke(
+                                width = if (isSelectedColor) 2.dp else 1.dp,
+                                color = if (isSelectedColor) kobaltColors.cyanHighlight else kobaltColors.subtleBorder,
+                            ),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                BicolorColorSwatch(
+                                    primaryHex = colorSample.primaryColorHex,
+                                    secondaryHex = colorSample.secondaryColorHex,
+                                    size = 18.dp,
+                                )
+                                Text(
+                                    text = colorSample.colorName,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = if (isSelectedColor) FontWeight.Bold else FontWeight.Normal,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = "Talla",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    matchingSizes.forEach { sizeVariant ->
+                        val isSelectedSize = sizeVariant.variantId == selectedVariant.variantId
+                        Surface(
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .clickable { onSelectVariant(sizeVariant) }
+                                .testTag("quick_size_${sizeVariant.variantId}"),
+                            shape = RoundedCornerShape(12.dp),
+                            color = when {
+                                isSelectedSize -> MaterialTheme.colorScheme.primary
+                                sizeVariant.stock <= 0 -> MaterialTheme.colorScheme.surfaceContainerLow
+                                else -> MaterialTheme.colorScheme.surfaceContainerHigh
+                            },
+                            border = BorderStroke(
+                                width = if (isSelectedSize) 2.dp else 1.dp,
+                                color = if (isSelectedSize) kobaltColors.cyanHighlight else kobaltColors.subtleBorder,
+                            ),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Text(
+                                    text = sizeVariant.size,
+                                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                                    color = when {
+                                        isSelectedSize -> Color.White
+                                        sizeVariant.stock <= 0 -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                                        else -> MaterialTheme.colorScheme.onSurface
+                                    },
+                                )
+                                Text(
+                                    text = "(${sizeVariant.stock})",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = when {
+                                        isSelectedSize -> Color.White.copy(alpha = 0.85f)
+                                        sizeVariant.stock <= 0 -> MaterialTheme.colorScheme.error
+                                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column {
+                    Text(
+                        text = if (product.taxExempt) "Precio variante" else "Con IVA (${store.taxRatePercent.toInt()}%)",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    DualDiscountPriceBlock(
+                        originalUsd = baseUnitPrice * taxMultiplier,
+                        effectiveUsd = effectiveUnitPrice * taxMultiplier,
+                        hasDiscount = hasDiscount,
+                        store = store,
+                        horizontalAlignment = Alignment.Start,
+                    )
+                }
+                Button(
+                    onClick = onAddSelectedToCart,
+                    enabled = selectedVariant.stock > 0,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .height(48.dp)
+                        .testTag("quick_variant_add_button"),
+                ) {
+                    Icon(Icons.Default.AddShoppingCart, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Agregar variante")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ZoomablePhotoDialog(
+    photoUri: String,
+    productName: String,
+    onDismiss: () -> Unit,
+) {
+    var scale by remember { mutableFloatStateOf(1f) }
+    var offset by remember { mutableStateOf(Offset.Zero) }
+    var containerSize by remember { mutableStateOf(IntSize.Zero) }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+        ),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black)
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .onSizeChanged { containerSize = it }
+                .pointerInput(Unit) {
+                    detectTapGestures(
+                        onDoubleTap = {
+                            if (scale > 1.2f) {
+                                scale = 1f
+                                offset = Offset.Zero
+                            } else {
+                                scale = 2.5f
+                            }
+                        }
+                    )
+                }
+                .pointerInput(Unit) {
+                    detectTransformGestures { _, pan, zoom, _ ->
+                        val nextScale = (scale * zoom).coerceIn(1f, 4f)
+                        scale = nextScale
+                        if (nextScale <= 1.01f) {
+                            offset = Offset.Zero
+                        } else {
+                            val maxX = (containerSize.width * (nextScale - 1f)) / 2f
+                            val maxY = (containerSize.height * (nextScale - 1f)) / 2f
+                            offset = Offset(
+                                x = (offset.x + pan.x).coerceIn(-maxX, maxX),
+                                y = (offset.y + pan.y).coerceIn(-maxY, maxY),
+                            )
+                        }
+                    }
+                }
+                .testTag("zoomable_photo_dialog"),
+        ) {
+            KobaltProductImage(
+                photoUri = photoUri,
+                contentDescription = "Zoom de $productName",
+                contentScale = ContentScale.Fit,
+                backgroundColor = Color.Black,
+                cornerRadius = 0.dp,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer(
+                        scaleX = scale,
+                        scaleY = scale,
+                        translationX = offset.x,
+                        translationY = offset.y,
+                    ),
+            )
+
+            Surface(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(16.dp),
+                shape = RoundedCornerShape(999.dp),
+                color = Color.Black.copy(alpha = 0.65f),
+            ) {
+                Text(
+                    text = "Pellizca o toca dos veces (${"%.1f".format(Locale.US, scale)}x)",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.White,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                )
+            }
+
+            IconButton(
+                onClick = onDismiss,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(8.dp)
+                    .minimumInteractiveComponentSize()
+                    .testTag("zoomable_photo_close_button"),
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(999.dp),
+                    color = Color.Black.copy(alpha = 0.65f),
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Cerrar zoom",
+                        tint = Color.White,
+                        modifier = Modifier.padding(8.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+

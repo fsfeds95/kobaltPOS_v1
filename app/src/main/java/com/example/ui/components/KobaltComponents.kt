@@ -541,6 +541,8 @@ fun KobaltProductImage(
     isSyncPending: Boolean = false,
     hasSyncError: Boolean = false,
     showErrorDetails: Boolean = false,
+    contentScale: ContentScale = ContentScale.Crop,
+    backgroundColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
     onLoadStateChanged: ((KobaltImageLoadState) -> Unit)? = null,
 ) {
     val context = LocalContext.current
@@ -549,7 +551,7 @@ fun KobaltProductImage(
     Surface(
         modifier = modifier.clip(RoundedCornerShape(cornerRadius)),
         shape = RoundedCornerShape(cornerRadius),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = backgroundColor,
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             val cleanPhotoUri = remember(photoUri) {
@@ -584,7 +586,7 @@ fun KobaltProductImage(
                 SubcomposeAsyncImage(
                     model = request,
                     contentDescription = contentDescription,
-                    contentScale = ContentScale.Crop,
+                    contentScale = contentScale,
                     modifier = Modifier.fillMaxSize(),
                     onLoading = {
                         currentLoadState = KobaltImageLoadState.LOADING

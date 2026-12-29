@@ -914,6 +914,40 @@ class PosInventoryViewModel(
         }
     }
 
+    fun exchangeSaleItemVariant(
+        store: Store,
+        sale: Sale,
+        itemIndex: Int,
+        targetVariant: ProductVariant,
+        exchangeQty: Int,
+        onComplete: () -> Unit = {},
+    ) {
+        val item = sale.items.getOrNull(itemIndex) ?: run {
+            _error.value = "No se encontró el artículo seleccionado"
+            return
+        }
+        viewModelScope.launch {
+            _isBusy.value = true
+            posRepository.exchangeSaleItemVariant(
+                store = store,
+                saleId = sale.id,
+                itemIndex = itemIndex,
+                productId = item.productId,
+                sourceVariantId = item.variantId,
+                targetVariantId = targetVariant.variantId,
+                exchangeQty = exchangeQty,
+            )
+                .onSuccess {
+                    _feedback.value = "Cambio registrado: $exchangeQty ud(s) a ${targetVariant.size} • ${targetVariant.colorName}"
+                    onComplete()
+                }
+                .onFailure { err ->
+                    _error.value = err.localizedMessage ?: "No se pudo completar el cambio de variante"
+                }
+            _isBusy.value = false
+        }
+    }
+
     fun saveProduct(
         store: Store,
         existingProductId: String?,

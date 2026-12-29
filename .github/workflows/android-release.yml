@@ -186,11 +186,14 @@ jobs:
         if: steps.check_release.outputs.exists != 'true'
         id: package
         env:
+          TAG: ${{ steps.version.outputs.tag }}
           SLUG: ${{ steps.version.outputs.slug }}
           VERSION_NAME_RAW: ${{ steps.version.outputs.version_name_raw }}
           VERSION_CODE: ${{ steps.version.outputs.version_code }}
           RELEASE_READY: ${{ steps.prep_secrets.outputs.release_ready }}
           DEBUG_KEYSTORE_GENERATED: ${{ steps.prep_secrets.outputs.debug_keystore_generated }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           DIST_DIR="${RUNNER_TEMP}/release_assets"
@@ -213,7 +216,6 @@ jobs:
           fi
           cp "$DEBUG_SRC" "${DIST_DIR}/${SLUG}-debug.apk"
 
-          RELEASE_NOTE_STATUS="⚠️ APK \`release\` omitido: configura los Secrets \`RELEASE_KEYSTORE_BASE64\`, \`RELEASE_STORE_PASSWORD\` y \`RELEASE_KEY_PASSWORD\` en GitHub para firmarlo automáticamente."
           if [ "$RELEASE_READY" = "true" ]; then
             RELEASE_SRC="app/build/outputs/apk/release/app-release.apk"
             if [ ! -f "$RELEASE_SRC" ]; then
@@ -221,7 +223,6 @@ jobs:
               exit 1
             fi
             cp "$RELEASE_SRC" "${DIST_DIR}/${SLUG}-release.apk"
-            RELEASE_NOTE_STATUS="✅ Incluye APK \`release\` firmado y APK \`debug\`."
           fi
 
           (
@@ -230,33 +231,7 @@ jobs:
           )
 
           NOTES_FILE="${RUNNER_TEMP}/release_notes.md"
-          cat > "$NOTES_FILE" <<EOF
-          ## kobaltPOS ${VERSION_NAME_RAW} (build ${VERSION_CODE})
-
-          ${RELEASE_NOTE_STATUS}
-
-          ### Archivos adjuntos
-          - \`${SLUG}-debug.apk\` — Compilación de depuración lista para instalar y probar.
-          EOF
-
-          if [ "$RELEASE_READY" = "true" ]; then
-            cat >> "$NOTES_FILE" <<EOF
-          - \`${SLUG}-release.apk\` — Compilación de producción firmada.
-          EOF
-          fi
-
-          if [ "${DEBUG_KEYSTORE_GENERATED:-false}" = "true" ]; then
-            cat >> "$NOTES_FILE" <<EOF
-
-          > ⚠️ **Nota sobre firma \`debug\`**: este APK \`debug\` se firmó con un *keystore* temporal generado en CI. Para que Google Sign-In y Firebase reconozcan la huella SHA-1 registrada, agrega tu \`debug.keystore\` codificado en Base64 como secret \`DEBUG_KEYSTORE_BASE64\` en GitHub.
-          EOF
-          fi
-
-          cat >> "$NOTES_FILE" <<EOF
-          - \`SHA256SUMS.txt\` — Sumas de verificación SHA-256 de los binarios.
-
-          ---
-          EOF
+          NOTES_FILE="$NOTES_FILE" bash scripts/generate-release-notes.sh
 
           echo "dist_dir=${DIST_DIR}" >> "$GITHUB_OUTPUT"
           echo "notes_file=${NOTES_FILE}" >> "$GITHUB_OUTPUT"
@@ -281,8 +256,7 @@ jobs:
           gh release create "$TAG" "${DIST_DIR}"/* \
             --target "$GITHUB_SHA" \
             --title "kobaltPOS ${VERSION_NAME_RAW} (build ${VERSION_CODE})" \
-            --notes-file "$NOTES_FILE" \
-            --generate-notes
+            --notes-file "$NOTES_FILE"
 
       - name: Clean up temporary secrets and keystores
         if: always()

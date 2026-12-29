@@ -473,6 +473,7 @@ El proyecto incluye un workflow automático en `.github/workflows/android-releas
   - `kobaltPOS-vX.Y.Z-buildN-debug.apk`
   - `kobaltPOS-vX.Y.Z-buildN-release.apk` (cuando los Secrets de firma de producción están configurados)
   - `SHA256SUMS.txt` (sumas de verificación SHA-256)
+- **Notas automáticas de cambios**: cada Release muestra una línea breve de estado de firma, el resumen opcional de `CHANGELOG.md` (si existe una sección `## [X.Y.Z]` para esa versión), los commits desde el tag anterior, los archivos principales modificados y el enlace `Full Changelog`.
 - **Repositorio liviano**: `.gitignore` excluye `*.apk`, `*.aab`, `releases/` y `*.jks` para no subir binarios ni llaves privadas a Git.
 
 ### Secrets recomendados en GitHub

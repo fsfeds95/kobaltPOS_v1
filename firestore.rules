@@ -662,7 +662,12 @@ service cloud.firestore {
              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
             // Syncing memberUids on store membership change
             (incoming().status == existing().status &&
-             incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt']))
+             incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'updatedAt'])) ||
+            // Same-price variant exchange (OWNER & ADMIN only; financial totals & status stay immutable)
+            (existing().status == 'COMPLETED' &&
+             incoming().status == 'COMPLETED' &&
+             isStoreAdminOrOwner(storeId) &&
+             incoming().diff(existing()).affectedKeys().hasOnly(['items', 'updatedAt']))
           );
 
         allow delete: if isSignedIn() && isValidId(storeId) && isValidId(saleId) &&

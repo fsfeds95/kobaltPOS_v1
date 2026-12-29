@@ -1722,3 +1722,174 @@ test("Store Reset: Only Owner can delete sales and layaways while preserving sto
   await assertSucceeds(aliceDb.collection("stores").doc(STORE_ID).get());
   await assertSucceeds(aliceDb.collection("stores").doc(STORE_ID).collection("members").doc(adminUid).get());
 });
+
+test("Variant Exchange on Completed Sale: OWNER/ADMIN allowed for items+updatedAt; CASHIER, outsider, voided, and total changes denied", async () => {
+  await seedStoreWithAliceOwner();
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
+  const adminUid = "carol_exch_admin";
+  const adminDb = testEnv.authenticatedContext(adminUid).firestore();
+  const eveDb = testEnv.authenticatedContext(EVE_UID).firestore();
+  const now = tsPast(5000);
+  const members = [ALICE_UID, adminUid, BOB_UID];
+
+  await testEnv.withSecurityRulesDisabled(async (ctx) => {
+    const db = ctx.firestore();
+    const storeRef = db.collection("stores").doc(STORE_ID);
+    await storeRef.update({ memberUids: members });
+    await storeRef.collection("members").doc(adminUid).set({
+      uid: adminUid,
+      storeId: STORE_ID,
+      memberUids: members,
+      displayName: "Carol Admin",
+      role: "ADMIN",
+      status: "ACTIVE",
+      permissions: {
+        canCreateProducts: true,
+        canEditPrices: true,
+        canAdjustStock: true,
+        canProcessSales: true,
+        canViewReports: true,
+        canExportPdf: true,
+        canManageUsers: true,
+      },
+      createdAt: now,
+      updatedAt: now,
+    });
+    await storeRef.collection("members").doc(BOB_UID).set({
+      uid: BOB_UID,
+      storeId: STORE_ID,
+      memberUids: members,
+      displayName: "Bob Cashier",
+      role: "CASHIER",
+      status: "ACTIVE",
+      permissions: {
+        canCreateProducts: false,
+        canEditPrices: false,
+        canAdjustStock: false,
+        canProcessSales: true,
+        canViewReports: false,
+        canExportPdf: false,
+        canManageUsers: false,
+      },
+      createdAt: now,
+      updatedAt: now,
+    });
+    await storeRef.collection("sales").doc("sale_exch_ok").set({
+      storeId: STORE_ID,
+      memberUids: members,
+      folioNumber: "0901",
+      cashierUid: BOB_UID,
+      cashierName: "Bob",
+      customerId: "consumidor_final",
+      customerName: "Consumidor final",
+      currency: "USD",
+      exchangeRateUsed: 45.0,
+      subtotalExclTax: 40.0,
+      taxRatePercent: 16.0,
+      taxAmount: 6.4,
+      discountAmount: 0.0,
+      totalAmount: 46.4,
+      paymentMethod: "CASH",
+      amountTendered: 50.0,
+      changeAmount: 3.6,
+      status: "COMPLETED",
+      items: [{
+        productId: "p_exch",
+        variantId: "v_m_negro",
+        productName: "Franela Oversize",
+        sku: "FR-01",
+        size: "M",
+        colorName: "Negro",
+        quantity: 2,
+        unitPriceExclTax: 20.0,
+        lineTotal: 46.4,
+      }],
+      createdAt: now,
+      updatedAt: now,
+    });
+    await storeRef.collection("sales").doc("sale_exch_void").set({
+      storeId: STORE_ID,
+      memberUids: members,
+      folioNumber: "0902",
+      cashierUid: ALICE_UID,
+      cashierName: "Alice",
+      customerId: "consumidor_final",
+      customerName: "Consumidor final",
+      currency: "USD",
+      exchangeRateUsed: 45.0,
+      subtotalExclTax: 20.0,
+      taxRatePercent: 0.0,
+      taxAmount: 0.0,
+      discountAmount: 0.0,
+      totalAmount: 20.0,
+      paymentMethod: "CASH",
+      amountTendered: 20.0,
+      changeAmount: 0.0,
+      status: "VOIDED",
+      items: [{
+        productId: "p_exch",
+        variantId: "v_m_negro",
+        productName: "Franela Oversize",
+        sku: "FR-01",
+        size: "M",
+        colorName: "Negro",
+        quantity: 1,
+        unitPriceExclTax: 20.0,
+        lineTotal: 20.0,
+      }],
+      createdAt: now,
+      updatedAt: now,
+    });
+  });
+
+  const exchangedItems = [
+    {
+      productId: "p_exch",
+      variantId: "v_m_negro",
+      productName: "Franela Oversize",
+      sku: "FR-01",
+      size: "M",
+      colorName: "Negro",
+      quantity: 1,
+      unitPriceExclTax: 20.0,
+      lineTotal: 23.2,
+    },
+    {
+      productId: "p_exch",
+      variantId: "v_l_blanco",
+      productName: "Franela Oversize",
+      sku: "FR-01",
+      size: "L",
+      colorName: "Blanco",
+      quantity: 1,
+      unitPriceExclTax: 20.0,
+      lineTotal: 23.2,
+    },
+  ];
+
+  const saleOk = (db) => db.collection("stores").doc(STORE_ID).collection("sales").doc("sale_exch_ok");
+  const saleVoid = (db) => db.collection("stores").doc(STORE_ID).collection("sales").doc("sale_exch_void");
+
+  // CASHIER and outsider DENIED
+  await assertFails(saleOk(bobDb).update({ items: exchangedItems, updatedAt: tsPast() }));
+  await assertFails(saleOk(eveDb).update({ items: exchangedItems, updatedAt: tsPast() }));
+
+  // Tampering with financial total DENIED even for OWNER
+  await assertFails(
+    saleOk(aliceDb).update({ items: exchangedItems, totalAmount: 10.0, updatedAt: tsPast() })
+  );
+
+  // Voided sale DENIED even for OWNER
+  await assertFails(
+    saleVoid(aliceDb).update({ items: exchangedItems, updatedAt: tsPast() })
+  );
+
+  // ADMIN and OWNER SUCCEED updating items + updatedAt only
+  await assertSucceeds(saleOk(adminDb).update({ items: exchangedItems, updatedAt: tsPast() }));
+  await assertSucceeds(saleOk(aliceDb).update({
+    items: [{ ...exchangedItems[1], quantity: 2, lineTotal: 46.4 }],
+    updatedAt: tsPast(),
+  }));
+});
+
