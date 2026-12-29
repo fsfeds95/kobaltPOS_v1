@@ -149,7 +149,7 @@ fun InventoryScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(categories) { category ->
+                items(categories, key = { it }) { category ->
                     val isSelected = selectedCategory == category
                     FilterChip(
                         selected = isSelected,
