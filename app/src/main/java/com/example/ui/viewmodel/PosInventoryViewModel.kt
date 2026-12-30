@@ -1255,6 +1255,39 @@ class PosInventoryViewModel(
         }
     }
 
+    fun exportSalesHistoryPdf(
+        store: Store,
+        reportTitle: String,
+        filterSummary: String,
+        summary: com.example.util.SalesHistorySummary,
+        sales: List<Sale>,
+        onReady: (File) -> Unit,
+    ) {
+        viewModelScope.launch {
+            _isBusy.value = true
+            val result = runCatching {
+                withContext(Dispatchers.IO) {
+                    PdfReportGenerator.generateFilteredSalesSummaryPdf(
+                        context = getApplication(),
+                        store = store,
+                        reportTitle = reportTitle,
+                        filterSummary = filterSummary,
+                        summary = summary,
+                        sales = sales,
+                    )
+                }
+            }
+            _isBusy.value = false
+            result.onSuccess { file ->
+                _generatedPdfFile.value = file
+                _generatedPdfTitle.value = file.name
+                onReady(file)
+            }.onFailure { err ->
+                _error.value = err.localizedMessage ?: "No se pudo generar el PDF del resumen"
+            }
+        }
+    }
+
     fun saveCoupon(
         store: Store,
         existingCoupon: Coupon?,

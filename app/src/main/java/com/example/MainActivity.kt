@@ -925,9 +925,49 @@ private fun AuthenticatedKobaltApp(
                                 store = activeStore,
                                 sales = posState.sales,
                                 isOwnerOrAdmin = isOwnerOrAdmin,
+                                currentUserUid = uid,
+                                isBusy = posState.isBusy,
                                 openLayawaysCount = posState.openLayawaysCount,
                                 onOpenLayaways = {
                                     if (isOwnerOrAdmin) navController.navigate(LayawaysRoute)
+                                },
+                                onExportSummaryPdf = { title, filterSummary, summary, filteredSales ->
+                                    posVm.exportSalesHistoryPdf(
+                                        store = activeStore,
+                                        reportTitle = title,
+                                        filterSummary = filterSummary,
+                                        summary = summary,
+                                        sales = filteredSales,
+                                    ) {
+                                        navController.navigate(PdfPreviewRoute)
+                                    }
+                                },
+                                onShareSummaryWhatsApp = { title, filterSummary, summary, filteredSales ->
+                                    posVm.exportSalesHistoryPdf(
+                                        store = activeStore,
+                                        reportTitle = title,
+                                        filterSummary = filterSummary,
+                                        summary = summary,
+                                        sales = filteredSales,
+                                    ) { pdfFile ->
+                                        val ok = WhatsAppReceiptHelper.sharePdfToWhatsApp(
+                                            context = context,
+                                            pdfFile = pdfFile,
+                                            greetingText = WhatsAppReceiptHelper.buildFilteredSalesGreetingText(
+                                                store = activeStore,
+                                                filterSummary = filterSummary,
+                                                summary = summary,
+                                            ),
+                                            chooserTitle = "Compartir resumen por WhatsApp",
+                                        )
+                                        if (!ok) {
+                                            android.widget.Toast.makeText(
+                                                context,
+                                                "No se encontró una app compatible para compartir",
+                                                android.widget.Toast.LENGTH_SHORT,
+                                            ).show()
+                                        }
+                                    }
                                 },
                                 onBack = { navController.popBackStack() },
                                 onSelectSale = { s -> navController.navigate(SaleDetailRoute(s.id)) },

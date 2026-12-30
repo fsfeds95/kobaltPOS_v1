@@ -176,6 +176,23 @@ object WhatsAppReceiptHelper {
         }
     }
 
+    fun buildFilteredSalesGreetingText(
+        store: Store,
+        filterSummary: String,
+        summary: SalesHistorySummary,
+    ): String {
+        return buildString {
+            appendLine("*${store.name}* — Resumen de ventas")
+            appendLine("Filtro: $filterSummary")
+            appendLine("Tickets completados: ${summary.completedCount} (${summary.unitsSold} uds)")
+            if (summary.voidedCount > 0) {
+                appendLine("Tickets anulados: ${summary.voidedCount}")
+            }
+            appendLine("Total neto: ${formatStoreMoney(summary.netTotalUsd, store)}")
+            append("Adjunto resumen detallado en PDF.")
+        }
+    }
+
     fun buildSharePdfIntent(
         context: Context,
         pdfFile: File,

@@ -577,6 +577,174 @@ object PdfReportGenerator {
         return outFile
     }
 
+    fun generateFilteredSalesSummaryPdf(
+        context: Context,
+        store: Store,
+        reportTitle: String,
+        filterSummary: String,
+        summary: SalesHistorySummary,
+        sales: List<Sale>,
+    ): File {
+        val versionName = VersionUtils.getAppVersionInfo(context).versionName
+        val exportsDir = File(context.cacheDir, "exports").apply { mkdirs() }
+        val fileName = "Resumen_Ventas_${sanitizeFolioForFileName(reportTitle, "ventas")}.pdf"
+        val outFile = File(exportsDir, fileName)
+
+        val document = PdfDocument()
+        try {
+            val cobaltColor = Color.rgb(0, 59, 149)
+            val darkInk = Color.rgb(18, 19, 25)
+            val mutedInk = Color.rgb(92, 99, 118)
+            val surfaceTint = Color.rgb(241, 244, 251)
+            val dividerColor = Color.rgb(216, 222, 234)
+            val errorColor = Color.rgb(186, 26, 26)
+
+            val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = darkInk
+                textSize = 18f
+                typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            }
+            val subtitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = cobaltColor
+                textSize = 10.5f
+                typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            }
+            val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = darkInk
+                textSize = 9.5f
+            }
+            val boldBodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = darkInk
+                textSize = 9.5f
+                typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            }
+            val mutedPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = mutedInk
+                textSize = 8.5f
+            }
+            val kpiValuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = darkInk
+                textSize = 13.5f
+                typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            }
+            val cardFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = surfaceTint
+                style = Paint.Style.FILL
+            }
+            val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = dividerColor
+                strokeWidth = 1f
+            }
+
+            val isBs = store.primaryCurrency == CurrencyType.BS.name
+            val sym = if (isBs) "Bs " else "$"
+            val rate = if (isBs) store.exchangeRateBsPerUsd.coerceAtLeast(1.0) else 1.0
+            val fmtMoney: (Double) -> String = { usd -> "$sym${"%,.2f".format(Locale.US, usd * rate)}" }
+            val dateFmt = SimpleDateFormat("dd/MM HH:mm", Locale("es", "ES"))
+            val generatedFmt = SimpleDateFormat("dd MMM yyyy • HH:mm", Locale("es", "ES"))
+
+            var pageNumber = 1
+            var pageInfo = PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, pageNumber).create()
+            var page = document.startPage(pageInfo)
+            var canvas = page.canvas
+            var y = MARGIN + 18f
+
+            // Header
+            canvas.drawText(store.name, MARGIN, y, subtitlePaint)
+            y += 22f
+            canvas.drawText(reportTitle, MARGIN, y, titlePaint)
+            y += 16f
+            canvas.drawText("Filtros: $filterSummary", MARGIN, y, bodyPaint)
+            y += 13f
+            canvas.drawText("Generado: ${generatedFmt.format(Date())} • kobaltPOS $versionName", MARGIN, y, mutedPaint)
+            y += 18f
+            canvas.drawLine(MARGIN, y, PAGE_WIDTH - MARGIN, y, linePaint)
+            y += 16f
+
+            // KPI row (3 cards)
+            val cardWidth = (PAGE_WIDTH - MARGIN * 2 - 20f) / 3f
+            val cardHeight = 52f
+            val kpis = listOf(
+                "Total neto cobrado" to fmtMoney(summary.netTotalUsd),
+                "Tickets (${summary.voidedCount} anul.)" to "${summary.completedCount} comp.",
+                "Unidades / Ticket prom." to "${summary.unitsSold} / ${fmtMoney(summary.averageTicketUsd)}",
+            )
+            kpis.forEachIndexed { idx, (label, value) ->
+                val left = MARGIN + idx * (cardWidth + 10f)
+                canvas.drawRoundRect(RectF(left, y, left + cardWidth, y + cardHeight), 10f, 10f, cardFillPaint)
+                canvas.drawText(label, left + 10f, y + 18f, mutedPaint)
+                canvas.drawText(value, left + 10f, y + 38f, kpiValuePaint)
+            }
+            y += cardHeight + 18f
+
+            // Breakdown by payment method
+            if (summary.byPaymentMethodUsd.isNotEmpty()) {
+                canvas.drawText("Desglose por método de pago (ventas completadas)", MARGIN, y, subtitlePaint)
+                y += 14f
+                summary.byPaymentMethodUsd.forEach { (methodKey, amountUsd) ->
+                    val label = PaymentMethodType.entries.firstOrNull { it.name == methodKey }?.label ?: methodKey
+                    canvas.drawText(label, MARGIN, y, bodyPaint)
+                    canvas.drawText(fmtMoney(amountUsd), PAGE_WIDTH - MARGIN - 90f, y, boldBodyPaint)
+                    y += 14f
+                }
+                y += 6f
+                canvas.drawLine(MARGIN, y, PAGE_WIDTH - MARGIN, y, linePaint)
+                y += 16f
+            }
+
+            // Table header helper
+            fun drawTableHeader() {
+                canvas.drawText("Folio", MARGIN, y, boldBodyPaint)
+                canvas.drawText("Fecha", MARGIN + 58f, y, boldBodyPaint)
+                canvas.drawText("Cliente", MARGIN + 128f, y, boldBodyPaint)
+                canvas.drawText("Cajero", MARGIN + 260f, y, boldBodyPaint)
+                canvas.drawText("Método", MARGIN + 345f, y, boldBodyPaint)
+                canvas.drawText("Total", PAGE_WIDTH - MARGIN - 65f, y, boldBodyPaint)
+                y += 6f
+                canvas.drawLine(MARGIN, y, PAGE_WIDTH - MARGIN, y, linePaint)
+                y += 13f
+            }
+
+            canvas.drawText("Detalle de tickets (${sales.size})", MARGIN, y, subtitlePaint)
+            y += 14f
+            drawTableHeader()
+
+            sales.forEach { sale ->
+                if (y > PAGE_HEIGHT - MARGIN - 30f) {
+                    document.finishPage(page)
+                    pageNumber += 1
+                    pageInfo = PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, pageNumber).create()
+                    page = document.startPage(pageInfo)
+                    canvas = page.canvas
+                    y = MARGIN + 18f
+                    drawTableHeader()
+                }
+                val isVoided = sale.status == com.example.data.model.SaleStatusType.VOIDED.name
+                val methodLabel = PaymentMethodType.entries.firstOrNull { it.name == sale.paymentMethod }?.label ?: sale.paymentMethod
+                val rowPaint = if (isVoided) Paint(bodyPaint).apply { color = errorColor } else bodyPaint
+
+                canvas.drawText("#${sale.folioNumber}${if (isVoided) "*" else ""}", MARGIN, y, rowPaint)
+                canvas.drawText(dateFmt.format(sale.createdAt?.toDate() ?: Date()), MARGIN + 58f, y, mutedPaint)
+                canvas.drawText(sale.customerName.take(20), MARGIN + 128f, y, rowPaint)
+                canvas.drawText(sale.cashierName.take(14), MARGIN + 260f, y, mutedPaint)
+                canvas.drawText(methodLabel.take(14), MARGIN + 345f, y, mutedPaint)
+                canvas.drawText(fmtMoney(sale.totalAmount), PAGE_WIDTH - MARGIN - 65f, y, rowPaint)
+                y += 14f
+            }
+
+            if (summary.voidedCount > 0) {
+                y += 8f
+                canvas.drawText("* Tickets anulados (${summary.voidedCount}) por ${fmtMoney(summary.voidedTotalUsd)} excluidos del total neto.", MARGIN, y, mutedPaint)
+            }
+
+            document.finishPage(page)
+            FileOutputStream(outFile).use { document.writeTo(it) }
+        } finally {
+            document.close()
+        }
+        return outFile
+    }
+
     fun getShareUri(context: Context, file: File): Uri {
         return FileProvider.getUriForFile(
             context,
